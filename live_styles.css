@@ -1,0 +1,160 @@
+/* StepFlow V8 — Calm Browser-Native KaTeX FLIP Stage Styles */
+.hybrid-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--green);
+  background: var(--green-soft);
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-left: 4px;
+}
+
+.q-live-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--green);
+  background: var(--green-soft);
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+
+.lv-stage-host {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--stage-bg);
+  overflow: hidden;
+  padding: 16px 20px;
+}
+.lv-stage-host.active { display: flex; }
+
+.lv-stage-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  position: relative;
+}
+
+.lv-callout {
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: #1d2232;
+  border: 1.4px solid #c9a635;
+  color: #f4df83;
+  font-size: calc(15px * var(--video-zoom));
+  max-width: 96%;
+  overflow-x: auto;
+  opacity: 0;
+  transform: translateY(-8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+html[data-theme="light"] .lv-callout {
+  background: #fefce8;
+  border-color: #d97706;
+  color: #92400e;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+}
+.lv-callout.shown { opacity: 1; transform: translateY(0); }
+
+.lv-eq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  font-size: calc(24px * var(--video-zoom));
+  line-height: 1.25;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.lv-tok {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  vertical-align: middle;
+}
+.lv-row { gap: 0.22em; }
+.lv-sym { padding: 0 0.04em; }
+.lv-frac {
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0.14em;
+  gap: 0.1em;
+}
+.lv-num, .lv-den {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.18em;
+  font-size: 0.88em;
+}
+.lv-bar {
+  width: 100%;
+  height: 1.6px;
+  background: currentColor;
+  border-radius: 1px;
+}
+.lv-paren {
+  display: inline-flex;
+  align-items: stretch;
+}
+.lv-delim {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.18em;
+  font-weight: 300;
+  opacity: 0.92;
+  padding: 0 0.05em;
+  line-height: 1;
+}
+.lv-paren-body { display: inline-flex; align-items: center; }
+.lv-term { align-items: flex-start; gap: 0.03em; }
+.lv-scripts {
+  display: inline-flex;
+  flex-direction: column;
+  font-size: 0.68em;
+  line-height: 1;
+  transform: translateY(-0.3em);
+}
+.lv-func { gap: 0.04em; }
+.lv-integral { gap: 0.14em; }
+.lv-int-op { display: inline-flex; align-items: center; font-size: 0.95em; }
+
+/* Semantic Colors — Applied IMMEDIATELY during fade-in (never black!) */
+.lv-neutral { color: var(--text); }
+.lv-focus { color: var(--accent); }
+.lv-aux { color: var(--amber); }
+.lv-result { color: var(--green); }
+.lv-cancel { color: var(--red); text-decoration: line-through; opacity: 0.8; }
+
+.lv-exit-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lv-ghost-host {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+.lv-ghost-host.active { display: flex; }
+.lv-ghost-eq .katex { font-size: 1.18em; }
+.lv-ghost-eq .katex-display { margin: 0; }

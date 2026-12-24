@@ -531,111 +531,11 @@
     }
     @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
   </style>
-
-<style id="stepflow-static-style">
-  /* Read-only public showcase: hide backend-only edit/delete/render buttons */
-  #newQuestionBtn,
-  .q-act.del,
-  #deleteBreakdownBtn,
-  #explainAiBtn,
-  #explainCopyBtn,
-  #explainPasteToggleBtn,
-  #explainPasteBox,
-  .bd-menu-item.add,
-  #startRenderBtn {
-    display: none !important;
-  }
-  .demo-pill {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    padding: 2px 8px;
-    margin-left: 4px;
-  }
-</style>
-<script>
-  window.STEPFLOW_STATIC = true;
-  (function () {
-    const STATUS_MAP = {"quadratic-formula-v3|":"./data/decks/quadratic-formula-v3/status/main.json","quadratic-formula-v3|bd-02-simplify-simplify-0d9bc1":"./data/decks/quadratic-formula-v3/status/f8592ab48284.json","quadratic-formula-v3|why_b_over_2a_sq":"./data/decks/quadratic-formula-v3/status/2a5dd3497f5b.json","trig-integral-v3|":"./data/decks/trig-integral-v3/status/main.json","trig-integral-v3|partial_fractions_solve":"./data/decks/trig-integral-v3/status/be0f1ce159d3.json","log-trig-integral-v4|":"./data/decks/log-trig-integral-v4/status/main.json","log-trig-integral-v4|bd-01-rewrite-denom-factor-de-8368e8":"./data/decks/log-trig-integral-v4/status/65c24cb3f497.json","log-trig-integral-v4|verify_v_derivative":"./data/decks/log-trig-integral-v4/status/45e4c34424fd.json","log-trig-integral-v4|find_du_chain_rule":"./data/decks/log-trig-integral-v4/status/b8a7409a0d02.json","log-trig-integral-v4|assemble_ibp_parts":"./data/decks/log-trig-integral-v4/status/3d503af33c6a.json","log-trig-integral-v4|assemble_ibp_parts/ibp-u-du-dv-v-derivation":"./data/decks/log-trig-integral-v4/status/0ac463bbdbbd.json","log-trig-integral-v4|why_two_minus_sq":"./data/decks/log-trig-integral-v4/status/ea38480b3a81.json","integral-square-root-tangent|":"./data/decks/integral-square-root-tangent/status/main.json","integral-square-root-tangent|quartic-partial-fractions":"./data/decks/integral-square-root-tangent/status/e662040c16f5.json","integral-square-root-tangent|complete-square-integration-bridge":"./data/decks/integral-square-root-tangent/status/bfb38e4195ca.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge":"./data/decks/integral-square-root-tangent/status/d585a151929b.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/split-and-group-integrand-bridge":"./data/decks/integral-square-root-tangent/status/6fe2fd78156d.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/integrate-log-and-arctan-bridge":"./data/decks/integral-square-root-tangent/status/5a34dd9c3d99.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/integrate-log-and-arctan-bridge/log-integral-u-sub-bridge":"./data/decks/integral-square-root-tangent/status/554840d78d20.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/integrate-log-and-arctan-bridge/log-integral-u-sub-bridge/u-sub-logarithmic-integrals-bridge":"./data/decks/integral-square-root-tangent/status/381756f21eed.json","u-integrate-ln-x-2x-x-2-with-a7722a|":"./data/decks/u-integrate-ln-x-2x-x-2-with-a7722a/status/main.json","u-integrate-ln-x-2x-x-2-with-a7722a|ibp-lnx-over-x2":"./data/decks/u-integrate-ln-x-2x-x-2-with-a7722a/status/62e6216f6389.json","u-integrate-ln-x-2x-x-2-with-a7722a|ibp-lnx-over-x2/rewrite-lnx-over-x2-for-ibp":"./data/decks/u-integrate-ln-x-2x-x-2-with-a7722a/status/c7236059df35.json","int-1-over-1-plus-lnx|":"./data/decks/int-1-over-1-plus-lnx/status/main.json"};
-    const origFetch = window.fetch.bind(window);
-
-    function jsonResp(obj, status = 200) {
-      return new Response(JSON.stringify(obj), {
-        status,
-        headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      });
-    }
-
-    window.fetch = function (input, init) {
-      const rawUrl = typeof input === 'string' ? input : (input && input.url) || '';
-      const method = ((init && init.method) || (typeof input !== 'string' && input && input.method) || 'GET').toUpperCase();
-      let u;
-      try {
-        u = new URL(rawUrl, window.location.origin);
-      } catch {
-        return origFetch(input, init);
-      }
-
-      const p = u.pathname;
-      if (p.startsWith('/clips/')) {
-        return origFetch('.' + p + u.search, init);
-      }
-      if (!p.startsWith('/api/')) {
-        return origFetch(input, init);
-      }
-      if (method !== 'GET') {
-        return Promise.resolve(jsonResp({ error: 'Public showcase is read-only. Run StepFlow locally to add or edit questions.' }, 403));
-      }
-      if (p === '/api/config') return origFetch('./data/config.json', init);
-      if (p === '/api/cache') return origFetch('./data/cache.json', init);
-      if (p === '/api/decks') return origFetch('./data/decks.json', init);
-
-      let m = p.match(/^\/api\/decks\/([^/]+)\/tree$/);
-      if (m) return origFetch(`./data/decks/${m[1]}/tree.json`, init);
-
-      m = p.match(/^\/api\/decks\/([^/]+)\/source$/);
-      if (m) return origFetch(`./data/decks/${m[1]}/source.json`, init);
-
-      m = p.match(/^\/api\/decks\/([^/]+)\/status$/);
-      if (m) {
-        const did = m[1];
-        const pathVal = decodeURIComponent(u.searchParams.get('path') || '');
-        const key = `${did}|${pathVal}`;
-        const target = STATUS_MAP[key];
-        if (target) return origFetch(target, init);
-        return Promise.resolve(jsonResp({ deckId: did, path: pathVal ? pathVal.split('/') : [], job: null, manifest: null }));
-      }
-
-      return Promise.resolve(jsonResp({ error: 'Unavailable in static mode.' }, 404));
-    };
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const brand = document.querySelector('.hdr-left');
-      if (brand && !brand.querySelector('.demo-pill')) {
-        const pill = document.createElement('span');
-        pill.className = 'demo-pill';
-        pill.textContent = 'Public Demo';
-        brand.appendChild(pill);
-      }
-      // Hide "+ Show Smaller Steps" button on steps that have no pre-rendered breakdowns
-      const hideEmptyBreakdownBtn = () => {
-        const btn = document.getElementById('breakdownBtn');
-        const wrap = document.getElementById('bdWrap');
-        if (btn && wrap && btn.textContent.trim().startsWith('+ Show Smaller Steps')) {
-          wrap.style.display = 'none';
-        }
-      };
-      const obs = new MutationObserver(hideEmptyBreakdownBtn);
-      obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-      hideEmptyBreakdownBtn();
-    });
-  })();
-</script>
-
+  <link rel="stylesheet" href="./live_styles.css" />
+  <script>window.__STEPFLOW_STATUS_MAP__ = {"quadratic-formula-v3|":"./data/decks/quadratic-formula-v3/status/main.json","quadratic-formula-v3|bd-02-simplify-simplify-0d9bc1":"./data/decks/quadratic-formula-v3/status/f8592ab48284.json","quadratic-formula-v3|why_b_over_2a_sq":"./data/decks/quadratic-formula-v3/status/2a5dd3497f5b.json","trig-integral-v3|":"./data/decks/trig-integral-v3/status/main.json","trig-integral-v3|partial_fractions_solve":"./data/decks/trig-integral-v3/status/be0f1ce159d3.json","log-trig-integral-v4|":"./data/decks/log-trig-integral-v4/status/main.json","log-trig-integral-v4|bd-01-rewrite-denom-factor-de-8368e8":"./data/decks/log-trig-integral-v4/status/65c24cb3f497.json","log-trig-integral-v4|verify_v_derivative":"./data/decks/log-trig-integral-v4/status/45e4c34424fd.json","log-trig-integral-v4|find_du_chain_rule":"./data/decks/log-trig-integral-v4/status/b8a7409a0d02.json","log-trig-integral-v4|assemble_ibp_parts":"./data/decks/log-trig-integral-v4/status/3d503af33c6a.json","log-trig-integral-v4|assemble_ibp_parts/ibp-u-du-dv-v-derivation":"./data/decks/log-trig-integral-v4/status/0ac463bbdbbd.json","log-trig-integral-v4|why_two_minus_sq":"./data/decks/log-trig-integral-v4/status/ea38480b3a81.json","integral-square-root-tangent|":"./data/decks/integral-square-root-tangent/status/main.json","integral-square-root-tangent|quartic-partial-fractions":"./data/decks/integral-square-root-tangent/status/e662040c16f5.json","integral-square-root-tangent|complete-square-integration-bridge":"./data/decks/integral-square-root-tangent/status/bfb38e4195ca.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge":"./data/decks/integral-square-root-tangent/status/d585a151929b.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/split-and-group-integrand-bridge":"./data/decks/integral-square-root-tangent/status/6fe2fd78156d.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/integrate-log-and-arctan-bridge":"./data/decks/integral-square-root-tangent/status/5a34dd9c3d99.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/integrate-log-and-arctan-bridge/log-integral-u-sub-bridge":"./data/decks/integral-square-root-tangent/status/554840d78d20.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/integrate-log-and-arctan-bridge/log-integral-u-sub-bridge/u-sub-logarithmic-integrals-bridge":"./data/decks/integral-square-root-tangent/status/381756f21eed.json","u-integrate-ln-x-2x-x-2-with-a7722a|":"./data/decks/u-integrate-ln-x-2x-x-2-with-a7722a/status/main.json","u-integrate-ln-x-2x-x-2-with-a7722a|ibp-lnx-over-x2":"./data/decks/u-integrate-ln-x-2x-x-2-with-a7722a/status/62e6216f6389.json","u-integrate-ln-x-2x-x-2-with-a7722a|ibp-lnx-over-x2/rewrite-lnx-over-x2-for-ibp":"./data/decks/u-integrate-ln-x-2x-x-2-with-a7722a/status/c7236059df35.json","int-1-over-1-plus-lnx|":"./data/decks/int-1-over-1-plus-lnx/status/main.json"};</script>
+  <script src="./live_animator.js"></script>
+  <script src="./live_engine.js"></script>
+  <script src="./hybrid_adapter.js"></script>
 </head>
 <body>
   <header>
@@ -1071,6 +971,26 @@
     let modalMode = 'deck', modalTab = 'ai', modalTargetStepId = null;
     let confirmAction = null;
 
+
+    window.__getManifest = () => manifest;
+    window.__getStateIndex = () => stateIndex;
+    window.__getPlaybackRate = () => playbackRate;
+    window.__setViewerState = (idx, rev = false, revStep = null) => {
+      stateIndex = idx;
+      window.manifest = manifest;
+      window.stateIndex = stateIndex;
+      explainCard.classList.remove('open');
+      renderUI(rev, revStep);
+    };
+    window.__onLiveClipEnded = (reversing, targetState) => {
+      if (reversing) renderUI(false);
+      if (autoPlay && !reversing) {
+        if (stateIndex < manifest.steps.length && manifest.steps[stateIndex].ready) {
+          setTimeout(() => { if (autoPlay) stepForward(); }, 420);
+        } else stopAuto();
+      }
+    };
+    
     const currentScope = () => navStack[navStack.length - 1];
     const currentPath = () => currentScope().path;
     const pathParam = (p) => encodeURIComponent((p || []).join('/'));
@@ -1194,7 +1114,8 @@
           );
         };
 
-        row.append(title, infoBtn, delBtn);
+        if (d.isLive) { const lt = document.createElement('span'); lt.className = 'q-live-tag'; lt.textContent = 'Live'; row.append(title, lt, infoBtn, delBtn); }
+        else { row.append(title, infoBtn, delBtn); }
         box.appendChild(row);
 
         if (expandedInfoId === d.id) {
@@ -1326,7 +1247,7 @@
 
     async function jumpIntoTreeStep(targetPath, targetStepIndex, titleHint) {
       if (targetPath.join('/') === currentPath().join('/')) {
-        jumpToState(targetStepIndex);
+        window.jumpToState(targetStepIndex);
         renderOutlineTree();
         return;
       }
@@ -1479,7 +1400,7 @@
       return { sx, sy, sw, sh };
     }
 
-    function updateGhostPreview(src) {
+    window.updateGhostPreview = function updateGhostPreview(src) {
       if (!src) { ghostBar.classList.remove('visible'); return; }
       ghostBar.classList.add('visible');
       const reqId = ++_ghostReqId;
@@ -1839,7 +1760,7 @@
       renderBreadcrumbs();
       renderBigPicture();
 
-      updateGhostPreview(getGhostSrc());
+      window.updateGhostPreview(getGhostSrc());
 
       badgeEl.classList.toggle('rev', isReversing);
       if (isReversing && revStep) {
@@ -1950,7 +1871,7 @@
         d.className = 'step-dot' + (i === stateIndex ? ' active' : i < stateIndex ? ' done' : isStepReady ? ' ready-future' : ' pending');
         d.disabled = !isStepReady && i !== 0;
         d.title = i === 0 ? 'Start' : `Step ${i}: ${steps[i - 1].badge}`;
-        d.onclick = () => isStepReady && jumpToState(i);
+        d.onclick = () => isStepReady && window.jumpToState(i);
         timelineEl.appendChild(d);
       }
 
@@ -1974,7 +1895,7 @@
       explainCard.classList.add('open');
     }
 
-    function showStartState() {
+    window.showStartState = function showStartState() {
       playToken += 1; stateIndex = 0; pendingQuizStep = null;
       quizCard.classList.remove('open'); explainCard.classList.remove('open');
       video.onended = null; video.onloadeddata = null; video.pause(); video.removeAttribute('src'); video.style.visibility = 'hidden';
@@ -1986,7 +1907,7 @@
       renderUI();
     }
 
-    function playClip(src, targetState, reversing = false, revStep = null) {
+    window.playClip = function playClip(src, targetState, reversing = false, revStep = null) {
       const token = ++playToken;
       stateIndex = targetState;
       explainCard.classList.remove('open');
@@ -2025,7 +1946,7 @@
           [...quizOpts.querySelectorAll('button')].forEach((x) => x.classList.remove('correct', 'wrong'));
           if (i === q.correctIndex) {
             b.classList.add('correct');
-            setTimeout(() => { quizCard.classList.remove('open'); pendingQuizStep = null; playClip(st.clip, stepIdx + 1, false); }, 420);
+            setTimeout(() => { quizCard.classList.remove('open'); pendingQuizStep = null; window.playClip(st.clip, stepIdx + 1, false); }, 420);
           } else b.classList.add('wrong');
         };
         quizOpts.appendChild(b);
@@ -2045,7 +1966,7 @@
         showQuiz(stateIndex); return;
       }
       quizCard.classList.remove('open'); pendingQuizStep = null;
-      playClip(nextStep.clip, stateIndex + 1, false);
+      window.playClip(nextStep.clip, stateIndex + 1, false);
     }
 
     function stepBackward() {
@@ -2056,17 +1977,17 @@
       }
       stopAuto(); quizCard.classList.remove('open'); pendingQuizStep = null;
       const prevStep = manifest.steps[stateIndex - 1];
-      if (prevStep.reverseClip) playClip(prevStep.reverseClip, stateIndex - 1, true, prevStep);
-      else jumpToState(stateIndex - 1);
+      if (prevStep.reverseClip) window.playClip(prevStep.reverseClip, stateIndex - 1, true, prevStep);
+      else window.jumpToState(stateIndex - 1);
     }
 
     function replayCurrent() {
       if (!manifest || stateIndex <= 0) return;
       const s = manifest.steps[stateIndex - 1];
-      if (s.ready) playClip(s.clip, stateIndex, false);
+      if (s.ready) window.playClip(s.clip, stateIndex, false);
     }
 
-    function jumpToState(target) {
+    window.jumpToState = function jumpToState(target) {
       if (!manifest) return;
       const c = Math.max(0, Math.min(manifest.steps.length, target));
       quizCard.classList.remove('open'); pendingQuizStep = null; explainCard.classList.remove('open');
@@ -2074,7 +1995,7 @@
       if (c === stateIndex + 1) { stepForward(); return; }
       if (c === stateIndex - 1) { stepBackward(); return; }
       stopAuto();
-      if (c === 0) { showStartState(); return; }
+      if (c === 0) { window.showStartState(); return; }
       const st = manifest.steps[c - 1];
       if (!st.ready) return;
       playToken += 1; stateIndex = c;
@@ -2122,13 +2043,13 @@
       const scope = currentPath();
       const res = await fetch(`/api/decks/${currentDeckId}/status?path=${pathParam(scope)}`);
       const data = await res.json();
-      manifest = data.manifest;
+      manifest = data.manifest; window.manifest = manifest;
       el('deckTitle').textContent = cleanTitle(manifest?.title || currentDeckId);
 
       const activeJob = forcePoll || (data.job && ['idle', 'precompiling', 'rendering'].includes(data.job.phase));
       if (manifest && manifest.poster) {
-        if (restoreIndex > 0) { stateIndex = -1; jumpToState(restoreIndex); }
-        else showStartState();
+        if (restoreIndex > 0) { stateIndex = -1; window.jumpToState(restoreIndex); }
+        else window.showStartState();
       } else {
         stateIndex = 0;
         video.pause(); video.style.visibility = 'hidden'; posterImg.style.visibility = 'hidden';
@@ -2219,7 +2140,7 @@
       autoPlay = !autoPlay;
       autoBtn.classList.toggle('active', autoPlay);
       autoBtn.textContent = autoPlay ? '⏸ Pause' : '▶ Auto';
-      if (autoPlay) { if (stateIndex >= manifest.steps.length) showStartState(); stepForward(); }
+      if (autoPlay) { if (stateIndex >= manifest.steps.length) window.showStartState(); stepForward(); }
     };
     deleteBreakdownBtn.onclick = () => {
       const p = currentPath();
@@ -2282,7 +2203,7 @@
     el('quizSkipBtn').onclick = () => {
       if (pendingQuizStep !== null) {
         const idx = pendingQuizStep; pendingQuizStep = null;
-        quizCard.classList.remove('open'); playClip(manifest.steps[idx].clip, idx + 1, false);
+        quizCard.classList.remove('open'); window.playClip(manifest.steps[idx].clip, idx + 1, false);
       }
     };
 

@@ -3,5 +3,5 @@
   "hasOpenAIEnvKey": false,
   "maxBreakdownDepth": 5,
   "maxSiblingBreakdowns": 5,
-  "staticMode": true
+  "hybridMode": true
 }
