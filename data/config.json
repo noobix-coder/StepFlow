@@ -3,5 +3,6 @@
   "hasOpenAIEnvKey": false,
   "maxBreakdownDepth": 5,
   "maxSiblingBreakdowns": 5,
-  "hybridMode": true
+  "hybridMode": true,
+  "metroMap": true
 }

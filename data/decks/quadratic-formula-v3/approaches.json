@@ -1,0 +1,399 @@
+[
+  {
+    "id": "qf-multiply-4a",
+    "label": "Multiply by 4a",
+    "subtitle": "Fraction-free method \u2014 avoids fractions until the very last step!",
+    "isLive": true,
+    "states": {
+      "m0": {
+        "id": "eq",
+        "kind": "row",
+        "children": [
+          {
+            "id": "t_ax2",
+            "kind": "sym",
+            "tex": "ax^2",
+            "role": "focus"
+          },
+          {
+            "id": "pl1",
+            "kind": "sym",
+            "tex": "+"
+          },
+          {
+            "id": "t_bx",
+            "kind": "sym",
+            "tex": "bx"
+          },
+          {
+            "id": "pl2",
+            "kind": "sym",
+            "tex": "+"
+          },
+          {
+            "id": "t_c",
+            "kind": "sym",
+            "tex": "c",
+            "role": "aux"
+          },
+          {
+            "id": "eqs",
+            "kind": "sym",
+            "tex": "="
+          },
+          {
+            "id": "z0",
+            "kind": "sym",
+            "tex": "0"
+          }
+        ]
+      },
+      "m1": {
+        "id": "eq",
+        "kind": "row",
+        "children": [
+          {
+            "id": "t_4a2x2",
+            "kind": "sym",
+            "tex": "4a^2x^2",
+            "role": "focus"
+          },
+          {
+            "id": "pl1",
+            "kind": "sym",
+            "tex": "+"
+          },
+          {
+            "id": "t_4abx",
+            "kind": "sym",
+            "tex": "4abx",
+            "role": "focus"
+          },
+          {
+            "id": "pl2",
+            "kind": "sym",
+            "tex": "+"
+          },
+          {
+            "id": "t_4ac",
+            "kind": "sym",
+            "tex": "4ac",
+            "role": "aux"
+          },
+          {
+            "id": "eqs",
+            "kind": "sym",
+            "tex": "="
+          },
+          {
+            "id": "z0",
+            "kind": "sym",
+            "tex": "0"
+          }
+        ]
+      },
+      "m2": {
+        "id": "eq",
+        "kind": "row",
+        "children": [
+          {
+            "id": "t_4a2x2",
+            "kind": "sym",
+            "tex": "4a^2x^2"
+          },
+          {
+            "id": "pl1",
+            "kind": "sym",
+            "tex": "+"
+          },
+          {
+            "id": "t_4abx",
+            "kind": "sym",
+            "tex": "4abx"
+          },
+          {
+            "id": "eqs",
+            "kind": "sym",
+            "tex": "="
+          },
+          {
+            "id": "t_m4ac",
+            "kind": "sym",
+            "tex": "-4ac",
+            "role": "aux"
+          }
+        ]
+      },
+      "m3": {
+        "id": "eq",
+        "kind": "row",
+        "children": [
+          {
+            "id": "t_4a2x2",
+            "kind": "sym",
+            "tex": "4a^2x^2"
+          },
+          {
+            "id": "pl1",
+            "kind": "sym",
+            "tex": "+"
+          },
+          {
+            "id": "t_4abx",
+            "kind": "sym",
+            "tex": "4abx"
+          },
+          {
+            "id": "pl_b2",
+            "kind": "sym",
+            "tex": "+ b^2",
+            "role": "focus"
+          },
+          {
+            "id": "eqs",
+            "kind": "sym",
+            "tex": "="
+          },
+          {
+            "id": "t_b2",
+            "kind": "sym",
+            "tex": "b^2",
+            "role": "focus"
+          },
+          {
+            "id": "t_m4ac",
+            "kind": "sym",
+            "tex": "-4ac",
+            "role": "aux"
+          }
+        ]
+      },
+      "m4": {
+        "id": "eq",
+        "kind": "row",
+        "children": [
+          {
+            "id": "lhs_sq",
+            "kind": "sym",
+            "tex": "(2ax + b)^2",
+            "role": "result"
+          },
+          {
+            "id": "eqs",
+            "kind": "sym",
+            "tex": "="
+          },
+          {
+            "id": "t_disc",
+            "kind": "sym",
+            "tex": "b^2 - 4ac",
+            "role": "focus"
+          }
+        ]
+      },
+      "m5": {
+        "id": "eq",
+        "kind": "row",
+        "children": [
+          {
+            "id": "lhs_lin",
+            "kind": "sym",
+            "tex": "2ax + b"
+          },
+          {
+            "id": "eqs",
+            "kind": "sym",
+            "tex": "="
+          },
+          {
+            "id": "rhs_pm",
+            "kind": "sym",
+            "tex": "\\pm\\sqrt{b^2 - 4ac}",
+            "role": "focus"
+          }
+        ]
+      },
+      "m6": {
+        "id": "eq",
+        "kind": "row",
+        "children": [
+          {
+            "id": "x_sol",
+            "kind": "sym",
+            "tex": "x"
+          },
+          {
+            "id": "eqs",
+            "kind": "sym",
+            "tex": "="
+          },
+          {
+            "id": "qf_ans",
+            "kind": "frac",
+            "num": {
+              "id": "qn",
+              "kind": "sym",
+              "tex": "-b \\pm \\sqrt{b^2 - 4ac}",
+              "role": "result"
+            },
+            "den": {
+              "id": "qd",
+              "kind": "sym",
+              "tex": "2a",
+              "role": "result"
+            }
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "id": "alt1_mul_4a",
+        "from": "m0",
+        "to": "m1",
+        "badge": "Multiply by 4a",
+        "note": "Multiply both sides by 4a (assuming a \u2260 0) to eliminate all fractions.",
+        "callout": "4a \\cdot (ax^2 + bx + c) = 4a \\cdot 0"
+      },
+      {
+        "id": "alt2_move_4ac",
+        "from": "m1",
+        "to": "m2",
+        "badge": "Move 4ac",
+        "note": "Subtract 4ac from both sides to isolate the x terms."
+      },
+      {
+        "id": "alt3_add_b2",
+        "from": "m2",
+        "to": "m3",
+        "badge": "Add b\u00b2 to Both Sides",
+        "note": "Add b\u00b2 to form a perfect square on the left with zero fractions.",
+        "callout": "4a^2x^2 + 4abx + b^2 = (2ax)^2 + 2(2ax)(b) + b^2"
+      },
+      {
+        "id": "alt4_factor_sq",
+        "from": "m3",
+        "to": "m4",
+        "badge": "Factor Perfect Square",
+        "note": "Rewrite the left-hand side cleanly as (2ax + b)\u00b2.",
+        "callout": "p^2 + 2pq + q^2 = (p + q)^2, \\quad p = 2ax, \\; q = b",
+        "breakdowns": [
+          {
+            "id": "check-4a-square",
+            "title": "Check (2ax + b)\u00b2 expansion",
+            "subtitle": "Verify that (2ax + b)\u00b2 equals 4a\u00b2x\u00b2 + 4abx + b\u00b2",
+            "buttonLabel": "Check Square",
+            "isLive": true,
+            "states": {
+              "c0": {
+                "id": "eq",
+                "kind": "sym",
+                "tex": "(2ax + b)^2",
+                "role": "focus"
+              },
+              "c1": {
+                "id": "eq",
+                "kind": "row",
+                "children": [
+                  {
+                    "id": "k1",
+                    "kind": "sym",
+                    "tex": "(2ax)^2",
+                    "role": "aux"
+                  },
+                  {
+                    "id": "kp1",
+                    "kind": "sym",
+                    "tex": "+"
+                  },
+                  {
+                    "id": "k2",
+                    "kind": "sym",
+                    "tex": "2(2ax)(b)",
+                    "role": "focus"
+                  },
+                  {
+                    "id": "kp2",
+                    "kind": "sym",
+                    "tex": "+"
+                  },
+                  {
+                    "id": "k3",
+                    "kind": "sym",
+                    "tex": "b^2",
+                    "role": "aux"
+                  }
+                ]
+              },
+              "c2": {
+                "id": "eq",
+                "kind": "row",
+                "children": [
+                  {
+                    "id": "k1",
+                    "kind": "sym",
+                    "tex": "4a^2x^2",
+                    "role": "result"
+                  },
+                  {
+                    "id": "kp1",
+                    "kind": "sym",
+                    "tex": "+"
+                  },
+                  {
+                    "id": "k2",
+                    "kind": "sym",
+                    "tex": "4abx",
+                    "role": "result"
+                  },
+                  {
+                    "id": "kp2",
+                    "kind": "sym",
+                    "tex": "+"
+                  },
+                  {
+                    "id": "k3",
+                    "kind": "sym",
+                    "tex": "b^2",
+                    "role": "result"
+                  }
+                ]
+              }
+            },
+            "steps": [
+              {
+                "id": "cs1",
+                "from": "c0",
+                "to": "c1",
+                "badge": "Apply Binomial Square",
+                "note": "Expand using (p + q)\u00b2 = p\u00b2 + 2pq + q\u00b2."
+              },
+              {
+                "id": "cs2",
+                "from": "c1",
+                "to": "c2",
+                "badge": "Simplify Terms",
+                "note": "Compute (2ax)\u00b2 = 4a\u00b2x\u00b2 and 2(2ax)(b) = 4abx."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "alt5_sqrt",
+        "from": "m4",
+        "to": "m5",
+        "badge": "Square Root Both Sides",
+        "note": "Take \u00b1\u221a of both sides to undo the square."
+      },
+      {
+        "id": "alt6_solve_x",
+        "from": "m5",
+        "to": "m6",
+        "badge": "Isolate x",
+        "note": "Subtract b and divide by 2a \u2014 arriving at the exact same Quadratic Formula!",
+        "callout": "2ax = -b \\pm \\sqrt{b^2 - 4ac} \\;\\Rightarrow\\; x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}"
+      }
+    ]
+  }
+]

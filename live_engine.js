@@ -12,6 +12,7 @@
 
   const LS_DECKS_KEY = 'stepflow_v8_live_decks';
   const LS_OVERRIDES_KEY = 'stepflow_v8_live_overrides';
+  const LS_APPROACHES_KEY = 'stepflow_v9_approaches';
 
   const MATH_NODE_SPEC = `MathNode kinds:
 - { "id": "...", "kind": "sym", "tex": "x", "role"?: "neutral"|"focus"|"aux"|"result"|"cancel" }
@@ -94,7 +95,7 @@ CRITICAL:
 - FOCUS ONLY on the sub-expression being transformed! Do NOT drag along large untouched sibling terms unless essential.
 - Include "callout" with a concise LaTeX formula/rule whenever applying an identity, substitution, or rule.`;
 
-  const EXPLAIN_PROMPT = `You are a concise math tutor inside StepFlow Math V8.
+  const EXPLAIN_PROMPT = `You are a concise math tutor inside StepFlow Math V9.
 Explain the single transition from \`fromState\` to \`toState\` clearly.
 Return ONLY valid JSON (no markdown fences):
 {
@@ -102,6 +103,52 @@ Return ONLY valid JSON (no markdown fences):
   "bullets": ["Short step/reason 1", "Short step/reason 2", "Short step/reason 3"],
   "ruleFormula": "Optional short identity, e.g. 1 + sin(2x) = (cos x + sin x)²"
 }`;
+
+  const APPROACH_PROMPT = `You are creating an ALTERNATIVE SOLUTION APPROACH for StepFlow Math V9 (displayed as a new parallel track on the SVG Metro Map).
+The existing question and approach(es) are provided below — propose a genuinely DIFFERENT, valid method that starts from the SAME problem and reaches the SAME final answer!
+Return ONLY valid JSON matching this schema:
+{
+  "id": "short-approach-slug",
+  "label": "Short Method Name (2-4 words)",
+  "subtitle": "1-line comparison (e.g. 'Fraction-free method, faster for exams')",
+  "states": { "m0": <MathNode>, "m1": <MathNode>, ... },
+  "steps": [
+    {
+      "id": "m1_slug",
+      "from": "m0",
+      "to": "m1",
+      "badge": "Short Rule Label",
+      "note": "Clear 1-line explanation.",
+      "callout": "Optional concise LaTeX formula/rule shown inside the animation"
+    }
+  ]
+}
+
+${MATH_NODE_SPEC}
+
+Keep the track clean and focused (4 to 8 steps).`;
+
+  const CHECK_IDEA_PROMPT = `You are a supportive math tutor inside StepFlow Math V9.
+A student has proposed their OWN idea/approach for solving the problem below.
+Evaluate their idea accurately and kindly, and if it is VALID (even if longer), also provide a step-by-step animated "approach" track so they can watch their own idea solved!
+Return ONLY valid JSON (no markdown fences):
+{
+  "verdict": "valid" | "longer" | "snag",
+  "headline": "Short verdict line (e.g. 'Great idea — completely valid!' or 'Good start, hits a snag at Step 2')",
+  "feedback": "2-3 clear, encouraging sentences explaining why it works or exactly where it gets stuck and what to try instead.",
+  "tips": ["Short tip 1", "Short tip 2"],
+  "approach": null OR {
+    "id": "student-method-slug",
+    "label": "Short Label (2-4 words)",
+    "subtitle": "Student's approach",
+    "states": { "m0": <MathNode>, ... },
+    "steps": [
+      { "id": "m1_slug", "from": "m0", "to": "m1", "badge": "Rule", "note": "Clear 1-line note.", "callout": "Optional LaTeX rule" }
+    ]
+  }
+}
+
+${MATH_NODE_SPEC}`;
 
   function unescapeHtml(str) {
     const t = document.createElement('textarea');
@@ -380,6 +427,40 @@ Return ONLY valid JSON (no markdown fences):
   function saveOverrides(obj) {
     localStorage.setItem(LS_OVERRIDES_KEY, JSON.stringify(obj));
   }
+  function loadSavedApproaches() {
+    try { return JSON.parse(localStorage.getItem(LS_APPROACHES_KEY) || '{}'); } catch { return {}; }
+  }
+  function saveSavedApproaches(obj) {
+    localStorage.setItem(LS_APPROACHES_KEY, JSON.stringify(obj));
+  }
+
+  function validateApproach(raw) {
+    if (!raw || typeof raw !== 'object') return { ok: false, error: 'Approach JSON must be an object.' };
+    const id = typeof raw.id === 'string' && /^[a-zA-Z0-9_-]{2,64}$/.test(raw.id)
+      ? raw.id.trim()
+      : makeSlug(raw.label || 'alt', 'ap');
+    const label = String(raw.label || raw.title || 'Alternative').trim();
+    const res = validateDeck({
+      id,
+      title: label,
+      subtitle: String(raw.subtitle || '').trim(),
+      states: raw.states,
+      steps: raw.steps,
+    });
+    if (!res.ok) return { ok: false, error: res.error };
+    return {
+      ok: true,
+      approach: {
+        id,
+        label,
+        subtitle: String(raw.subtitle || '').trim(),
+        isLive: true,
+        isUserApproach: true,
+        states: res.deck.states,
+        steps: res.deck.steps,
+      },
+    };
+  }
 
   function makeSlug(text, prefix = 'lv') {
     const base = String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'item';
@@ -394,19 +475,28 @@ Return ONLY valid JSON (no markdown fences):
     getStepBreakdowns,
     validateDeck,
     validateBreakdown,
+    validateApproach,
     callBrowserAI,
     buildDeckPrompt: (q) => `${DECK_PROMPT}\n\nMath question to solve and animate:\n${String(q || '').trim()}\n`,
     buildBreakdownPrompt: (title, st, fs, ts, hint = '') =>
       `${BREAKDOWN_PROMPT}\n\nProblem context: ${title}\nStep badge: ${st.badge || ''}\nStep note: ${st.note || ''}${hint.trim() ? `\nUser question / confusion / specific focus to address: ${hint.trim()}` : ''}\n\nfromState JSON:\n${JSON.stringify(fs)}\n\ntoState JSON:\n${JSON.stringify(ts)}\n`,
     buildExplainPrompt: (title, st, fs, ts) =>
       `${EXPLAIN_PROMPT}\n\nProblem: ${title}\nStep: ${st.badge || ''} — ${st.note || ''}\nfromState: ${JSON.stringify(fs)}\ntoState: ${JSON.stringify(ts)}\n`,
+    buildApproachPrompt: (title, startNode, existingLabels, hint = '') =>
+      `${APPROACH_PROMPT}\n\nProblem: ${title}\nExisting approach(es): ${existingLabels.join(', ')}\nStarting equation AST: ${JSON.stringify(startNode || {})}${hint.trim() ? `\nUser preference / hint: ${hint.trim()}` : ''}\n`,
+    buildCheckIdeaPrompt: (title, startNode, ideaText) =>
+      `${CHECK_IDEA_PROMPT}\n\nProblem: ${title}\nStarting equation AST: ${JSON.stringify(startNode || {})}\n\nStudent's own idea / thought:\n${String(ideaText || '').trim()}\n`,
     deckPromptSystem: DECK_PROMPT,
     breakdownPromptSystem: BREAKDOWN_PROMPT,
     explainPromptSystem: EXPLAIN_PROMPT,
+    approachPromptSystem: APPROACH_PROMPT,
+    checkIdeaPromptSystem: CHECK_IDEA_PROMPT,
     loadLiveDecks,
     saveLiveDecks,
     loadOverrides,
     saveOverrides,
+    loadSavedApproaches,
+    saveSavedApproaches,
     makeSlug,
   };
 })();
