@@ -20,7 +20,7 @@
 
   const VALID_KINDS = new Set(['sym', 'row', 'frac', 'term', 'paren', 'root', 'func', 'integral']);
   const VALID_ROLES = new Set(['neutral', 'focus', 'aux', 'result', 'cancel']);
-  const DIFF_RE = /(?:^|[^a-zA-Z\\])(?:d|\\mathrm\{d\})\s*(?:\\,|\\;|\\!|\s)*(?:\\theta|\\phi|x|t|u|v|y|z|s|r|w)(?![a-zA-Z])/;
+  const DIFF_RE = /(?:^|[^a-zA-Z\\])(?:d|\\mathrm\{d\})\s*(?:\\,|\\;|\\!|\s)*(?:\\theta|\\phi|\\alpha|\\beta|\\gamma|\\omega|\\tau|\\lambda|[a-zA-Z])(?![a-zA-Z])/;
 
   const LS_DECKS_KEY = 'stepflow_v8_live_decks';
   const LS_OVERRIDES_KEY = 'stepflow_v8_live_overrides';

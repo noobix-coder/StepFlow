@@ -8,7 +8,7 @@
  *   - #tutorInput   (Floating AI Tutor chat drawer)
  */
 (function () {
-  const DIFF_RE = /(?:^|[^a-zA-Z\\])(?:d|\\mathrm\{d\})\s*(?:\\,|\\;|\\!|\s)*(?:\\theta|\\phi|x|t|u|v|y|z|s|r|w)(?![a-zA-Z])/;
+  const DIFF_RE = /(?:^|[^a-zA-Z\\])(?:d|\\mathrm\{d\})\s*(?:\\,|\\;|\\!|\s)*(?:\\theta|\\phi|\\alpha|\\beta|\\gamma|\\omega|\\tau|\\lambda|[a-zA-Z])(?![a-zA-Z])/;
   const INT_RE = /\\int\b|∫/;
   const LATEX_SIGNAL_RE = /\\[a-zA-Z]+|\^|_|[∫√πθ∞±≤≥∑]/;
 
