@@ -531,14 +531,18 @@
     }
     @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
   </style>
-  <link rel="stylesheet" href="./live_styles.css?v=0ce7fc23" />
-  <link rel="stylesheet" href="./metro_map.css?v=0ce7fc23" />
+  <link rel="stylesheet" href="./live_styles.css?v=44d83d0f" />
+  <link rel="stylesheet" href="./metro_map.css?v=44d83d0f" />
+  <link rel="stylesheet" href="./ai_tutor.css?v=44d83d0f" />
+  <link rel="stylesheet" href="./math_keypad.css?v=44d83d0f" />
   <script>window.__STEPFLOW_STATUS_MAP__ = {"quadratic-formula-v3|":"./data/decks/quadratic-formula-v3/status/main.json","quadratic-formula-v3|bd-02-simplify-simplify-0d9bc1":"./data/decks/quadratic-formula-v3/status/f8592ab48284.json","quadratic-formula-v3|why_b_over_2a_sq":"./data/decks/quadratic-formula-v3/status/2a5dd3497f5b.json","trig-integral-v3|":"./data/decks/trig-integral-v3/status/main.json","trig-integral-v3|partial_fractions_solve":"./data/decks/trig-integral-v3/status/be0f1ce159d3.json","log-trig-integral-v4|":"./data/decks/log-trig-integral-v4/status/main.json","log-trig-integral-v4|bd-01-rewrite-denom-factor-de-8368e8":"./data/decks/log-trig-integral-v4/status/65c24cb3f497.json","log-trig-integral-v4|verify_v_derivative":"./data/decks/log-trig-integral-v4/status/45e4c34424fd.json","log-trig-integral-v4|find_du_chain_rule":"./data/decks/log-trig-integral-v4/status/b8a7409a0d02.json","log-trig-integral-v4|assemble_ibp_parts":"./data/decks/log-trig-integral-v4/status/3d503af33c6a.json","log-trig-integral-v4|assemble_ibp_parts/ibp-u-du-dv-v-derivation":"./data/decks/log-trig-integral-v4/status/0ac463bbdbbd.json","log-trig-integral-v4|why_two_minus_sq":"./data/decks/log-trig-integral-v4/status/ea38480b3a81.json","integral-square-root-tangent|":"./data/decks/integral-square-root-tangent/status/main.json","integral-square-root-tangent|quartic-partial-fractions":"./data/decks/integral-square-root-tangent/status/e662040c16f5.json","integral-square-root-tangent|complete-square-integration-bridge":"./data/decks/integral-square-root-tangent/status/bfb38e4195ca.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge":"./data/decks/integral-square-root-tangent/status/d585a151929b.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/split-and-group-integrand-bridge":"./data/decks/integral-square-root-tangent/status/6fe2fd78156d.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/integrate-log-and-arctan-bridge":"./data/decks/integral-square-root-tangent/status/5a34dd9c3d99.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/integrate-log-and-arctan-bridge/log-integral-u-sub-bridge":"./data/decks/integral-square-root-tangent/status/554840d78d20.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/integrate-log-and-arctan-bridge/log-integral-u-sub-bridge/u-sub-logarithmic-integrals-bridge":"./data/decks/integral-square-root-tangent/status/381756f21eed.json","u-integrate-ln-x-2x-x-2-with-a7722a|":"./data/decks/u-integrate-ln-x-2x-x-2-with-a7722a/status/main.json","u-integrate-ln-x-2x-x-2-with-a7722a|ibp-lnx-over-x2":"./data/decks/u-integrate-ln-x-2x-x-2-with-a7722a/status/62e6216f6389.json","u-integrate-ln-x-2x-x-2-with-a7722a|ibp-lnx-over-x2/rewrite-lnx-over-x2-for-ibp":"./data/decks/u-integrate-ln-x-2x-x-2-with-a7722a/status/c7236059df35.json","int-1-over-1-plus-lnx|":"./data/decks/int-1-over-1-plus-lnx/status/main.json"};</script>
-  <script src="./live_animator.js?v=0ce7fc23"></script>
-  <script src="./live_engine.js?v=0ce7fc23"></script>
-  <script src="./hybrid_adapter.js?v=0ce7fc23"></script>
-  <script src="./metro_map.js?v=0ce7fc23"></script>
-  <script src="./metro_integration.js?v=0ce7fc23"></script>
+  <script src="./live_animator.js?v=44d83d0f"></script>
+  <script src="./live_engine.js?v=44d83d0f"></script>
+  <script src="./hybrid_adapter.js?v=44d83d0f"></script>
+  <script src="./metro_map.js?v=44d83d0f"></script>
+  <script src="./metro_integration.js?v=44d83d0f"></script>
+  <script src="./ai_tutor.js?v=44d83d0f"></script>
+  <script src="./math_keypad.js?v=44d83d0f"></script>
 </head>
 <body>
   <header>
@@ -909,7 +913,7 @@
             </div>
             <div>
               <label for="apiKeyInput" id="apiKeyLbl">API Key (never saved to disk)</label>
-              <input id="apiKeyInput" type="password" placeholder="Optional if env var is set" />
+              <input id="apiKeyInput" type="password" placeholder="Optional — or use Copy Prompt" />
             </div>
           </div>
         </div>
@@ -994,6 +998,11 @@
       else window.showStartState();
     };
     window.__jumpIntoTreePath = (p, idx = 0, hint = '') => jumpIntoTreeStep(p, idx, hint);
+    window.__refreshOutlineTree = () => refreshOutlineTree();
+    window.__refreshAfterPatch = async (deckId) => {
+      await refreshDeckList();
+      if (deckId) await openDeck(deckId);
+    };
     window.__onLiveClipEnded = (reversing, targetState) => {
       if (reversing) window.renderUI(false);
       if (autoPlay && !reversing) {
@@ -2086,6 +2095,7 @@
     }
 
     async function openDeck(deckId) {
+      window.__stepflowActiveApproachId = null;
       currentDeckId = deckId;
       navStack = [{ path: [], label: 'Solution', savedIndex: 0 }];
       renderQuestionSidebar();
@@ -2325,10 +2335,19 @@
       finally { btn.disabled = false; btn.textContent = 'Create & Animate'; }
     };
 
-    // Keyboard shortcuts
+    // Keyboard shortcuts (ignore while typing in any input/textarea/drawer/modal)
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { speedPopover.classList.remove('open'); speedMenuBtn.classList.remove('active'); return; }
+      if (e.key === 'Escape') {
+        speedPopover.classList.remove('open');
+        speedMenuBtn.classList.remove('active');
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const tgt = e.target;
+      const tag = (tgt && tgt.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (tgt && tgt.isContentEditable)) return;
       if (document.querySelector('.modal-backdrop.open')) return;
+      if (document.getElementById('aiTutorDrawer')?.classList.contains('open')) return;
       if (!manifest) return;
       if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); stepForward(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); stepBackward(); }

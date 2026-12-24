@@ -48,7 +48,11 @@
 }
 
 .lv-callout {
-  padding: 8px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
   border-radius: 10px;
   background: #1d2232;
   border: 1.4px solid #c9a635;
@@ -59,6 +63,10 @@
   opacity: 0;
   transform: translateY(-8px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+.lv-callout-line {
+  white-space: nowrap;
+  text-align: center;
 }
 html[data-theme="light"] .lv-callout {
   background: #fefce8;
@@ -76,7 +84,6 @@ html[data-theme="light"] .lv-callout {
   font-size: calc(24px * var(--video-zoom));
   line-height: 1.25;
   white-space: nowrap;
-  max-width: 100%;
 }
 
 .lv-tok {
@@ -86,8 +93,11 @@ html[data-theme="light"] .lv-callout {
   will-change: transform, opacity;
   vertical-align: middle;
 }
-.lv-row { gap: 0.22em; }
-.lv-sym { padding: 0 0.04em; }
+.lv-row { gap: 0.03em; }
+.lv-sym { padding: 0 0.01em; }
+.lv-binop { margin: 0 0.2em; }
+.lv-relop { margin: 0 0.24em; }
+.lv-comma { margin-right: 0.22em; }
 .lv-frac {
   flex-direction: column;
   align-items: center;

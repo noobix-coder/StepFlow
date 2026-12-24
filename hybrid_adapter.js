@@ -84,11 +84,72 @@
     return deckObj;
   }
 
+  // V10: Track active alternative approach ID so uniform 5x5 breakdowns & explain work on EVERY track!
+  window.__stepflowActiveApproachId = null;
+
+  const staticApproachesCache = new Map();
+  async function getStaticApproaches(deckId) {
+    if (!staticApproachesCache.has(deckId)) {
+      try {
+        const r = await origFetch(`./data/decks/${deckId}/approaches.json`);
+        staticApproachesCache.set(deckId, r.ok ? await r.json() : []);
+      } catch {
+        staticApproachesCache.set(deckId, []);
+      }
+    }
+    return JSON.parse(JSON.stringify(staticApproachesCache.get(deckId) || []));
+  }
+
+  async function loadApproachObject(deckId, apId) {
+    if (!deckId || !apId) return null;
+    const store = E.loadSavedApproaches();
+    const savedList = Array.isArray(store[deckId]) ? store[deckId] : [];
+    const hitSaved = savedList.find((x) => x.id === apId);
+    if (hitSaved) return JSON.parse(JSON.stringify(hitSaved));
+    const builtIn = await getStaticApproaches(deckId);
+    const hitBuiltIn = builtIn.find((x) => x.id === apId);
+    return hitBuiltIn ? JSON.parse(JSON.stringify(hitBuiltIn)) : null;
+  }
+
+  async function saveMutableApproach(deckId, apObj) {
+    const store = E.loadSavedApproaches();
+    const list = Array.isArray(store[deckId]) ? store[deckId] : [];
+    const idx = list.findIndex((x) => x.id === apObj.id);
+    if (idx >= 0) list[idx] = apObj;
+    else list.push(apObj);
+    store[deckId] = list;
+    E.saveSavedApproaches(store);
+    if (typeof window.__invalidateMetroTree === 'function') window.__invalidateMetroTree();
+  }
+
   async function loadMergedDeck(deckId) {
     const liveDecks = E.loadLiveDecks();
     if (liveDecks[deckId]) return JSON.parse(JSON.stringify(liveDecks[deckId]));
     const sd = await getStaticDeckSource(deckId);
     return sd ? applyOverrides(sd) : null;
+  }
+
+  async function loadActiveScopeRoot(deckId) {
+    const apId = window.__stepflowActiveApproachId;
+    if (apId) {
+      const ap = await loadApproachObject(deckId, apId);
+      if (ap) {
+        return {
+          isApproach: true,
+          apId,
+          root: {
+            ...ap,
+            id: `${deckId}__ap__${ap.id}`,
+            deckId,
+            title: ap.label || ap.title || ap.id,
+            isLive: true,
+          },
+          rawAp: ap,
+        };
+      }
+    }
+    const deck = await loadMergedDeck(deckId);
+    return deck ? { isApproach: false, apId: null, root: deck, rawAp: null } : null;
   }
 
   function resolveNode(deckObj, pathArr) {
@@ -134,7 +195,7 @@
     }
   }
 
-  function buildLiveManifest(deckObj, pathArr) {
+  function buildLiveManifest(deckObj, pathArr, opts = {}) {
     const node = resolveNode(deckObj, pathArr);
     if (!node) return null;
     const depth = pathArr.length;
@@ -155,6 +216,8 @@
         callout: st.callout || '',
         from: st.from,
         to: st.to,
+        fromAst: states[st.from] || null,
+        toAst: states[st.to] || null,
         ready: true,
         isLive: true,
         clip: `live://fwd/${st.id}`,
@@ -188,15 +251,18 @@
     }
 
     return {
-      id: [deckObj.id, ...pathArr].join('__'),
-      deckId: deckObj.id,
+      id: [opts.deckId || deckObj.id, ...(opts.isApproach ? ['ap', opts.approachId] : []), ...pathArr].join('__'),
+      deckId: opts.deckId || deckObj.id,
       path: pathArr,
       depth,
       maxDepth: E.MAX_BREAKDOWN_DEPTH,
-      title: node.title || deckObj.title,
+      title: opts.titleOverride || node.title || deckObj.title,
       subtitle: node.subtitle || '',
       isBreakdown: depth > 0,
       isLive: true,
+      isApproach: Boolean(opts.isApproach),
+      approachId: opts.approachId || null,
+      approachLabel: opts.approachLabel || null,
       states,
       poster: `live://start/${steps[0]?.from || Object.keys(states)[0] || ''}`,
       totalSteps: steps.length,
@@ -310,6 +376,10 @@
     let m = p.match(/^\/api\/decks\/([^/]+)\/tree$/);
     if (m && method === 'GET') {
       const did = m[1];
+      if (window.__stepflowActiveApproachId) {
+        const scope = await loadActiveScopeRoot(did);
+        if (scope?.isApproach) return jsonResp(buildTree({ ...scope.root, id: did }));
+      }
       const liveDecks = E.loadLiveDecks();
       const ovs = E.loadOverrides();
       if (liveDecks[did]) return jsonResp(buildTree(liveDecks[did]));
@@ -322,8 +392,8 @@
 
     m = p.match(/^\/api\/decks\/([^/]+)\/source$/);
     if (m && method === 'GET') {
-      const deck = await loadMergedDeck(m[1]);
-      return deck ? jsonResp(deck) : jsonResp({ error: 'Not found' }, 404);
+      const scope = await loadActiveScopeRoot(m[1]);
+      return scope ? jsonResp(scope.root) : jsonResp({ error: 'Not found' }, 404);
     }
 
     m = p.match(/^\/api\/decks\/([^/]+)\/status$/);
@@ -331,6 +401,20 @@
       const did = m[1];
       const pathStr = decodeURIComponent(u.searchParams.get('path') || '');
       const pathArr = pathStr ? pathStr.split('/').filter(Boolean) : [];
+      if (window.__stepflowActiveApproachId) {
+        const scope = await loadActiveScopeRoot(did);
+        if (scope?.isApproach) {
+          const baseDeck = await loadMergedDeck(did);
+          const man = buildLiveManifest(scope.root, pathArr, {
+            deckId: did,
+            isApproach: true,
+            approachId: scope.apId,
+            approachLabel: scope.rawAp.label || scope.apId,
+            titleOverride: pathArr.length === 0 ? (baseDeck?.title || scope.root.title) : undefined,
+          });
+          return jsonResp({ deckId: did, path: pathArr, job: null, manifest: man });
+        }
+      }
       const liveDecks = E.loadLiveDecks();
       const ovs = E.loadOverrides();
       const key = `${did}|${pathStr}`;
@@ -384,26 +468,26 @@
     m = p.match(/^\/api\/decks\/([^/]+)\/breakdown\/prompt$/);
     if (m && method === 'POST') {
       const b = readBody();
-      const deck = await loadMergedDeck(m[1]);
-      if (!deck) return jsonResp({ error: 'Question not found.' }, 404);
-      const node = resolveNode(deck, b.path || []);
+      const scope = await loadActiveScopeRoot(m[1]);
+      if (!scope) return jsonResp({ error: 'Question not found.' }, 404);
+      const node = resolveNode(scope.root, b.path || []);
       const st = (node?.steps || []).find((s) => s.id === b.stepId);
       if (!st) return jsonResp({ error: 'Step not found.' }, 404);
       return jsonResp({
-        prompt: E.buildBreakdownPrompt(node.title || deck.title, st, node.states[st.from], node.states[st.to], b.userHint || ''),
+        prompt: E.buildBreakdownPrompt(node.title || scope.root.title, st, node.states[st.from], node.states[st.to], b.userHint || ''),
       });
     }
 
     m = p.match(/^\/api\/decks\/([^/]+)\/explain\/prompt$/);
     if (m && method === 'POST') {
       const b = readBody();
-      const deck = await loadMergedDeck(m[1]);
-      if (!deck) return jsonResp({ error: 'Question not found.' }, 404);
-      const node = resolveNode(deck, b.path || []);
+      const scope = await loadActiveScopeRoot(m[1]);
+      if (!scope) return jsonResp({ error: 'Question not found.' }, 404);
+      const node = resolveNode(scope.root, b.path || []);
       const st = (node?.steps || []).find((s) => s.id === b.stepId);
       if (!st) return jsonResp({ error: 'Step not found.' }, 404);
       return jsonResp({
-        prompt: E.buildExplainPrompt(node.title || deck.title, st, node.states[st.from], node.states[st.to]),
+        prompt: E.buildExplainPrompt(node.title || scope.root.title, st, node.states[st.from], node.states[st.to]),
       });
     }
 
@@ -444,11 +528,11 @@
         const parentPath = Array.isArray(b.path) ? b.path : [];
         const targetDepth = parentPath.length + 1;
         if (targetDepth > E.MAX_BREAKDOWN_DEPTH) {
-          return jsonResp({ error: `Maximum sub-step level (${E.MAX_BREAKDOWN_DEPTH}) reached.` }, 400);
+          return jsonResp({ error: `Maximum sub-step level (${E.MAX_BREAKDOWN_DEPTH}) reached. Use AI Tutor for further discussion.` }, 400);
         }
-        const deck = await loadMergedDeck(did);
-        if (!deck) return jsonResp({ error: 'Question not found.' }, 404);
-        const node = resolveNode(deck, parentPath);
+        const scope = await loadActiveScopeRoot(did);
+        if (!scope) return jsonResp({ error: 'Question not found.' }, 404);
+        const node = resolveNode(scope.root, parentPath);
         const st = (node?.steps || []).find((s) => s.id === b.stepId);
         if (!st) return jsonResp({ error: 'Step not found.' }, 404);
         const existing = E.getStepBreakdowns(st);
@@ -460,7 +544,7 @@
         if (b.jsonText && String(b.jsonText).trim()) {
           raw = JSON.parse(E.sanitizePastedJson(b.jsonText));
         } else {
-          const userP = `Problem context: ${node.title || deck.title}\nStep: ${st.badge} — ${st.note || ''}${b.userHint ? `\nUser focus: ${b.userHint}` : ''}\nfromState: ${JSON.stringify(node.states[st.from])}\ntoState: ${JSON.stringify(node.states[st.to])}`;
+          const userP = `Problem context: ${node.title || scope.root.title}\nStep: ${st.badge} — ${st.note || ''}${b.userHint ? `\nUser focus: ${b.userHint}` : ''}\nfromState: ${JSON.stringify(node.states[st.from])}\ntoState: ${JSON.stringify(node.states[st.to])}`;
           const aiText = await E.callBrowserAI(E.breakdownPromptSystem, userP, b.provider || 'gemini', b.apiKey);
           raw = JSON.parse(E.sanitizePastedJson(aiText));
           if (!raw.id) raw.id = E.makeSlug(st.badge || 'bd', 'bd');
@@ -468,22 +552,34 @@
         const v = E.validateBreakdown(raw, targetDepth);
         if (!v.ok) return jsonResp({ error: `Validation failed: ${v.error}` }, 400);
 
-        const liveDecks = E.loadLiveDecks();
-        if (liveDecks[did]) {
-          const targetNode = resolveNode(liveDecks[did], parentPath);
+        if (scope.isApproach) {
+          const apCopy = scope.rawAp;
+          const targetNode = resolveNode(apCopy, parentPath);
           const targetSt = targetNode.steps.find((s) => s.id === b.stepId);
           const list = E.getStepBreakdowns(targetSt).filter((x) => x.id !== v.breakdown.id);
           list.push(v.breakdown);
           delete targetSt.breakdown;
           targetSt.breakdowns = list;
-          E.saveLiveDecks(liveDecks);
+          await saveMutableApproach(did, apCopy);
         } else {
-          const ovs = E.loadOverrides();
-          if (!ovs[did]) ovs[did] = { breakdowns: [], explains: [] };
-          ovs[did].breakdowns = ovs[did].breakdowns.filter((x) => !(x.stepId === b.stepId && x.breakdown.id === v.breakdown.id));
-          ovs[did].breakdowns.push({ parentPath, stepId: b.stepId, breakdown: v.breakdown });
-          E.saveOverrides(ovs);
+          const liveDecks = E.loadLiveDecks();
+          if (liveDecks[did]) {
+            const targetNode = resolveNode(liveDecks[did], parentPath);
+            const targetSt = targetNode.steps.find((s) => s.id === b.stepId);
+            const list = E.getStepBreakdowns(targetSt).filter((x) => x.id !== v.breakdown.id);
+            list.push(v.breakdown);
+            delete targetSt.breakdown;
+            targetSt.breakdowns = list;
+            E.saveLiveDecks(liveDecks);
+          } else {
+            const ovs = E.loadOverrides();
+            if (!ovs[did]) ovs[did] = { breakdowns: [], explains: [] };
+            ovs[did].breakdowns = ovs[did].breakdowns.filter((x) => !(x.stepId === b.stepId && x.breakdown.id === v.breakdown.id));
+            ovs[did].breakdowns.push({ parentPath, stepId: b.stepId, breakdown: v.breakdown });
+            E.saveOverrides(ovs);
+          }
         }
+        if (typeof window.__invalidateMetroTree === 'function') window.__invalidateMetroTree();
 
         const bdPath = [...parentPath, v.breakdown.id];
         return jsonResp({
@@ -504,8 +600,9 @@
         const did = m[1];
         const b = readBody();
         const scopePath = Array.isArray(b.path) ? b.path : [];
-        const deck = await loadMergedDeck(did);
-        const node = resolveNode(deck, scopePath);
+        const scope = await loadActiveScopeRoot(did);
+        if (!scope) return jsonResp({ error: 'Question not found.' }, 404);
+        const node = resolveNode(scope.root, scopePath);
         const st = (node?.steps || []).find((s) => s.id === b.stepId);
         if (!st) return jsonResp({ error: 'Step not found.' }, 404);
         let exp;
@@ -518,7 +615,7 @@
             ruleFormula: String(parsed.ruleFormula || '').trim(),
           };
         } else {
-          const userP = `Problem: ${node.title || deck.title}\nStep: ${st.badge} — ${st.note || ''}\nfromState: ${JSON.stringify(node.states[st.from])}\ntoState: ${JSON.stringify(node.states[st.to])}`;
+          const userP = `Problem: ${node.title || scope.root.title}\nStep: ${st.badge} — ${st.note || ''}\nfromState: ${JSON.stringify(node.states[st.from])}\ntoState: ${JSON.stringify(node.states[st.to])}`;
           const aiText = await E.callBrowserAI(E.explainPromptSystem, userP, b.provider || 'gemini', b.apiKey);
           const parsed = JSON.parse(E.sanitizePastedJson(aiText));
           exp = {
@@ -527,18 +624,26 @@
             ruleFormula: String(parsed.ruleFormula || '').trim(),
           };
         }
-        const liveDecks = E.loadLiveDecks();
-        if (liveDecks[did]) {
-          const tNode = resolveNode(liveDecks[did], scopePath);
+        if (scope.isApproach) {
+          const apCopy = scope.rawAp;
+          const tNode = resolveNode(apCopy, scopePath);
           const tSt = tNode.steps.find((s) => s.id === b.stepId);
           tSt.explain = exp;
-          E.saveLiveDecks(liveDecks);
+          await saveMutableApproach(did, apCopy);
         } else {
-          const ovs = E.loadOverrides();
-          if (!ovs[did]) ovs[did] = { breakdowns: [], explains: [] };
-          ovs[did].explains = ovs[did].explains.filter((x) => !(x.stepId === b.stepId && (x.path || []).join('/') === scopePath.join('/')));
-          ovs[did].explains.push({ path: scopePath, stepId: b.stepId, explain: exp });
-          E.saveOverrides(ovs);
+          const liveDecks = E.loadLiveDecks();
+          if (liveDecks[did]) {
+            const tNode = resolveNode(liveDecks[did], scopePath);
+            const tSt = tNode.steps.find((s) => s.id === b.stepId);
+            tSt.explain = exp;
+            E.saveLiveDecks(liveDecks);
+          } else {
+            const ovs = E.loadOverrides();
+            if (!ovs[did]) ovs[did] = { breakdowns: [], explains: [] };
+            ovs[did].explains = ovs[did].explains.filter((x) => !(x.stepId === b.stepId && (x.path || []).join('/') === scopePath.join('/')));
+            ovs[did].explains.push({ path: scopePath, stepId: b.stepId, explain: exp });
+            E.saveOverrides(ovs);
+          }
         }
         return jsonResp({ ok: true, explain: exp, cached: false });
       } catch (e) {
@@ -550,10 +655,27 @@
     if (m && method === 'DELETE') {
       const did = m[1];
       const pathStr = decodeURIComponent(u.searchParams.get('path') || '');
-      const targetId = pathStr.split('/').filter(Boolean).pop();
+      const pArr = pathStr.split('/').filter(Boolean);
+      const targetId = pArr[pArr.length - 1];
+      if (window.__stepflowActiveApproachId) {
+        const scope = await loadActiveScopeRoot(did);
+        if (scope?.isApproach) {
+          const apCopy = scope.rawAp;
+          const parent = resolveNode(apCopy, pArr.slice(0, -1));
+          if (parent) {
+            parent.steps.forEach((st) => {
+              const rem = E.getStepBreakdowns(st).filter((b) => b.id !== targetId);
+              delete st.breakdown;
+              if (rem.length) st.breakdowns = rem;
+              else delete st.breakdowns;
+            });
+            await saveMutableApproach(did, apCopy);
+          }
+          return jsonResp({ ok: true });
+        }
+      }
       const liveDecks = E.loadLiveDecks();
       if (liveDecks[did]) {
-        const pArr = pathStr.split('/').filter(Boolean);
         const parent = resolveNode(liveDecks[did], pArr.slice(0, -1));
         if (parent) {
           parent.steps.forEach((st) => {
@@ -564,12 +686,14 @@
           });
           E.saveLiveDecks(liveDecks);
         }
+        if (typeof window.__invalidateMetroTree === 'function') window.__invalidateMetroTree();
         return jsonResp({ ok: true });
       }
       const ovs = E.loadOverrides();
       if (ovs[did]) {
         ovs[did].breakdowns = (ovs[did].breakdowns || []).filter((x) => x.breakdown.id !== targetId);
         E.saveOverrides(ovs);
+        if (typeof window.__invalidateMetroTree === 'function') window.__invalidateMetroTree();
         return jsonResp({ ok: true });
       }
       return jsonResp({ error: 'Curated breakdown cannot be deleted on the public site.' }, 403);
@@ -697,9 +821,11 @@
             const fromNode = m.states[fromKey];
             const toNode = m.states[toKey];
 
+            const landingCallout = targetState > 0 ? ((m.steps[targetState - 1] && m.steps[targetState - 1].callout) || '') : '';
             window.__setViewerState(targetState, reversing, revStep);
             A.animateStep(liveStageHost, fromNode, toNode, stepObj, {
               reversing,
+              calloutOverride: landingCallout,
               playbackRate: window.__getPlaybackRate ? window.__getPlaybackRate() : 1,
               onEnded: () => {
                 if (typeof window.__onLiveClipEnded === 'function') window.__onLiveClipEnded(reversing, targetState);

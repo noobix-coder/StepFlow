@@ -1,15 +1,18 @@
 /**
- * StepFlow V9 — Wires the Inline SVG Metro Map into the Viewer seamlessly:
- *  - Replaces plain step dots (#timeline) visually with the branching Metro Map
- *  - Supports switching between multiple approaches (Track 0 = main, Track 1..N = approaches)
- *  - Connects edge breakdown popover clicks straight into V9's breakdown navigation
- *  - Works for curated HD Manim questions, Live KaTeX questions, AND deep breakdowns
+ * StepFlow V10 — Wires the Inline SVG Metro Map + Mid-Path DAG Branching + `Check My Approach`
+ *   - Track 0 = Main solution path; Tracks 1..N = Alternative approaches (mid-path branching supported!)
+ *   - `💡 Check My Approach` lives at Level 0 ONLY (prevents infinite Approach -> Breakdown recursion)
+ *   - Separate `Find Alternative Approach` button REMOVED per V10 design
+ *   - Encouraging feasibility-first checking (`possible` | `longer` | `blocked`)
+ *   - Optional `+ Build Steps` flow only if the user chooses to animate their approach
+ *   - Uniform 5 sibling × 5 nested breakdown support inside EVERY alternative approach via `hybrid_adapter.js`
  */
 (function () {
   const APPROACHES_CACHE = new Map();
   let metro = null;
-  let activeApproachIdx = 0; // 0 = main curated/live deck, 1..N = alternate approaches
+  let activeApproachIdx = 0; // 0 = main deck, 1..N = alternate approaches
   let savedMainManifest = null;
+  let savedMainDeckId = null;
   let currentDeckApproaches = [];
   let cachedTree = null;
   let lastTreeDeckId = null;
@@ -45,14 +48,15 @@
     return Array.isArray(st.breakdowns) && st.breakdowns.length ? st.breakdowns : (st.breakdown ? [st.breakdown] : []);
   }
 
-  async function ensureTreeForDeck(deckId) {
+  async function ensureTreeForDeck(deckId, isApproachActive) {
     if (!deckId) return null;
-    if (lastTreeDeckId === deckId && cachedTree) return cachedTree;
+    const cacheKey = `${deckId}|${isApproachActive ? window.__stepflowActiveApproachId : 'main'}`;
+    if (lastTreeDeckId === cacheKey && cachedTree) return cachedTree;
     try {
       const r = await fetch(`/api/decks/${deckId}/tree`);
       if (r.ok) {
         cachedTree = await r.json();
-        lastTreeDeckId = deckId;
+        lastTreeDeckId = cacheKey;
         return cachedTree;
       }
     } catch {}
@@ -79,7 +83,11 @@
       }
       APPROACHES_CACHE.set(deckId, builtIn);
     }
-    const merged = [...builtIn];
+    // Saved overrides built-in with the same id (so user-added breakdowns/explains persist seamlessly!)
+    const merged = builtIn.map((b) => {
+      const ov = saved.find((s) => s.id === b.id);
+      return ov ? { ...b, ...ov, isUserApproach: Boolean(ov.isUserApproach && !b.id) } : b;
+    });
     saved.forEach((sa) => {
       if (!merged.some((b) => b.id === sa.id)) merged.push({ ...sa, isUserApproach: true });
     });
@@ -87,17 +95,16 @@
   }
 
   function buildApproachManifest(deckId, ap) {
+    const E = window.StepFlowLiveEngine;
     const states = ap.states || {};
     const steps = (ap.steps || []).map((st) => {
-      const bds = (Array.isArray(st.breakdowns) ? st.breakdowns : (st.breakdown ? [st.breakdown] : [])).map((b) => ({
+      const bds = E.getStepBreakdowns(st).map((b) => ({
         id: b.id,
         title: b.title,
         buttonLabel: b.buttonLabel || `Breakdown: ${b.title}`,
         stepCount: (b.steps || []).length,
         cached: true,
         isLive: true,
-        path: [ap.id, b.id],
-        _raw: b,
       }));
       return {
         id: st.id,
@@ -115,9 +122,10 @@
         endPoster: `live://end/${st.id}`,
         quiz: st.quiz || null,
         explain: st.explain || null,
-        canBreakdown: false,
+        canBreakdown: true, // Uniform 5×5 breakdown rules on EVERY track!
         breakdowns: bds,
         breakdown: bds[0] || null,
+        maxSiblingBreakdowns: E.MAX_SIBLING_BREAKDOWNS,
         focusTokens: `${flattenTokens(states[st.from])} ${flattenTokens(states[st.to])}`,
       };
     });
@@ -126,7 +134,7 @@
       deckId,
       path: [],
       depth: 0,
-      maxDepth: 5,
+      maxDepth: E.MAX_BREAKDOWN_DEPTH,
       title: savedMainManifest?.title || ap.label || deckId,
       subtitle: ap.subtitle || '',
       isBreakdown: false,
@@ -143,60 +151,33 @@
     };
   }
 
-  function buildTrackFromApproachBd(deckId, ap, bdObj, parentStep) {
-    const states = bdObj.states || {};
-    const steps = (bdObj.steps || []).map((st) => ({
-      id: st.id,
-      badge: st.badge,
-      note: st.note || '',
-      callout: st.callout || '',
-      from: st.from,
-      to: st.to,
-      fromAst: states[st.from] || null,
-      toAst: states[st.to] || null,
-      ready: true,
-      isLive: true,
-      clip: `live://fwd/${st.id}`,
-      reverseClip: `live://rev/${st.id}`,
-      endPoster: `live://end/${st.id}`,
-      breakdowns: [],
-      breakdown: null,
-      canBreakdown: false,
-      focusTokens: `${flattenTokens(states[st.from])} ${flattenTokens(states[st.to])}`,
-    }));
+  function convertRawBdForPopover(b, basePath) {
+    const bp = [...basePath, b.id];
+    const nested = [];
+    (b.steps || []).forEach((s) => {
+      const list = Array.isArray(s.breakdowns) && s.breakdowns.length ? s.breakdowns : (s.breakdown ? [s.breakdown] : []);
+      list.forEach((child) => nested.push({ ...s, breakdowns: [convertRawBdForPopover(child, bp)] }));
+    });
     return {
-      id: `${deckId}__apbd__${bdObj.id}`,
-      deckId,
-      path: [ap.id, bdObj.id],
-      depth: 1,
-      maxDepth: 5,
-      title: bdObj.title,
-      subtitle: bdObj.subtitle || '',
-      isBreakdown: true,
-      isLive: true,
-      isApproachBd: true,
-      states,
-      poster: `live://start/${steps[0]?.from || Object.keys(states)[0] || ''}`,
-      totalSteps: steps.length,
-      readyCount: steps.length,
-      steps,
-      bigPicture: {
-        parentTitle: ap.label,
-        parentStepBadge: parentStep.badge,
-        parentStepNote: parentStep.note || '',
-        parentFrom: ap.states[parentStep.from] || null,
-        parentTo: ap.states[parentStep.to] || null,
-        depth: 1,
-        maxDepth: 5,
-      },
+      id: b.id,
+      title: b.title,
+      path: bp,
+      steps: (b.steps || []).map((s) => {
+        const list = Array.isArray(s.breakdowns) && s.breakdowns.length ? s.breakdowns : (s.breakdown ? [s.breakdown] : []);
+        return {
+          ...s,
+          breakdowns: list.map((child) => convertRawBdForPopover(child, bp)),
+        };
+      }),
     };
   }
 
   function buildTracksForCurrentView(curManifest, treeObj) {
     const isBd = Boolean(curManifest.path && curManifest.path.length > 0);
-    // Main track (Track 0)
-    const mainSteps = (curManifest.steps || []).map((st) => {
-      const bds = treeObj
+    // Only use savedMainManifest when viewing the root track of an approach — NEVER inside a breakdown!
+    const mainSteps = (!isBd && curManifest.isApproach && savedMainManifest ? savedMainManifest.steps : curManifest.steps) || [];
+    const mainMapped = mainSteps.map((st) => {
+      const bds = ((!curManifest.isApproach || isBd) && treeObj)
         ? findStepBreakdownsInTree(treeObj.steps, curManifest.path || [], st.id)
         : (st.breakdowns || []);
       return {
@@ -213,19 +194,13 @@
     const tracks = [
       {
         id: 'main',
-        label: curManifest.deckId === 'quadratic-formula-v3' && !isBd ? 'Completing the Square' : (isBd ? curManifest.title : 'Method 1'),
+        label: curManifest.deckId === 'quadratic-formula-v3' && !isBd
+          ? 'Completing the Square'
+          : (isBd ? curManifest.title : 'Method 1'),
         subtitle: 'Primary solution path',
-        steps: curManifest.isApproach && savedMainManifest
-          ? (savedMainManifest.steps || []).map((st) => ({
-              id: st.id,
-              badge: st.badge,
-              note: st.note || '',
-              ready: st.ready,
-              fromAst: st.fromAst || null,
-              toAst: st.toAst || null,
-              breakdowns: treeObj ? findStepBreakdownsInTree(treeObj.steps, [], st.id) : (st.breakdowns || []),
-            }))
-          : mainSteps,
+        branchFromStepIndex: 0,
+        mergeAtStepIndex: mainMapped.length,
+        steps: mainMapped,
       },
     ];
 
@@ -236,24 +211,21 @@
           id: ap.id,
           label: ap.label || ap.id,
           subtitle: ap.subtitle || '',
+          branchFromStepIndex: Number.isInteger(ap.branchFromStepIndex) ? ap.branchFromStepIndex : 0,
+          mergeAtStepIndex: ap.mergeAtStepIndex != null ? Number(ap.mergeAtStepIndex) : mainMapped.length,
           isUserApproach: Boolean(ap.isUserApproach),
-          steps: (ap.steps || []).map((st) => ({
-            id: st.id,
-            badge: st.badge,
-            note: st.note || '',
-            ready: true,
-            fromAst: states[st.from] || null,
-            toAst: states[st.to] || null,
-            breakdowns: (Array.isArray(st.breakdowns) ? st.breakdowns : (st.breakdown ? [st.breakdown] : [])).map((b) => ({
-              id: b.id,
-              title: b.title,
-              path: [ap.id, b.id],
-              steps: b.steps || [],
-              _raw: b,
-              _ap: ap,
-              _parentStep: st,
-            })),
-          })),
+          steps: (ap.steps || []).map((st) => {
+            const list = Array.isArray(st.breakdowns) && st.breakdowns.length ? st.breakdowns : (st.breakdown ? [st.breakdown] : []);
+            return {
+              id: st.id,
+              badge: st.badge,
+              note: st.note || '',
+              ready: true,
+              fromAst: states[st.from] || null,
+              toAst: states[st.to] || null,
+              breakdowns: list.map((b) => convertRawBdForPopover(b, [])),
+            };
+          }),
         });
       });
     }
@@ -266,28 +238,56 @@
     const m = window.__getManifest();
     if (!m) { metro.host.style.display = 'none'; return; }
 
-    // Whenever entering a brand-new curated/main manifest (not our injected approach manifest), record it
-    if (!m.isApproach && !m.isApproachBd) {
-      savedMainManifest = m;
+    // Clear active approach pointer if the user switched to a completely different question!
+    if (savedMainDeckId && m.deckId !== savedMainDeckId) {
+      window.__stepflowActiveApproachId = null;
+      savedMainManifest = null;
       activeApproachIdx = 0;
+      lastTreeDeckId = null;
+      cachedTree = null;
+    }
+
+    if (!m.isApproach && !window.__stepflowActiveApproachId && (!m.path || m.path.length === 0)) {
+      savedMainManifest = m;
+      savedMainDeckId = m.deckId;
+      activeApproachIdx = 0;
+    } else if (!savedMainDeckId) {
+      savedMainDeckId = m.deckId;
     }
 
     const isBd = Boolean(m.path && m.path.length > 0);
     const curStepIdx = window.__getStateIndex ? window.__getStateIndex() : 0;
 
     Promise.all([
-      ensureTreeForDeck(m.deckId),
+      ensureTreeForDeck(m.deckId, Boolean(window.__stepflowActiveApproachId)),
       !isBd ? ensureApproachesForDeck(m.deckId) : Promise.resolve([]),
     ]).then(([treeObj, aps]) => {
       currentDeckApproaches = aps || [];
+      if (window.__stepflowActiveApproachId) {
+        const hitIdx = currentDeckApproaches.findIndex((a) => a.id === window.__stepflowActiveApproachId);
+        activeApproachIdx = hitIdx >= 0 ? hitIdx + 1 : 0;
+      } else {
+        activeApproachIdx = 0;
+      }
       const tracks = buildTracksForCurrentView(m, treeObj);
       metro.render({
         tracks,
-        activeTrackIdx: m.isApproach ? activeApproachIdx : 0,
+        activeTrackIdx: (!isBd && window.__stepflowActiveApproachId) ? activeApproachIdx : 0,
         activeStepIdx: curStepIdx,
         isBreakdownView: isBd,
       });
     });
+  }
+
+  function getMainStepNode(mainM, idx) {
+    if (!mainM || !Array.isArray(mainM.steps) || !mainM.steps.length) return null;
+    if (idx <= 0) {
+      const s0 = mainM.steps[0];
+      return s0.fromAst || (mainM.states && mainM.states[s0.from]) || null;
+    }
+    const clamped = Math.min(mainM.steps.length, idx);
+    const st = mainM.steps[clamped - 1];
+    return st.toAst || (mainM.states && mainM.states[st.to]) || null;
   }
 
   window.addEventListener('DOMContentLoaded', () => {
@@ -297,31 +297,42 @@
     const metroHost = document.createElement('div');
     metroHost.id = 'metroMapHost';
     timeline.parentNode.insertBefore(metroHost, timeline);
-    timeline.style.display = 'none'; // Replaced cleanly by the inline SVG Metro Map!
+    timeline.style.display = 'none';
 
-    // Build & wire the sleek "Try / Check Approach" Modal (matches existing V9 modal style!)
+    // Build V10 "Check My Approach" Modal (Level 0 ONLY — no separate Find Alternative Approach tab!)
     const modal = document.createElement('div');
     modal.className = 'modal-backdrop';
     modal.id = 'approachModal';
     modal.innerHTML = `
       <div class="modal">
         <div class="modal-hdr">
-          <strong style="font-size:15px;" id="apModalTitle">Try or Check an Approach</strong>
+          <strong style="font-size:15px;">💡 Check My Approach</strong>
           <button id="apCloseBtn" type="button" class="icon-btn">✕</button>
         </div>
         <div class="modal-body">
-          <div class="btn-row">
-            <button id="apModeCheckBtn" type="button" class="active">💡 Check My Idea</button>
-            <button id="apModeAltBtn" type="button">+ Find Alternative Approach</button>
+          <div class="ap-branch-bar">
+            <div class="ap-branch-group">
+              <span class="ap-branch-lbl">Branch from:</span>
+              <button id="apFromCurBtn" type="button" class="active">Current Step</button>
+              <button id="apFromStartBtn" type="button">Start (Step 0)</button>
+            </div>
+            <div class="ap-branch-group">
+              <span class="ap-branch-lbl">Merge at:</span>
+              <select id="apMergeSel"></select>
+            </div>
           </div>
+
           <div>
-            <label for="apIdeaInput" id="apIdeaLbl">Your thought or rough plan</label>
-            <textarea id="apIdeaInput" rows="2" placeholder="e.g. What if I multiply both sides by 4a to avoid fractions? Or substitute u = cos x + sin x?"></textarea>
+            <label for="apIdeaInput">Your proposed approach or rough idea</label>
+            <textarea id="apIdeaInput" rows="3" placeholder="e.g. What if I convert all trig terms to cos x, split the log using log laws, then integrate each term separately with IBP?"></textarea>
+            <p class="ap-hint-note">Longer or creative methods are welcome! We check whether your plan is mathematically possible before suggesting any shortcuts.</p>
           </div>
+
           <div class="btn-row">
             <button id="apTabAiBtn" type="button" class="active">Ask AI (API)</button>
             <button id="apTabJsonBtn" type="button">Paste Reply / Copy Prompt</button>
           </div>
+
           <div id="apAiPanel" class="grid2">
             <div>
               <label for="apProviderSel">AI Service</label>
@@ -335,96 +346,205 @@
               <input id="apApiKeyInput" type="password" placeholder="Optional — or use Copy Prompt" />
             </div>
           </div>
+
           <div id="apJsonPanel" style="display:none;flex-direction:column;gap:8px;">
             <div class="btn-row" style="justify-content:space-between;">
-              <span class="sub">Copy the prompt, send it to any AI, then paste the JSON reply:</span>
+              <span class="sub">Copy prompt → send to any AI → paste JSON reply:</span>
               <button id="apCopyPromptBtn" type="button">Copy Prompt</button>
             </div>
-            <textarea id="apJsonInput" rows="7" placeholder="Paste the JSON reply here"></textarea>
+            <textarea id="apJsonInput" rows="6" placeholder="Paste the JSON reply here"></textarea>
           </div>
+
           <div class="verdict-card" id="apVerdictCard">
             <div class="verdict-hdr" id="apVerdictHdr"></div>
             <p class="verdict-body" id="apVerdictBody"></p>
+            <div class="mp-sketch" id="apVerdictSketch" style="display:none;"></div>
             <ul class="verdict-tips" id="apVerdictTips"></ul>
-            <div class="btn-row" style="justify-content:flex-end;margin-top:4px;">
-              <button id="apAnimateBtn" type="button" class="green" style="display:none;">+ Animate My Method</button>
+            <div class="btn-row" style="justify-content:flex-end;margin-top:4px;flex-wrap:wrap;">
+              <button id="apDiscussBtn" type="button">💬 Discuss / Fix with AI</button>
+              <button id="apBuildToggleBtn" type="button" class="green">+ Build Steps</button>
             </div>
           </div>
+
+          <div class="ap-build-panel" id="apBuildPanel">
+            <div class="ap-build-title">Build Animated Branch on Metro Map (Optional)</div>
+            <span class="sub" id="apBuildSub">Creates a branching track from your selected step and merges at your chosen step.</span>
+            <div class="btn-row" style="justify-content:space-between;flex-wrap:wrap;">
+              <button id="apBuildCopyBtn" type="button">Copy Build-Steps Prompt</button>
+              <button id="apBuildAiBtn" type="button" class="primary">Build via AI (API)</button>
+            </div>
+            <textarea id="apBuildJsonInput" rows="6" placeholder="Paste the Build-Steps JSON reply here"></textarea>
+            <div class="btn-row" style="justify-content:flex-end;">
+              <button id="apBuildSaveBtn" type="button" class="green">Save &amp; Animate Branch</button>
+            </div>
+          </div>
+
           <div class="err-box" id="apErr"></div>
           <div class="btn-row" style="justify-content:flex-end;">
             <button id="apCancelBtn" type="button">Close</button>
-            <button id="apSubmitBtn" type="button" class="green">Check My Idea</button>
+            <button id="apSubmitBtn" type="button" class="green">Check My Approach</button>
           </div>
         </div>
       </div>
     `;
     document.body.appendChild(modal);
 
-    let apMode = 'check'; // 'check' | 'alt'
-    let apTab = 'ai';     // 'ai' | 'json'
-    let pendingStudentApproach = null;
+    let apTab = 'ai';
+    let branchFromIdx = 0;
+    let lastVerdict = null;
     const apEl = (id) => document.getElementById(id);
 
-    function setApMode(mode) {
-      apMode = mode;
-      apEl('apModeCheckBtn').classList.toggle('active', mode === 'check');
-      apEl('apModeAltBtn').classList.toggle('active', mode === 'alt');
-      apEl('apVerdictCard').classList.remove('open');
-      apEl('apErr').classList.remove('open');
-      if (mode === 'check') {
-        apEl('apIdeaLbl').textContent = 'Your thought or rough plan';
-        apEl('apIdeaInput').placeholder = 'e.g. What if I multiply both sides by 4a to avoid fractions? Or substitute u = cos x + sin x?';
-        apEl('apSubmitBtn').textContent = apTab === 'json' ? 'Read Feedback' : 'Check My Idea';
-      } else {
-        apEl('apIdeaLbl').textContent = 'Preferred direction or exam style (optional)';
-        apEl('apIdeaInput').placeholder = 'e.g. Faster exam shortcut, fraction-free method, or substitution instead of IBP';
-        apEl('apSubmitBtn').textContent = apTab === 'json' ? 'Add Approach' : 'Generate Approach';
+    function syncBranchFromUI() {
+      const mainM = savedMainManifest || (window.__getManifest && window.__getManifest());
+      const curIdx = window.__getStateIndex ? window.__getStateIndex() : 0;
+      const total = mainM?.steps?.length || 0;
+      const fromCurBtn = apEl('apFromCurBtn');
+      const fromStartBtn = apEl('apFromStartBtn');
+      const canCur = curIdx > 0 && curIdx < total;
+      fromCurBtn.style.display = canCur ? 'inline-flex' : 'none';
+      fromCurBtn.textContent = `Current Step (Step ${curIdx})`;
+      if (!canCur) branchFromIdx = 0;
+      fromCurBtn.classList.toggle('active', branchFromIdx > 0);
+      fromStartBtn.classList.toggle('active', branchFromIdx === 0);
+
+      // Populate merge-at dropdown cleanly (any later step or Final Answer)
+      const sel = apEl('apMergeSel');
+      const prev = sel.value;
+      sel.innerHTML = '';
+      for (let i = branchFromIdx + 1; i <= total; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = i === total ? 'Final Answer (Ans)' : `Step ${i}`;
+        sel.appendChild(opt);
       }
+      if (!sel.options.length) {
+        const opt = document.createElement('option');
+        opt.value = String(total);
+        opt.textContent = 'Final Answer (Ans)';
+        sel.appendChild(opt);
+      }
+      if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
+      else sel.value = String(total);
     }
+
     function setApTab(tab) {
       apTab = tab;
       apEl('apTabAiBtn').classList.toggle('active', tab === 'ai');
       apEl('apTabJsonBtn').classList.toggle('active', tab === 'json');
       apEl('apAiPanel').style.display = tab === 'ai' ? 'grid' : 'none';
       apEl('apJsonPanel').style.display = tab === 'json' ? 'flex' : 'none';
-      setApMode(apMode);
+      apEl('apSubmitBtn').textContent = tab === 'json' ? 'Read Feedback' : 'Check My Approach';
     }
+
     function openApproachModal() {
+      const mainM = savedMainManifest || (window.__getManifest && window.__getManifest());
+      const curIdx = window.__getStateIndex ? window.__getStateIndex() : 0;
+      const total = mainM?.steps?.length || 0;
+      // Default to Current Step when mid-solution (as agreed!), else Start
+      branchFromIdx = (curIdx > 0 && curIdx < total) ? curIdx : 0;
       apEl('apIdeaInput').value = '';
       apEl('apJsonInput').value = '';
+      apEl('apBuildJsonInput').value = '';
       apEl('apVerdictCard').classList.remove('open');
+      apEl('apBuildPanel').classList.remove('open');
       apEl('apErr').classList.remove('open');
-      pendingStudentApproach = null;
-      setApMode('check');
+      lastVerdict = null;
+      syncBranchFromUI();
+      setApTab(apTab);
       modal.classList.add('open');
     }
+
+    function validateBranchLimits(deckId, bf) {
+      const E = window.StepFlowLiveEngine;
+      const totalExisting = currentDeckApproaches.length;
+      if (totalExisting >= E.MAX_APPROACHES_PER_DECK) {
+        return `Maximum ${E.MAX_APPROACHES_PER_DECK} alternative approaches per question reached. Remove one first.`;
+      }
+      const sameStart = currentDeckApproaches.filter((a) => (Number.isInteger(a.branchFromStepIndex) ? a.branchFromStepIndex : 0) === bf).length;
+      if (sameStart >= E.MAX_BRANCHES_PER_STEP) {
+        return `Maximum ${E.MAX_BRANCHES_PER_STEP} branches from Step ${bf} reached. Try branching from a different step or remove one.`;
+      }
+      return null;
+    }
+
     function saveAndOpenApproach(deckId, validatedApproach) {
       const E = window.StepFlowLiveEngine;
-      const store = E.loadSavedApproaches();
-      const list = Array.isArray(store[deckId]) ? store[deckId] : [];
-      const filtered = list.filter((x) => x.id !== validatedApproach.id);
-      if (filtered.length + (currentDeckApproaches.filter((a) => !a.isUserApproach).length) >= 4) {
-        apEl('apErr').textContent = 'Maximum 5 approaches reached (including main method). Remove one first.';
+      const limitErr = validateBranchLimits(deckId, validatedApproach.branchFromStepIndex);
+      if (limitErr) {
+        apEl('apErr').textContent = limitErr;
         apEl('apErr').classList.add('open');
         return;
       }
+      const store = E.loadSavedApproaches();
+      const list = Array.isArray(store[deckId]) ? store[deckId] : [];
+      const filtered = list.filter((x) => x.id !== validatedApproach.id);
       filtered.push(validatedApproach);
       store[deckId] = filtered;
       E.saveSavedApproaches(store);
       modal.classList.remove('open');
+      if (typeof window.__invalidateMetroTree === 'function') window.__invalidateMetroTree();
+
       ensureApproachesForDeck(deckId).then((merged) => {
         currentDeckApproaches = merged;
         const idx = merged.findIndex((a) => a.id === validatedApproach.id) + 1;
         activeApproachIdx = Math.max(1, idx);
+        window.__stepflowActiveApproachId = validatedApproach.id;
         const apMan = buildApproachManifest(deckId, validatedApproach);
         window.__setManifestAndStart(apMan, 0);
+        if (typeof window.__refreshOutlineTree === 'function') window.__refreshOutlineTree();
       });
+    }
+
+    function renderVerdict(raw) {
+      let verdict = String(raw.verdict || 'longer').toLowerCase();
+      if (verdict === 'valid') verdict = 'possible';
+      if (verdict === 'snag') verdict = 'blocked';
+      if (!['possible', 'longer', 'blocked'].includes(verdict)) verdict = 'longer';
+      lastVerdict = { ...raw, verdict };
+
+      const vc = apEl('apVerdictCard');
+      vc.className = `verdict-card open ${verdict}`;
+      const icon = verdict === 'possible' ? '🟢' : verdict === 'longer' ? '🟡' : '🔴';
+      const defHdr = verdict === 'possible'
+        ? 'Promising & possible!'
+        : verdict === 'longer'
+          ? 'Possible — gets longer, great instinct!'
+          : 'Hits a mathematical blocker';
+      apEl('apVerdictHdr').textContent = `${icon} ${raw.headline || defHdr}`;
+      apEl('apVerdictBody').textContent = raw.feedback || '';
+
+      const sketchEl = apEl('apVerdictSketch');
+      if (raw.sketch && String(raw.sketch).trim()) {
+        sketchEl.textContent = String(raw.sketch).trim();
+        sketchEl.style.display = 'block';
+      } else {
+        sketchEl.style.display = 'none';
+      }
+
+      const ul = apEl('apVerdictTips');
+      ul.innerHTML = '';
+      (raw.tips || []).slice(0, 5).forEach((t) => {
+        const li = document.createElement('li');
+        li.textContent = String(t);
+        ul.appendChild(li);
+      });
+
+      // Only show optional + Build Steps when the user's approach is actually possible (or longer)!
+      apEl('apBuildToggleBtn').style.display = verdict === 'blocked' ? 'none' : 'inline-flex';
+      apEl('apBuildPanel').classList.remove('open');
     }
 
     apEl('apCloseBtn').onclick = () => modal.classList.remove('open');
     apEl('apCancelBtn').onclick = () => modal.classList.remove('open');
-    apEl('apModeCheckBtn').onclick = () => setApMode('check');
-    apEl('apModeAltBtn').onclick = () => setApMode('alt');
+    apEl('apFromCurBtn').onclick = () => {
+      const curIdx = window.__getStateIndex ? window.__getStateIndex() : 0;
+      branchFromIdx = Math.max(0, curIdx);
+      syncBranchFromUI();
+    };
+    apEl('apFromStartBtn').onclick = () => {
+      branchFromIdx = 0;
+      syncBranchFromUI();
+    };
     apEl('apTabAiBtn').onclick = () => setApTab('ai');
     apEl('apTabJsonBtn').onclick = () => setApTab('json');
 
@@ -432,20 +552,18 @@
       const E = window.StepFlowLiveEngine;
       const baseM = savedMainManifest || (window.__getManifest && window.__getManifest());
       if (!baseM) return;
-      const startNode = baseM.steps?.[0]?.fromAst || (baseM.states && baseM.states[baseM.steps?.[0]?.from]) || null;
-      const existingLabels = ['Main Method', ...currentDeckApproaches.map((a) => a.label)];
-      const prompt = apMode === 'check'
-        ? E.buildCheckIdeaPrompt(baseM.title, startNode, apEl('apIdeaInput').value)
-        : E.buildApproachPrompt(baseM.title, startNode, existingLabels, apEl('apIdeaInput').value);
+      const ma = Number(apEl('apMergeSel').value) || baseM.steps.length;
+      const prompt = E.buildCheckApproachPrompt(
+        baseM.title,
+        branchFromIdx,
+        getMainStepNode(baseM, branchFromIdx),
+        getMainStepNode(baseM, ma),
+        apEl('apIdeaInput').value,
+      );
       await navigator.clipboard.writeText(prompt);
       const b = apEl('apCopyPromptBtn');
       b.textContent = 'Copied ✓';
       setTimeout(() => { b.textContent = 'Copy Prompt'; }, 1200);
-    };
-
-    apEl('apAnimateBtn').onclick = () => {
-      const baseM = savedMainManifest || (window.__getManifest && window.__getManifest());
-      if (baseM && pendingStudentApproach) saveAndOpenApproach(baseM.deckId, pendingStudentApproach);
     };
 
     apEl('apSubmitBtn').onclick = async () => {
@@ -453,71 +571,132 @@
       const baseM = savedMainManifest || (window.__getManifest && window.__getManifest());
       if (!baseM) return;
       apEl('apErr').classList.remove('open');
-      apEl('apVerdictCard').classList.remove('open');
       const btn = apEl('apSubmitBtn');
       btn.disabled = true;
-      btn.textContent = apTab === 'ai' ? 'Thinking…' : 'Checking…';
+      btn.textContent = apTab === 'ai' ? 'Checking…' : 'Reading…';
       try {
-        const startNode = baseM.steps?.[0]?.fromAst || (baseM.states && baseM.states[baseM.steps?.[0]?.from]) || null;
-        const existingLabels = ['Main Method', ...currentDeckApproaches.map((a) => a.label)];
         let raw;
         if (apTab === 'json') {
           raw = JSON.parse(E.sanitizePastedJson(apEl('apJsonInput').value));
         } else {
-          if (apMode === 'check' && !apEl('apIdeaInput').value.trim()) {
-            throw new Error('Please type your idea or rough plan first.');
-          }
-          const sysP = apMode === 'check' ? E.checkIdeaPromptSystem : E.approachPromptSystem;
-          const userP = apMode === 'check'
-            ? `Problem: ${baseM.title}\nStarting equation AST: ${JSON.stringify(startNode || {})}\n\nStudent's own idea:\n${apEl('apIdeaInput').value.trim()}`
-            : `Problem: ${baseM.title}\nExisting approach(es): ${existingLabels.join(', ')}\nStarting equation AST: ${JSON.stringify(startNode || {})}${apEl('apIdeaInput').value.trim() ? `\nUser hint: ${apEl('apIdeaInput').value.trim()}` : ''}`;
-          const aiText = await E.callBrowserAI(sysP, userP, apEl('apProviderSel').value, apEl('apApiKeyInput').value.trim());
+          const idea = apEl('apIdeaInput').value.trim();
+          if (!idea) throw new Error('Please type your proposed approach first.');
+          const ma = Number(apEl('apMergeSel').value) || baseM.steps.length;
+          const userP = E.buildCheckApproachPrompt(
+            baseM.title,
+            branchFromIdx,
+            getMainStepNode(baseM, branchFromIdx),
+            getMainStepNode(baseM, ma),
+            idea,
+          );
+          const aiText = await E.callBrowserAI(E.checkApproachPromptSystem, userP, apEl('apProviderSel').value, apEl('apApiKeyInput').value.trim());
           raw = JSON.parse(E.sanitizePastedJson(aiText));
         }
-
-        if (apMode === 'alt') {
-          const v = E.validateApproach(raw);
-          if (!v.ok) throw new Error(`Validation failed: ${v.error}`);
-          saveAndOpenApproach(baseM.deckId, v.approach);
-          return;
-        }
-
-        // Check My Idea verdict display
-        const verdict = ['valid', 'longer', 'snag'].includes(raw.verdict) ? raw.verdict : 'longer';
-        const vc = apEl('apVerdictCard');
-        vc.className = `verdict-card open ${verdict}`;
-        const icon = verdict === 'valid' ? '✅' : verdict === 'longer' ? '⚠️' : '❌';
-        apEl('apVerdictHdr').textContent = `${icon} ${raw.headline || (verdict === 'valid' ? 'Valid approach!' : 'Check details below')}`;
-        apEl('apVerdictBody').textContent = raw.feedback || '';
-        const ul = apEl('apVerdictTips');
-        ul.innerHTML = '';
-        (raw.tips || []).slice(0, 5).forEach((t) => { const li = document.createElement('li'); li.textContent = String(t); ul.appendChild(li); });
-
-        pendingStudentApproach = null;
-        apEl('apAnimateBtn').style.display = 'none';
-        if (raw.approach) {
-          const v = E.validateApproach(raw.approach);
-          if (v.ok) {
-            pendingStudentApproach = v.approach;
-            apEl('apAnimateBtn').style.display = 'inline-flex';
-          }
-        }
+        renderVerdict(raw);
       } catch (e) {
         apEl('apErr').textContent = e.message || String(e);
         apEl('apErr').classList.add('open');
       } finally {
         btn.disabled = false;
-        if (apMode === 'check') {
-          btn.textContent = apTab === 'json' ? 'Read Feedback' : 'Check My Idea';
-        } else {
-          btn.textContent = apTab === 'json' ? 'Add Approach' : 'Generate Approach';
-        }
+        btn.textContent = apTab === 'json' ? 'Read Feedback' : 'Check My Approach';
+      }
+    };
+
+    apEl('apDiscussBtn').onclick = () => {
+      const baseM = savedMainManifest || (window.__getManifest && window.__getManifest());
+      if (window.StepFlowAITutor && baseM) {
+        modal.classList.remove('open');
+        window.StepFlowAITutor.open({
+          kind: 'approach_check',
+          label: `Check My Approach (Step ${branchFromIdx})`,
+          deckId: baseM.deckId,
+          deckTitle: baseM.title,
+          branchFromStepIndex: branchFromIdx,
+          mergeAtStepIndex: Number(apEl('apMergeSel').value) || baseM.steps.length,
+          idea: apEl('apIdeaInput').value.trim(),
+          verdict: lastVerdict,
+        });
+      }
+    };
+
+    apEl('apBuildToggleBtn').onclick = () => {
+      const panel = apEl('apBuildPanel');
+      panel.classList.toggle('open');
+      const ma = Number(apEl('apMergeSel').value);
+      apEl('apBuildSub').textContent = `Creates a branching track from Step ${branchFromIdx} → ${ma === (savedMainManifest?.steps?.length || 0) ? 'Final Answer' : `Step ${ma}`}.`;
+    };
+
+    apEl('apBuildCopyBtn').onclick = async () => {
+      const E = window.StepFlowLiveEngine;
+      const baseM = savedMainManifest || (window.__getManifest && window.__getManifest());
+      if (!baseM) return;
+      const ma = Number(apEl('apMergeSel').value) || baseM.steps.length;
+      const p = E.buildApproachStepsPrompt(
+        baseM.title,
+        branchFromIdx,
+        getMainStepNode(baseM, branchFromIdx),
+        getMainStepNode(baseM, ma),
+        apEl('apIdeaInput').value.trim(),
+        lastVerdict?.feedback || '',
+      );
+      await navigator.clipboard.writeText(p);
+      const b = apEl('apBuildCopyBtn');
+      b.textContent = 'Copied ✓';
+      setTimeout(() => { b.textContent = 'Copy Build-Steps Prompt'; }, 1200);
+    };
+
+    apEl('apBuildAiBtn').onclick = async () => {
+      const E = window.StepFlowLiveEngine;
+      const baseM = savedMainManifest || (window.__getManifest && window.__getManifest());
+      if (!baseM) return;
+      apEl('apErr').classList.remove('open');
+      const btn = apEl('apBuildAiBtn');
+      btn.disabled = true;
+      btn.textContent = 'Building…';
+      try {
+        const ma = Number(apEl('apMergeSel').value) || baseM.steps.length;
+        const p = E.buildApproachStepsPrompt(
+          baseM.title,
+          branchFromIdx,
+          getMainStepNode(baseM, branchFromIdx),
+          getMainStepNode(baseM, ma),
+          apEl('apIdeaInput').value.trim(),
+          lastVerdict?.feedback || '',
+        );
+        const aiText = await E.callBrowserAI(E.buildApproachStepsPromptSystem, p, apEl('apProviderSel').value, apEl('apApiKeyInput').value.trim());
+        const raw = JSON.parse(E.sanitizePastedJson(aiText));
+        const v = E.validateApproach(raw, branchFromIdx, ma);
+        if (!v.ok) throw new Error(`Validation failed: ${v.error}`);
+        saveAndOpenApproach(baseM.deckId, v.approach);
+      } catch (e) {
+        apEl('apErr').textContent = e.message || String(e);
+        apEl('apErr').classList.add('open');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Build via AI (API)';
+      }
+    };
+
+    apEl('apBuildSaveBtn').onclick = () => {
+      const E = window.StepFlowLiveEngine;
+      const baseM = savedMainManifest || (window.__getManifest && window.__getManifest());
+      if (!baseM) return;
+      apEl('apErr').classList.remove('open');
+      try {
+        const raw = JSON.parse(E.sanitizePastedJson(apEl('apBuildJsonInput').value));
+        const ma = Number(apEl('apMergeSel').value) || baseM.steps.length;
+        const v = E.validateApproach(raw, branchFromIdx, ma);
+        if (!v.ok) throw new Error(`Validation failed: ${v.error}`);
+        saveAndOpenApproach(baseM.deckId, v.approach);
+      } catch (e) {
+        apEl('apErr').textContent = e.message || String(e);
+        apEl('apErr').classList.add('open');
       }
     };
 
     metro = new window.StepFlowMetroMap(metroHost, {
       onAddApproach: () => openApproachModal(),
-      onDeleteApproach: (apId, apLabel) => {
+      onDeleteApproach: (apId) => {
         const curM = savedMainManifest || (window.__getManifest && window.__getManifest());
         if (!curM) return;
         const E = window.StepFlowLiveEngine;
@@ -526,6 +705,8 @@
           store[curM.deckId] = store[curM.deckId].filter((x) => x.id !== apId);
           E.saveSavedApproaches(store);
         }
+        window.__stepflowActiveApproachId = null;
+        if (typeof window.__invalidateMetroTree === 'function') window.__invalidateMetroTree();
         ensureApproachesForDeck(curM.deckId).then((merged) => {
           currentDeckApproaches = merged;
           activeApproachIdx = 0;
@@ -539,44 +720,40 @@
       onSelectTrack: (trackIdx, stepIdx = 0) => {
         const curM = window.__getManifest ? window.__getManifest() : null;
         if (!curM) return;
+        if (typeof window.__invalidateMetroTree === 'function') window.__invalidateMetroTree();
         if (trackIdx === 0) {
+          window.__stepflowActiveApproachId = null;
+          activeApproachIdx = 0;
           if (savedMainManifest) {
-            activeApproachIdx = 0;
             window.__setManifestAndStart(savedMainManifest, stepIdx);
           }
+          if (typeof window.__refreshOutlineTree === 'function') window.__refreshOutlineTree();
           return;
         }
         const ap = currentDeckApproaches[trackIdx - 1];
         if (!ap) return;
         activeApproachIdx = trackIdx;
+        window.__stepflowActiveApproachId = ap.id;
         const apMan = buildApproachManifest(curM.deckId, ap);
         window.__setManifestAndStart(apMan, stepIdx);
+        if (typeof window.__refreshOutlineTree === 'function') window.__refreshOutlineTree();
       },
       onOpenBreakdown: (bdPath, bdTitle) => {
-        const curM = window.__getManifest ? window.__getManifest() : null;
-        if (!curM || !Array.isArray(bdPath) || !bdPath.length) return;
-        // Handle breakdown inside an alternate approach
-        const apMatch = currentDeckApproaches.find((a) => a.id === bdPath[0]);
-        if (apMatch) {
-          const targetId = bdPath[bdPath.length - 1];
-          for (const st of apMatch.steps || []) {
-            const list = Array.isArray(st.breakdowns) ? st.breakdowns : (st.breakdown ? [st.breakdown] : []);
-            const hit = list.find((b) => b.id === targetId);
-            if (hit) {
-              const bdMan = buildTrackFromApproachBd(curM.deckId, apMatch, hit, st);
-              window.__setManifestAndStart(bdMan, 0);
-              return;
-            }
-          }
-        }
-        // Standard curated / live breakdown navigation
+        if (!Array.isArray(bdPath) || !bdPath.length) return;
         if (typeof window.__jumpIntoTreePath === 'function') {
           window.__jumpIntoTreePath(bdPath, 0, bdTitle);
         }
       },
     });
 
-    // Hook into viewer renderUI() to keep Metro Map perfectly synced on every step
+    // Clear active approach flag whenever user explicitly opens a question in the left sidebar
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.closest && e.target.closest('.q-item')) {
+        window.__stepflowActiveApproachId = null;
+        activeApproachIdx = 0;
+      }
+    }, true);
+
     const origRenderUI = window.renderUI;
     if (typeof origRenderUI === 'function') {
       window.renderUI = function (...args) {
@@ -586,8 +763,10 @@
       };
     }
 
-    // Intercept window.invalidateMetroTree when decks/breakdowns change
     window.__invalidateMetroTree = () => { lastTreeDeckId = null; cachedTree = null; };
+    window.__refreshMetroNow = () => refreshMetro();
+    window.__getSavedMainManifest = () => savedMainManifest;
+    window.__getCurrentApproaches = () => currentDeckApproaches;
     setTimeout(refreshMetro, 200);
   });
 })();

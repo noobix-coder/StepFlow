@@ -1,0 +1,305 @@
+/* StepFlow V10 — Floating Bottom-Right AI Tutor Drawer & Hybrid Context Tags */
+.tutor-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+  cursor: pointer;
+  transition: transform 140ms ease, filter 140ms ease, background 140ms ease;
+}
+button.tutor-fab:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+html[data-theme="light"] .tutor-fab {
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+}
+html[data-theme="light"] button.tutor-fab:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+.tutor-fab .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--green);
+}
+
+.tutor-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(410px, 95vw);
+  z-index: 120;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.36);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(104%);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.tutor-drawer.open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+html[data-theme="light"] .tutor-drawer {
+  box-shadow: -10px 0 30px rgba(15, 23, 42, 0.15);
+}
+
+.tutor-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.tutor-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tutor-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.tutor-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.tutor-ctx-bar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.tutor-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  max-width: 100%;
+}
+.tutor-tag.cmp {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.tutor-tag .rm {
+  cursor: pointer;
+  opacity: 0.78;
+  font-weight: 700;
+}
+.tutor-tag .rm:hover { opacity: 1; }
+
+.tutor-cmp-wrap {
+  position: static;
+}
+.tutor-cmp-btn {
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: 999px;
+}
+.tutor-cmp-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 12px;
+  right: 12px;
+  max-height: 210px;
+  overflow-y: auto;
+  z-index: 10;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 5px;
+  flex-direction: column;
+  gap: 3px;
+}
+.tutor-cmp-menu.open { display: flex; }
+.tutor-cmp-opt {
+  text-align: left;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  border-radius: 6px;
+  cursor: pointer;
+}
+button.tutor-cmp-opt:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.tutor-ls-warn {
+  display: none;
+  margin: 8px 12px 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--amber);
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.tutor-ls-warn.open { display: block; }
+
+.tutor-msgs {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tutor-empty {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px dashed var(--border);
+}
+.tutor-msg {
+  padding: 9px 11px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-width: 92%;
+}
+.tutor-msg.user {
+  align-self: flex-end;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--text);
+}
+.tutor-msg.ai {
+  align-self: flex-start;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.tutor-patch-row {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tutor-patch-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.tutor-apply-btn {
+  padding: 4px 10px;
+  font-size: 11.5px;
+}
+
+.tutor-foot {
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tutor-api-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.tutor-api-row select {
+  width: 118px;
+  font-size: 11px;
+  padding: 4px 6px;
+}
+.tutor-api-row input {
+  flex: 1;
+  font-size: 11px;
+  padding: 4px 8px;
+}
+.tutor-input-box {
+  width: 100%;
+  resize: vertical;
+  min-height: 52px;
+  font-size: 12.5px;
+  padding: 7px 9px;
+}
+.tutor-paste-box {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+.tutor-paste-box.open { display: flex; }
+.tutor-paste-box textarea {
+  min-height: 70px;
+  font-size: 11.5px;
+  font-family: ui-monospace, Menlo, monospace;
+}
+.tutor-err {
+  display: none;
+  font-size: 11.5px;
+  color: var(--red);
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: var(--red-soft);
+  border: 1px solid var(--red);
+}
+.tutor-err.open { display: block; }
+
+.tutor-fix-inline {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+.tutor-depth-hint {
+  font-size: 11px;
+  color: var(--amber);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px dashed var(--amber);
+  background: var(--amber-soft);
+}

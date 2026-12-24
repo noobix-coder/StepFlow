@@ -12,8 +12,8 @@
  */
 (function () {
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const TRACK_COLORS = ['var(--accent)', 'var(--amber)', 'var(--green)', '#c084fc', '#fb7185'];
-  const MAX_VISIBLE_TRACKS = 3;
+  const TRACK_COLORS = ['var(--accent)', 'var(--amber)', 'var(--green)', '#c084fc', '#fb7185', '#38bdf8', '#f59e0b', '#34d399', '#a78bfa', '#f472b6'];
+  const MAX_VISIBLE_TRACKS = 10; // No forced collapse on desktop — max 4 per step / 10 per question!
 
   function svgEl(tag, attrs = {}) {
     const el = document.createElementNS(SVG_NS, tag);
@@ -228,7 +228,7 @@
      *   - isBreakdownView: boolean
      */
     render(opts) {
-      const tracks = (opts.tracks || []).slice(0, 5);
+      const tracks = (opts.tracks || []).slice(0, 11);
       const activeTrackIdx = Math.max(0, Math.min(tracks.length - 1, opts.activeTrackIdx || 0));
       const activeStepIdx = opts.activeStepIdx || 0;
       const isBd = Boolean(opts.isBreakdownView);
@@ -283,34 +283,30 @@
         const addBtn = document.createElement('button');
         addBtn.type = 'button';
         addBtn.className = 'metro-pill metro-add-btn';
-        addBtn.textContent = tracks.length >= 5 ? 'Max 5 Approaches' : '💡 Try / Check Approach';
-        addBtn.disabled = tracks.length >= 5;
-        addBtn.title = 'Check your own solution idea or add an alternative method';
+        addBtn.textContent = tracks.length >= 11 ? 'Max 10 Alternatives' : '💡 Check My Approach';
+        addBtn.disabled = tracks.length >= 11;
+        addBtn.title = 'Check if your own solution approach is possible (up to 4 per step, 10 per question)';
         addBtn.onclick = (e) => { e.stopPropagation(); this.cb.onAddApproach(); };
         leg.appendChild(addBtn);
       }
       this.hdr.appendChild(leg);
 
-      // Determine SVG layout (converging parallel metro lines!)
-      const visibleTracks = (this.showAllTracks ? tracks : tracks.slice(0, MAX_VISIBLE_TRACKS));
-      // Ensure activeTrackIdx stays visible if >3 tracks
-      const displayTracks = visibleTracks.map((tr, idx) => ({ tr, idx }));
-      if (!displayTracks.some((x) => x.idx === activeTrackIdx) && tracks[activeTrackIdx]) {
-        displayTracks[displayTracks.length - 1] = { tr: tracks[activeTrackIdx], idx: activeTrackIdx };
-      }
+      // Show ALL tracks on desktop (no forced collapse at 3; scroll gently if narrow)
+      const displayTracks = tracks.map((tr, idx) => ({ tr, idx }));
 
-      const maxSteps = Math.max(1, ...displayTracks.map((x) => x.tr.steps.length));
+      const mainStepsLen = Math.max(1, displayTracks[0]?.tr.steps.length || 1);
+      const maxSteps = Math.max(mainStepsLen, ...displayTracks.map((x) => x.tr.steps.length));
       const hostW = Math.max(460, (this.scroll.clientWidth || 640));
       const padX = 32;
       const colW = Math.max(40, Math.min(88, Math.floor((hostW - padX * 2) / Math.max(2, maxSteps))));
       const startX = padX;
       const endX = startX + maxSteps * colW;
       const width = endX + padX;
-      const rowGap = 38;
+      const rowGap = 34;
       const singleMode = displayTracks.length === 1;
       const baseTop = singleMode ? 24 : 26;
       const height = singleMode ? 52 : baseTop + (displayTracks.length - 1) * rowGap + 28;
-      const midY = singleMode ? 24 : baseTop + ((displayTracks.length - 1) * rowGap) / 2;
+      const midY = singleMode ? 24 : baseTop; // Track 0 runs straight across top line when branching!
 
       const svg = svgEl('svg', {
         class: 'metro-svg',
@@ -319,6 +315,12 @@
         viewBox: `0 0 ${width} ${height}`,
       });
 
+      // Compute main Track 0 vertex X coordinates so mid-path branches split & merge EXACTLY on them!
+      const mainPts = [];
+      for (let i = 0; i <= mainStepsLen; i++) {
+        mainPts.push({ x: startX + ((endX - startX) * i) / mainStepsLen, y: midY });
+      }
+
       // Draw inactive tracks FIRST so active track sits crisply on top
       const ordered = [...displayTracks].sort((a, b) => (a.idx === activeTrackIdx ? 1 : b.idx === activeTrackIdx ? -1 : 0));
 
@@ -326,19 +328,25 @@
         const isActiveTrack = ti === activeTrackIdx;
         const color = TRACK_COLORS[ti % TRACK_COLORS.length];
         const nSteps = tr.steps.length;
-        const yTrack = singleMode ? midY : baseTop + displayTracks.findIndex((d) => d.idx === ti) * rowGap;
+        const yTrack = singleMode ? midY : baseTop + ti * rowGap;
 
         const g = svgEl('g', { class: 'metro-track' + (isActiveTrack ? '' : ' dim') });
 
-        // Compute station X/Y positions (shared Start & shared End when multiple tracks converge!)
+        // Compute station X/Y positions (supports MID-PATH branching: Step N -> Step M!)
+        const bf = ti === 0 ? 0 : Math.max(0, Math.min(mainStepsLen - 1, Number(tr.branchFromStepIndex) || 0));
+        const maRaw = tr.mergeAtStepIndex != null ? Number(tr.mergeAtStepIndex) : mainStepsLen;
+        const ma = ti === 0 ? mainStepsLen : Math.max(bf + 1, Math.min(mainStepsLen, maRaw));
+        const anchorStart = ti === 0 ? mainPts[0] : mainPts[bf];
+        const anchorEnd = ti === 0 ? mainPts[mainStepsLen] : mainPts[ma];
+
         const pts = [];
         for (let i = 0; i <= nSteps; i++) {
           let x, y;
-          if (i === 0) { x = startX; y = singleMode ? yTrack : midY; }
-          else if (i === nSteps && !singleMode) { x = endX; y = midY; }
+          if (i === 0) { x = anchorStart.x; y = anchorStart.y; }
+          else if (i === nSteps && !singleMode) { x = anchorEnd.x; y = anchorEnd.y; }
           else {
-            const innerSpan = endX - startX;
-            x = startX + (innerSpan * i) / nSteps;
+            const innerSpan = anchorEnd.x - anchorStart.x;
+            x = anchorStart.x + (innerSpan * i) / nSteps;
             y = yTrack;
           }
           pts.push({ x, y });

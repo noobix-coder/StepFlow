@@ -293,7 +293,64 @@ html[data-theme="light"] button.metro-add-btn:hover:not(:disabled) {
   filter: brightness(0.94);
 }
 
-/* Check My Idea / Verdict Card inside Approach Modal */
+/* Check My Approach / Verdict Card inside Approach Modal */
+.ap-branch-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+.ap-branch-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ap-branch-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ap-branch-bar button {
+  padding: 4px 10px;
+  font-size: 11.5px;
+}
+.ap-branch-bar select {
+  width: auto;
+  min-width: 125px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+}
+.ap-hint-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.4;
+  margin: 0;
+}
+.ap-build-panel {
+  display: none;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px dashed var(--accent);
+}
+.ap-build-panel.open { display: flex; }
+.ap-build-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
 .verdict-card {
   display: none;
   flex-direction: column;
@@ -304,12 +361,27 @@ html[data-theme="light"] button.metro-add-btn:hover:not(:disabled) {
   background: var(--surface-2);
 }
 .verdict-card.open { display: flex; }
+.verdict-card.possible,
 .verdict-card.valid { border-color: var(--green); background: var(--green-soft); }
 .verdict-card.longer { border-color: var(--amber); background: var(--amber-soft); }
+.verdict-card.blocked,
 .verdict-card.snag { border-color: var(--red); background: var(--red-soft); }
 .verdict-hdr { font-size: 13px; font-weight: 700; color: var(--text); }
+.verdict-card.possible .verdict-hdr,
 .verdict-card.valid .verdict-hdr { color: var(--green); }
 .verdict-card.longer .verdict-hdr { color: var(--amber); }
+.verdict-card.blocked .verdict-hdr,
 .verdict-card.snag .verdict-hdr { color: var(--red); }
 .verdict-body { font-size: 12.5px; color: var(--text); line-height: 1.48; margin: 0; }
 .verdict-tips { margin: 2px 0 0; padding-left: 18px; font-size: 12px; color: var(--text); line-height: 1.5; }
+.mp-sketch {
+  margin-top: 2px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--text);
+  line-height: 1.4;
+}

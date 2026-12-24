@@ -17,8 +17,16 @@
     cancel: 'lv-cancel',
   };
 
+  // Self-heal over-escaped LaTeX backslashes (e.g. `\\frac` or `\\,dx` pasted from Markdown/ChatGPT)
+  // so KaTeX NEVER treats `\\` as a line break!
+  function normalizeTex(tex) {
+    return String(tex || '')
+      .replace(/\\{2,}(?=[a-zA-Z,;!:{}()[\]|])/g, '\\')
+      .trim();
+  }
+
   function katexHtml(tex) {
-    const clean = String(tex || '').trim();
+    const clean = normalizeTex(tex);
     if (!clean) return '';
     if (window.katex) {
       try {
@@ -33,7 +41,7 @@
   }
 
   function katexInline(tex) {
-    const clean = String(tex || '').trim();
+    const clean = normalizeTex(tex);
     if (!clean) return '';
     if (window.katex) {
       try {
@@ -84,6 +92,27 @@
     if (role && ROLE_CLASS[role]) el.classList.add(ROLE_CLASS[role]);
   }
 
+  const BIN_OPS = new Set(['+', '-', '−', '\\pm', '\\mp', '\\times', '\\cdot']);
+  const REL_OPS = new Set(['=', '\\neq', '\\ne', '\\le', '\\ge', '\\approx', '\\equiv', '\\Rightarrow', '\\to', '\\rightarrow', '\\iff']);
+
+  function classifyRowToken(node, idx, siblings) {
+    if (!node || node.kind !== 'sym') return '';
+    const t = String(node.tex || '').trim();
+    if (REL_OPS.has(t)) return 'lv-relop';
+    if (t === ',' || t === ';') return 'lv-comma';
+    if (BIN_OPS.has(t)) {
+      // Keep unary minus/plus tight at start of row or right after relation/comma/operator
+      if ((t === '-' || t === '−' || t === '+' || t === '\\pm') && idx === 0) return '';
+      if (idx > 0) {
+        const prev = siblings[idx - 1];
+        const pt = prev && prev.kind === 'sym' ? String(prev.tex || '').trim() : '';
+        if (REL_OPS.has(pt) || BIN_OPS.has(pt) || pt === ',' || pt === '(' || pt === '[') return '';
+      }
+      return 'lv-binop';
+    }
+    return '';
+  }
+
   // Renders a MathNode as structured, FLIP-trackable KaTeX DOM elements
   function buildDomNode(node, isTop = false) {
     if (!node || typeof node !== 'object') return document.createTextNode('');
@@ -97,7 +126,13 @@
     } else if (kind === 'row') {
       el = document.createElement('span');
       el.className = 'lv-tok lv-row';
-      (node.children || []).forEach((ch) => el.appendChild(buildDomNode(ch, false)));
+      const kids = node.children || [];
+      kids.forEach((ch, idx) => {
+        const childEl = buildDomNode(ch, false);
+        const spCls = classifyRowToken(ch, idx, kids);
+        if (spCls && childEl.classList) childEl.classList.add(spCls);
+        el.appendChild(childEl);
+      });
     } else if (kind === 'frac') {
       el = document.createElement('span');
       el.className = 'lv-tok lv-frac';
@@ -190,24 +225,38 @@
 
   function autoFit(eqEl, hostEl) {
     eqEl.style.fontSize = '';
-    const maxW = Math.max(180, hostEl.clientWidth - 40);
-    const maxH = Math.max(90, hostEl.clientHeight - 108);
-    const w = eqEl.scrollWidth || 1;
-    const h = eqEl.scrollHeight || 1;
+    const maxW = Math.max(180, hostEl.clientWidth - 44);
+    const maxH = Math.max(80, hostEl.clientHeight - 108);
+    const basePx = parseFloat(getComputedStyle(eqEl).fontSize) || 24;
+    // Measure natural unconstrained width (ignore max-width clamp while measuring)
+    const w = Math.max(eqEl.scrollWidth || 1, eqEl.getBoundingClientRect().width || 1);
+    const h = Math.max(eqEl.scrollHeight || 1, eqEl.getBoundingClientRect().height || 1);
     const scale = Math.min(1.0, maxW / w, maxH / h);
     if (scale < 1.0) {
-      eqEl.style.fontSize = `${Math.max(11, Math.floor(24 * scale))}px`;
+      let fittedPx = Math.max(8, basePx * scale * 0.96);
+      eqEl.style.fontSize = `${fittedPx.toFixed(1)}px`;
+      // Verification pass in case KaTeX webfont metrics shift slightly at smaller font sizes
+      for (let pass = 0; pass < 3 && eqEl.scrollWidth > maxW && fittedPx > 7.5; pass++) {
+        fittedPx = Math.max(7.5, fittedPx * (maxW / eqEl.scrollWidth) * 0.96);
+        eqEl.style.fontSize = `${fittedPx.toFixed(1)}px`;
+      }
     }
   }
 
+  // Occurrence-keyed leaf collector so duplicate node IDs (e.g. split integrals reusing den_1/b_sc)
+  // never collide, overwrite each other, or teleport across the screen!
   function collectLeafRects(rootEl, hostRect) {
     const map = new Map();
+    const counts = new Map();
     rootEl.querySelectorAll('[data-node-id]').forEach((el) => {
-      const id = el.getAttribute('data-node-id');
-      // Track leaf-ish visual nodes (avoid parent row/wrapper double-counting)
+      const rawId = el.getAttribute('data-node-id');
       if (!el.querySelector('[data-node-id]')) {
+        const idx = counts.get(rawId) || 0;
+        counts.set(rawId, idx + 1);
+        const key = idx === 0 ? rawId : `${rawId}#${idx}`;
         const r = el.getBoundingClientRect();
-        map.set(id, {
+        map.set(key, {
+          rawId,
           left: r.left - hostRect.left,
           top: r.top - hostRect.top,
           width: r.width,
@@ -225,6 +274,42 @@
     activeTimers = [];
   }
 
+  // Split callout formulas on TOP-LEVEL commas (ignoring LaTeX thin-space `\,` and commas inside {}/()/[])
+  // so multi-part notes stack cleanly one per line!
+  function splitCalloutLines(tex) {
+    const clean = normalizeTex(tex);
+    if (!clean) return [];
+    const lines = [];
+    let cur = '';
+    let brace = 0, paren = 0, bracket = 0;
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      if (ch === '\\' && i + 1 < clean.length) {
+        cur += ch + clean[i + 1];
+        i++;
+        continue;
+      }
+      if (ch === '{') brace++;
+      else if (ch === '}' && brace > 0) brace--;
+      else if (ch === '(') paren++;
+      else if (ch === ')' && paren > 0) paren--;
+      else if (ch === '[') bracket++;
+      else if (ch === ']' && bracket > 0) bracket--;
+
+      if (ch === ',' && brace === 0 && paren === 0 && bracket === 0) {
+        cur += ',';
+        const trimmed = cur.trim();
+        if (trimmed) lines.push(trimmed);
+        cur = '';
+        continue;
+      }
+      cur += ch;
+    }
+    const tail = cur.trim();
+    if (tail) lines.push(tail);
+    return lines.length ? lines : [clean];
+  }
+
   function mountShell(hostEl, calloutTex) {
     hostEl.innerHTML = '';
     const wrap = document.createElement('div');
@@ -233,7 +318,13 @@
     if (calloutTex && String(calloutTex).trim()) {
       const call = document.createElement('div');
       call.className = 'lv-callout';
-      call.innerHTML = katexInline(calloutTex);
+      const lines = splitCalloutLines(calloutTex);
+      lines.forEach((ln) => {
+        const lineEl = document.createElement('div');
+        lineEl.className = 'lv-callout-line';
+        lineEl.innerHTML = katexInline(ln);
+        call.appendChild(lineEl);
+      });
       wrap.appendChild(call);
     }
 
@@ -244,11 +335,26 @@
     return { wrap, eq, call: wrap.querySelector('.lv-callout') };
   }
 
+  function autoFitCallout(callEl, hostEl) {
+    if (!callEl) return;
+    callEl.style.fontSize = '';
+    const maxW = Math.max(160, hostEl.clientWidth - 64);
+    const basePx = parseFloat(getComputedStyle(callEl).fontSize) || 15;
+    let widest = callEl.scrollWidth || 0;
+    callEl.querySelectorAll('.lv-callout-line').forEach((ln) => {
+      widest = Math.max(widest, (ln.scrollWidth || 0) + 40);
+    });
+    if (widest > maxW) {
+      const s = maxW / widest;
+      callEl.style.fontSize = `${Math.max(9.5, basePx * s * 0.96).toFixed(1)}px`;
+    }
+  }
+
   function renderStatic(hostEl, node, calloutTex = '') {
     clearTimers();
     const { eq, call } = mountShell(hostEl, calloutTex);
     eq.appendChild(buildDomNode(node, true));
-    if (call) call.classList.add('shown');
+    if (call) { call.classList.add('shown'); autoFitCallout(call, hostEl); }
     autoFit(eq, hostEl);
   }
 
@@ -258,6 +364,12 @@
     box.className = 'lv-ghost-eq';
     box.innerHTML = katexHtml(nodeToLatex(node));
     ghostEl.appendChild(box);
+    const maxW = Math.max(160, (ghostEl.clientWidth || 500) - 24);
+    const w = box.scrollWidth || 0;
+    if (w > maxW) {
+      const basePx = parseFloat(getComputedStyle(box).fontSize) || 16;
+      box.style.fontSize = `${Math.max(8, basePx * (maxW / w) * 0.95).toFixed(1)}px`;
+    }
   }
 
   function animateStep(hostEl, fromNode, toNode, step, opts = {}) {
@@ -267,7 +379,9 @@
     const fadeOutMs = Math.round(360 / rate);
     const fadeInMs = Math.round(480 / rate);
     const inDelayMs = Math.round(160 / rate);
-    const calloutTex = opts.reversing ? '' : (step && step.callout) || '';
+    const calloutTex = opts.calloutOverride !== undefined
+      ? (opts.calloutOverride || '')
+      : (opts.reversing ? '' : (step && step.callout) || '');
 
     // 1. Render FROM state cleanly & snapshot rects of leaf terms
     const hostRect = hostEl.getBoundingClientRect();
@@ -303,16 +417,22 @@
     });
     hostEl.appendChild(cloneLayer);
 
-    // 4. Prepare FLIP transforms for surviving nodes & gentle enter for brand-new nodes
+    // 4. Prepare smooth FLIP translate+scale for surviving nodes & gentle enter for brand-new nodes
     const toAnimateMove = [];
     const toAnimateEnter = [];
-    nextRects.forEach((info, id) => {
-      const prev = prevRects.get(id);
-      if (prev) {
+    nextRects.forEach((info, key) => {
+      // Exact occurrence match first; if a node split into a 2nd copy (e.g. den_1#1), split smoothly from den_1!
+      const prev = prevRects.get(key) || (info.rawId && key.includes('#') ? prevRects.get(info.rawId) : null);
+      if (prev && info.width > 0.5 && info.height > 0.5) {
         const dx = prev.left - info.left;
         const dy = prev.top - info.top;
+        const sx = Math.max(0.55, Math.min(1.8, prev.width / info.width));
+        const sy = Math.max(0.55, Math.min(1.8, prev.height / info.height));
+        const isSplitCopy = !prevRects.has(key);
         info.el.style.transition = 'none';
-        info.el.style.transform = `translate(${dx}px, ${dy}px)`;
+        info.el.style.transformOrigin = 'left top';
+        info.el.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+        if (isSplitCopy) info.el.style.opacity = '0.15';
         toAnimateMove.push(info.el);
       } else {
         info.el.style.transition = 'none';
@@ -327,6 +447,7 @@
 
     // 5. Trigger smooth animations
     if (nextShell.call) {
+      autoFitCallout(nextShell.call, hostEl);
       nextShell.call.style.transition = `opacity ${Math.round(380 / rate)}ms ease, transform ${Math.round(380 / rate)}ms ease`;
       nextShell.call.classList.add('shown');
     }
@@ -337,8 +458,9 @@
         g.style.transform = 'scale(0.9)';
       });
       toAnimateMove.forEach((el) => {
-        el.style.transition = `transform ${moveMs}ms cubic-bezier(0.22, 1, 0.36, 1), color ${moveMs}ms ease`;
-        el.style.transform = 'translate(0, 0)';
+        el.style.transition = `transform ${moveMs}ms cubic-bezier(0.22, 1, 0.36, 1), opacity ${moveMs}ms ease, color ${moveMs}ms ease`;
+        el.style.opacity = '1';
+        el.style.transform = 'translate(0, 0) scale(1, 1)';
       });
       const tEnter = setTimeout(() => {
         toAnimateEnter.forEach((el) => {

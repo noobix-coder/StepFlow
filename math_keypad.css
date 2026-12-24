@@ -1,0 +1,150 @@
+/* StepFlow V10 — Compact Math Keypad + Live KaTeX Preview (Dark & Light theme safe) */
+.mk-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.mk-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mk-toggle-btn {
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--accent);
+  cursor: pointer;
+}
+button.mk-toggle-btn:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.mk-toggle-btn.open {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mk-diff-hint {
+  display: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber);
+  border-radius: 999px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.mk-diff-hint.open { display: inline-flex; align-items: center; gap: 4px; }
+
+.mk-preview {
+  display: none;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  overflow-x: auto;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mk-preview.open { display: flex; }
+.mk-preview-eq {
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+}
+.mk-preview-eq .katex-display { margin: 0; }
+.mk-preview-eq .katex { font-size: 1.05em; }
+.mk-preview-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.mk-pad {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.mk-pad.open { display: flex; }
+
+.mk-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mk-key {
+  font-family: ui-monospace, 'Cambria Math', 'Times New Roman', Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  min-width: 34px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  line-height: 1.25;
+  text-align: center;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+button.mk-key:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.mk-key.op {
+  color: var(--accent);
+}
+.mk-key.sym {
+  color: var(--amber);
+}
+.mk-key.fn {
+  font-family: Inter, -apple-system, sans-serif;
+  font-size: 11px;
+}
+.mk-key.clear {
+  margin-left: auto;
+  color: var(--red);
+  font-family: Inter, -apple-system, sans-serif;
+  font-size: 11px;
+}
+button.mk-key.clear:hover:not(:disabled) {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.mk-wrap.compact .mk-key {
+  padding: 3px 6px;
+  min-width: 28px;
+  font-size: 11px;
+}
+.mk-wrap.compact .mk-preview {
+  padding: 6px 9px;
+}
+.mk-wrap.compact .mk-preview-eq {
+  font-size: 12.5px;
+}
