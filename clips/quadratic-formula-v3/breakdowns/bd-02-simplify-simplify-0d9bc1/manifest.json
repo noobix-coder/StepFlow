@@ -1,0 +1,30 @@
+{
+  "id": "quadratic-formula-v3__bd-02-simplify-simplify-0d9bc1",
+  "deckId": "quadratic-formula-v3",
+  "path": [
+    "bd-02-simplify-simplify-0d9bc1"
+  ],
+  "depth": 1,
+  "maxDepth": 2,
+  "title": "Divide by a",
+  "subtitle": "Cancel common factor a from all terms",
+  "quality": "l",
+  "isBreakdown": true,
+  "poster": "/clips/quadratic-formula-v3/breakdowns/bd-02-simplify-simplify-0d9bc1/start.png",
+  "totalSteps": 1,
+  "readyCount": 1,
+  "steps": [
+    {
+      "id": "b1_slug",
+      "badge": "Simplify",
+      "note": "Cancel a/a = 1 on the left and 0/a = 0 on the right.",
+      "ready": true,
+      "clip": "/clips/quadratic-formula-v3/breakdowns/bd-02-simplify-simplify-0d9bc1/b1_slug.mp4",
+      "reverseClip": "/clips/quadratic-formula-v3/breakdowns/bd-02-simplify-simplify-0d9bc1/b1_slug_rev.mp4",
+      "endPoster": "/clips/quadratic-formula-v3/breakdowns/bd-02-simplify-simplify-0d9bc1/b1_slug_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "quadratic-formula-v3",
+    "title": "Deriving the Quadratic Formula",
+    "subtitle": "Structured JSON \u2192 deterministic reactive-manim compiler \u2192 per-click MP4 clips",
+    "readyCount": 12,
+    "totalSteps": 12,
+    "phase": "ready",
+    "sizeMB": 0.89,
+    "breakdownCount": 1
+  },
+  {
+    "id": "trig-integral-v3",
+    "title": "Integrating 2 / (2sin x + sin 2x)",
+    "subtitle": "Definite integral from \u03c0/3 to \u03c0/2 \u2014 double angle, u-sub, and partial fractions",
+    "readyCount": 11,
+    "totalSteps": 11,
+    "phase": "ready",
+    "sizeMB": 1.27,
+    "breakdownCount": 1
+  },
+  {
+    "id": "log-trig-integral-v4",
+    "title": "Integrating ln(cos x + sin x) / (1 + sin 2x)",
+    "subtitle": "Definite integral from 0 to \u03c0/2 = 1 \u2212 \u03c0/4 (IBP + Symmetry + Breakdowns)",
+    "readyCount": 9,
+    "totalSteps": 9,
+    "phase": "ready",
+    "sizeMB": 3.24,
+    "breakdownCount": 6
+  },
+  {
+    "id": "integral-square-root-tangent",
+    "title": "Integrating the Square Root of Tangent",
+    "subtitle": "Using substitution and partial fractions: the final answer is expressed using logarithms and inverse tangent functions.",
+    "readyCount": 5,
+    "totalSteps": 5,
+    "phase": "ready",
+    "sizeMB": 3.59,
+    "breakdownCount": 8
+  },
+  {
+    "id": "u-integrate-ln-x-2x-x-2-with-a7722a",
+    "title": "Definite Integral of (ln x + 2x)/x\u00b2",
+    "subtitle": "Evaluate the integral from e^{-1} to 1, yielding 2 - e",
+    "readyCount": 6,
+    "totalSteps": 6,
+    "phase": "ready",
+    "sizeMB": 1.05,
+    "breakdownCount": 2
+  },
+  {
+    "id": "int-1-over-1-plus-lnx",
+    "title": "Definite Integral of 1 / (1 + ln x)",
+    "subtitle": "Evaluate \u222b\u2081\u00b2 1/(1 + ln x) dx = e\u207b\u00b9 [Ei(1 + ln 2) \u2212 Ei(1)]",
+    "readyCount": 5,
+    "totalSteps": 5,
+    "phase": "ready",
+    "sizeMB": 0.3,
+    "breakdownCount": 0
+  }
+]

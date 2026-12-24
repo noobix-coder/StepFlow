@@ -1,0 +1,259 @@
+{
+  "deckId": "trig-integral-v3",
+  "title": "Integrating 2 / (2sin x + sin 2x)",
+  "maxDepth": 5,
+  "steps": [
+    {
+      "stepIndex": 1,
+      "id": "01_double_angle",
+      "badge": "Double Angle",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 2,
+      "id": "02_factor_denom",
+      "badge": "Factor 2sin(x)",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 3,
+      "id": "03_cancel_two",
+      "badge": "Cancel 2",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 4,
+      "id": "04_multiply_sin",
+      "badge": "Multiply by sin x / sin x",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 5,
+      "id": "05_pythagorean",
+      "badge": "Pythagorean Identity",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 6,
+      "id": "06_u_substitution",
+      "badge": "u-Substitution",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 7,
+      "id": "07_flip_and_factor",
+      "badge": "Flip Bounds & Factor",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 8,
+      "id": "08_partial_fractions",
+      "badge": "Partial Fractions",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": {
+        "id": "partial_fractions_solve",
+        "title": "Partial Fractions: Solving A, B, and C",
+        "path": [
+          "partial_fractions_solve"
+        ],
+        "depth": 1,
+        "cached": true,
+        "steps": [
+          {
+            "stepIndex": 1,
+            "id": "pf_1_clear",
+            "badge": "Clear Denominators",
+            "ready": true,
+            "path": [
+              "partial_fractions_solve"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          },
+          {
+            "stepIndex": 2,
+            "id": "pf_2_u1",
+            "badge": "Plug u = 1",
+            "ready": true,
+            "path": [
+              "partial_fractions_solve"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          },
+          {
+            "stepIndex": 3,
+            "id": "pf_3_um1",
+            "badge": "Plug u = \u22121",
+            "ready": true,
+            "path": [
+              "partial_fractions_solve"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          },
+          {
+            "stepIndex": 4,
+            "id": "pf_4_u0",
+            "badge": "Plug u = 0",
+            "ready": true,
+            "path": [
+              "partial_fractions_solve"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          },
+          {
+            "stepIndex": 5,
+            "id": "pf_5_result",
+            "badge": "Substitute Back",
+            "ready": true,
+            "path": [
+              "partial_fractions_solve"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          }
+        ]
+      },
+      "breakdowns": [
+        {
+          "id": "partial_fractions_solve",
+          "title": "Partial Fractions: Solving A, B, and C",
+          "path": [
+            "partial_fractions_solve"
+          ],
+          "depth": 1,
+          "cached": true,
+          "steps": [
+            {
+              "stepIndex": 1,
+              "id": "pf_1_clear",
+              "badge": "Clear Denominators",
+              "ready": true,
+              "path": [
+                "partial_fractions_solve"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            },
+            {
+              "stepIndex": 2,
+              "id": "pf_2_u1",
+              "badge": "Plug u = 1",
+              "ready": true,
+              "path": [
+                "partial_fractions_solve"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            },
+            {
+              "stepIndex": 3,
+              "id": "pf_3_um1",
+              "badge": "Plug u = \u22121",
+              "ready": true,
+              "path": [
+                "partial_fractions_solve"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            },
+            {
+              "stepIndex": 4,
+              "id": "pf_4_u0",
+              "badge": "Plug u = 0",
+              "ready": true,
+              "path": [
+                "partial_fractions_solve"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            },
+            {
+              "stepIndex": 5,
+              "id": "pf_5_result",
+              "badge": "Substitute Back",
+              "ready": true,
+              "path": [
+                "partial_fractions_solve"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stepIndex": 9,
+      "id": "09_integrate",
+      "badge": "Integrate",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 10,
+      "id": "10_evaluate_bounds",
+      "badge": "Evaluate Bounds",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 11,
+      "id": "11_final_answer",
+      "badge": "Simplify",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    }
+  ]
+}

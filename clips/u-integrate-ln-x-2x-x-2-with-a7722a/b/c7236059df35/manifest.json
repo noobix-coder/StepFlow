@@ -1,0 +1,151 @@
+{
+  "id": "u-integrate-ln-x-2x-x-2-with-a7722a__ibp-lnx-over-x2__rewrite-lnx-over-x2-for-ibp",
+  "deckId": "u-integrate-ln-x-2x-x-2-with-a7722a",
+  "path": [
+    "ibp-lnx-over-x2",
+    "rewrite-lnx-over-x2-for-ibp"
+  ],
+  "depth": 2,
+  "maxDepth": 5,
+  "title": "Rewriting ln(x)/x\u00b2 as a Product",
+  "subtitle": "Separating the fraction and applying negative exponents to pick u and dv",
+  "quality": "l",
+  "isBreakdown": true,
+  "poster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/c7236059df35/start.png",
+  "totalSteps": 3,
+  "readyCount": 3,
+  "steps": [
+    {
+      "id": "b1_split_fraction",
+      "badge": "Factor Numerator",
+      "note": "Pull ln(x) out of the numerator to write the integrand as a product.",
+      "ready": true,
+      "clip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/c7236059df35/b1_split_fraction.mp4",
+      "reverseClip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/c7236059df35/b1_split_fraction_rev.mp4",
+      "endPoster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/c7236059df35/b1_split_fraction_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true,
+      "focusTokens": "int (\\ln   x)/(x^2) \\,dx int \\ln   x \\cdot   (1)/(x^2) \\,dx"
+    },
+    {
+      "id": "b2_negative_exponent",
+      "badge": "Exponent Rule",
+      "note": "Rewrite 1/x\u00b2 as x\u207b\u00b2 using the negative exponent rule.",
+      "ready": true,
+      "clip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/c7236059df35/b2_negative_exponent.mp4",
+      "reverseClip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/c7236059df35/b2_negative_exponent_rev.mp4",
+      "endPoster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/c7236059df35/b2_negative_exponent_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true,
+      "focusTokens": "int \\ln   x \\cdot   (1)/(x^2) \\,dx int \\ln   x \\cdot   x^{-2} \\,dx"
+    },
+    {
+      "id": "b3_group_dv",
+      "badge": "LIATE Choice",
+      "note": "Group x\u207b\u00b2 dx together as dv and keep ln(x) as u.",
+      "ready": true,
+      "clip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/c7236059df35/b3_group_dv.mp4",
+      "reverseClip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/c7236059df35/b3_group_dv_rev.mp4",
+      "endPoster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/c7236059df35/b3_group_dv_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true,
+      "focusTokens": "int \\ln   x \\cdot   x^{-2} \\,dx int \\ln   x \\cdot   x^{-2}\\,dx"
+    }
+  ],
+  "bigPicture": {
+    "parentTitle": "Integration by Parts for ln(x)/x\u00b2",
+    "parentStepBadge": "Identify u and dv",
+    "parentStepNote": "Rewrite 1/x\u00b2 as x\u207b\u00b2 to set up integration by parts.",
+    "parentFrom": {
+      "id": "int_1",
+      "kind": "integral",
+      "a": {
+        "id": "sub_e1",
+        "kind": "sym",
+        "tex": "e^{-1}"
+      },
+      "b": {
+        "id": "sup_1",
+        "kind": "sym",
+        "tex": "1"
+      },
+      "body": {
+        "id": "int_1_body_row",
+        "kind": "row",
+        "children": [
+          {
+            "id": "frac_1",
+            "kind": "frac",
+            "num": {
+              "id": "ln_term",
+              "kind": "func",
+              "name": "\\ln ",
+              "arg": {
+                "id": "x_1",
+                "kind": "sym",
+                "tex": "x"
+              }
+            },
+            "den": {
+              "id": "den_0",
+              "kind": "sym",
+              "tex": "x^2"
+            }
+          },
+          {
+            "id": "dx_1",
+            "kind": "sym",
+            "tex": "\\,dx"
+          }
+        ]
+      }
+    },
+    "parentTo": {
+      "id": "int_1",
+      "kind": "integral",
+      "a": {
+        "id": "sub_e1",
+        "kind": "sym",
+        "tex": "e^{-1}"
+      },
+      "b": {
+        "id": "sup_1",
+        "kind": "sym",
+        "tex": "1"
+      },
+      "body": {
+        "id": "ibp_setup_row",
+        "kind": "row",
+        "children": [
+          {
+            "id": "ln_term",
+            "kind": "func",
+            "name": "\\ln ",
+            "arg": {
+              "id": "x_1",
+              "kind": "sym",
+              "tex": "x"
+            },
+            "role": "focus"
+          },
+          {
+            "id": "cdot_ibp",
+            "kind": "sym",
+            "tex": "\\cdot "
+          },
+          {
+            "id": "dv_term",
+            "kind": "sym",
+            "tex": "x^{-2}\\,dx",
+            "role": "focus"
+          }
+        ]
+      }
+    },
+    "depth": 2,
+    "maxDepth": 5
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "integral-square-root-tangent",
+  "deckId": "integral-square-root-tangent",
+  "title": "Integrating the Square Root of Tangent",
+  "subtitle": "Using substitution and partial fractions: the final answer is expressed using logarithms and inverse tangent functions.",
+  "quality": "l",
+  "isBreakdown": false,
+  "poster": "/clips/integral-square-root-tangent/start.png",
+  "totalSteps": 5,
+  "readyCount": 5,
+  "steps": [
+    {
+      "id": "01_choose_substitution",
+      "badge": "Substitution",
+      "note": "Let t = \u221atan x, so that tan x = t\u00b2.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/01_choose_substitution.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/01_choose_substitution_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/01_choose_substitution_end.png",
+      "quiz": {
+        "question": "What is the derivative of tan x = t\u00b2?",
+        "options": [
+          "sec\u00b2 x dx = 2t dt",
+          "sec x dx = t dt",
+          "tan x dx = 2t dt"
+        ],
+        "correctIndex": 0,
+        "hint": "Differentiate both sides with respect to their respective variables."
+      }
+    },
+    {
+      "id": "02_transform_integral",
+      "badge": "Change of Variable",
+      "note": "Using sec\u00b2 x dx = 2t dt, obtain \u222b 2t\u00b2/(1+t\u2074) dt.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/02_transform_integral.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/02_transform_integral_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/02_transform_integral_end.png",
+      "quiz": null
+    },
+    {
+      "id": "03_factor_quartic",
+      "badge": "Partial Fractions",
+      "note": "Factor t\u2074 + 1 into two quadratic factors and decompose the rational expression.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/03_factor_quartic.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/03_factor_quartic_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/03_factor_quartic_end.png",
+      "quiz": null,
+      "breakdown": {
+        "id": "quartic-partial-fractions",
+        "title": "Partial Fraction Decomposition",
+        "buttonLabel": "Breakdown: Partial Fractions",
+        "stepCount": 1,
+        "cached": true
+      }
+    },
+    {
+      "id": "04_integrate_log_terms",
+      "badge": "Complete the Square",
+      "note": "Rewrite each quadratic denominator as a perfect square plus 1/2, then integrate using logarithmic and inverse tangent rules.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/04_integrate_log_terms.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/04_integrate_log_terms_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/04_integrate_log_terms_end.png",
+      "quiz": {
+        "question": "What is the integral of 1/((t \u2212 1/\u221a2)\u00b2 + 1/2)?",
+        "options": [
+          "\u221a2 tan\u207b\u00b9(\u221a2t \u2212 1) + C",
+          "ln(t\u00b2 + 1) + C",
+          "tan\u207b\u00b9(t) + C"
+        ],
+        "correctIndex": 0,
+        "hint": "Use the standard inverse tangent integration formula."
+      }
+    },
+    {
+      "id": "05_back_substitute",
+      "badge": "Back Substitution",
+      "note": "Replace every t with \u221atan x to obtain the final antiderivative.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/05_back_substitute.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/05_back_substitute_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/05_back_substitute_end.png",
+      "quiz": null
+    }
+  ]
+}

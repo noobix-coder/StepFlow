@@ -1,0 +1,543 @@
+{
+  "deckId": "log-trig-integral-v4",
+  "title": "Integrating ln(cos x + sin x) / (1 + sin 2x)",
+  "maxDepth": 5,
+  "steps": [
+    {
+      "stepIndex": 1,
+      "id": "01_rewrite_denom",
+      "badge": "Factor Denominator",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": {
+        "id": "bd-01-rewrite-denom-factor-de-8368e8",
+        "title": "Factor the Denominator",
+        "path": [
+          "bd-01-rewrite-denom-factor-de-8368e8"
+        ],
+        "depth": 1,
+        "cached": true,
+        "steps": [
+          {
+            "stepIndex": 1,
+            "id": "step_expand",
+            "badge": "Trig Identity",
+            "ready": true,
+            "path": [
+              "bd-01-rewrite-denom-factor-de-8368e8"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          },
+          {
+            "stepIndex": 2,
+            "id": "step_factor",
+            "badge": "Complete Square",
+            "ready": true,
+            "path": [
+              "bd-01-rewrite-denom-factor-de-8368e8"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          }
+        ]
+      },
+      "breakdowns": [
+        {
+          "id": "bd-01-rewrite-denom-factor-de-8368e8",
+          "title": "Factor the Denominator",
+          "path": [
+            "bd-01-rewrite-denom-factor-de-8368e8"
+          ],
+          "depth": 1,
+          "cached": true,
+          "steps": [
+            {
+              "stepIndex": 1,
+              "id": "step_expand",
+              "badge": "Trig Identity",
+              "ready": true,
+              "path": [
+                "bd-01-rewrite-denom-factor-de-8368e8"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            },
+            {
+              "stepIndex": 2,
+              "id": "step_factor",
+              "badge": "Complete Square",
+              "ready": true,
+              "path": [
+                "bd-01-rewrite-denom-factor-de-8368e8"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stepIndex": 2,
+      "id": "02_ibp",
+      "badge": "Integration by Parts",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": {
+        "id": "verify_v_derivative",
+        "title": "Verify Antiderivative v = sin x / (cos x + sin x)",
+        "path": [
+          "verify_v_derivative"
+        ],
+        "depth": 1,
+        "cached": true,
+        "steps": [
+          {
+            "stepIndex": 1,
+            "id": "vd_1_cancel",
+            "badge": "Expand Numerator",
+            "ready": true,
+            "path": [
+              "verify_v_derivative"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          },
+          {
+            "stepIndex": 2,
+            "id": "vd_2_pyth",
+            "badge": "Pythagorean Identity",
+            "ready": true,
+            "path": [
+              "verify_v_derivative"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          }
+        ]
+      },
+      "breakdowns": [
+        {
+          "id": "verify_v_derivative",
+          "title": "Verify Antiderivative v = sin x / (cos x + sin x)",
+          "path": [
+            "verify_v_derivative"
+          ],
+          "depth": 1,
+          "cached": true,
+          "steps": [
+            {
+              "stepIndex": 1,
+              "id": "vd_1_cancel",
+              "badge": "Expand Numerator",
+              "ready": true,
+              "path": [
+                "verify_v_derivative"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            },
+            {
+              "stepIndex": 2,
+              "id": "vd_2_pyth",
+              "badge": "Pythagorean Identity",
+              "ready": true,
+              "path": [
+                "verify_v_derivative"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            }
+          ]
+        },
+        {
+          "id": "find_du_chain_rule",
+          "title": "Find du (differentiate u)",
+          "path": [
+            "find_du_chain_rule"
+          ],
+          "depth": 1,
+          "cached": true,
+          "steps": [
+            {
+              "stepIndex": 1,
+              "id": "du1_chain_rule",
+              "badge": "Chain Rule",
+              "ready": true,
+              "path": [
+                "find_du_chain_rule"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            },
+            {
+              "stepIndex": 2,
+              "id": "du2_diff_trig",
+              "badge": "Trig Derivatives",
+              "ready": true,
+              "path": [
+                "find_du_chain_rule"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            },
+            {
+              "stepIndex": 3,
+              "id": "du3_reorder",
+              "badge": "Reorder Terms",
+              "ready": true,
+              "path": [
+                "find_du_chain_rule"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            }
+          ]
+        },
+        {
+          "id": "assemble_ibp_parts",
+          "title": "Assemble [uv] \u2212 \u222b v du",
+          "path": [
+            "assemble_ibp_parts"
+          ],
+          "depth": 1,
+          "cached": true,
+          "steps": [
+            {
+              "stepIndex": 1,
+              "id": "ibp1_plug_in",
+              "badge": "Substitute u, v, du",
+              "ready": true,
+              "path": [
+                "assemble_ibp_parts"
+              ],
+              "depth": 1,
+              "breakdown": {
+                "id": "ibp-u-du-dv-v-derivation",
+                "title": "Deriving du and v for Integration by Parts",
+                "path": [
+                  "assemble_ibp_parts",
+                  "ibp-u-du-dv-v-derivation"
+                ],
+                "depth": 2,
+                "cached": true,
+                "steps": [
+                  {
+                    "stepIndex": 1,
+                    "id": "b1_differentiate_u",
+                    "badge": "Chain Rule",
+                    "ready": true,
+                    "path": [
+                      "assemble_ibp_parts",
+                      "ibp-u-du-dv-v-derivation"
+                    ],
+                    "depth": 2,
+                    "breakdown": null,
+                    "breakdowns": []
+                  },
+                  {
+                    "stepIndex": 2,
+                    "id": "b2_divide_cos2",
+                    "badge": "Trig Rewrite",
+                    "ready": true,
+                    "path": [
+                      "assemble_ibp_parts",
+                      "ibp-u-du-dv-v-derivation"
+                    ],
+                    "depth": 2,
+                    "breakdown": null,
+                    "breakdowns": []
+                  },
+                  {
+                    "stepIndex": 3,
+                    "id": "b3_integrate_dv",
+                    "badge": "w-Substitution",
+                    "ready": true,
+                    "path": [
+                      "assemble_ibp_parts",
+                      "ibp-u-du-dv-v-derivation"
+                    ],
+                    "depth": 2,
+                    "breakdown": null,
+                    "breakdowns": []
+                  },
+                  {
+                    "stepIndex": 4,
+                    "id": "b4_adjust_constant",
+                    "badge": "Add Constant +1",
+                    "ready": true,
+                    "path": [
+                      "assemble_ibp_parts",
+                      "ibp-u-du-dv-v-derivation"
+                    ],
+                    "depth": 2,
+                    "breakdown": null,
+                    "breakdowns": []
+                  },
+                  {
+                    "stepIndex": 5,
+                    "id": "b5_substitute_ibp",
+                    "badge": "Assemble IBP",
+                    "ready": true,
+                    "path": [
+                      "assemble_ibp_parts",
+                      "ibp-u-du-dv-v-derivation"
+                    ],
+                    "depth": 2,
+                    "breakdown": null,
+                    "breakdowns": []
+                  }
+                ]
+              },
+              "breakdowns": [
+                {
+                  "id": "ibp-u-du-dv-v-derivation",
+                  "title": "Deriving du and v for Integration by Parts",
+                  "path": [
+                    "assemble_ibp_parts",
+                    "ibp-u-du-dv-v-derivation"
+                  ],
+                  "depth": 2,
+                  "cached": true,
+                  "steps": [
+                    {
+                      "stepIndex": 1,
+                      "id": "b1_differentiate_u",
+                      "badge": "Chain Rule",
+                      "ready": true,
+                      "path": [
+                        "assemble_ibp_parts",
+                        "ibp-u-du-dv-v-derivation"
+                      ],
+                      "depth": 2,
+                      "breakdown": null,
+                      "breakdowns": []
+                    },
+                    {
+                      "stepIndex": 2,
+                      "id": "b2_divide_cos2",
+                      "badge": "Trig Rewrite",
+                      "ready": true,
+                      "path": [
+                        "assemble_ibp_parts",
+                        "ibp-u-du-dv-v-derivation"
+                      ],
+                      "depth": 2,
+                      "breakdown": null,
+                      "breakdowns": []
+                    },
+                    {
+                      "stepIndex": 3,
+                      "id": "b3_integrate_dv",
+                      "badge": "w-Substitution",
+                      "ready": true,
+                      "path": [
+                        "assemble_ibp_parts",
+                        "ibp-u-du-dv-v-derivation"
+                      ],
+                      "depth": 2,
+                      "breakdown": null,
+                      "breakdowns": []
+                    },
+                    {
+                      "stepIndex": 4,
+                      "id": "b4_adjust_constant",
+                      "badge": "Add Constant +1",
+                      "ready": true,
+                      "path": [
+                        "assemble_ibp_parts",
+                        "ibp-u-du-dv-v-derivation"
+                      ],
+                      "depth": 2,
+                      "breakdown": null,
+                      "breakdowns": []
+                    },
+                    {
+                      "stepIndex": 5,
+                      "id": "b5_substitute_ibp",
+                      "badge": "Assemble IBP",
+                      "ready": true,
+                      "path": [
+                        "assemble_ibp_parts",
+                        "ibp-u-du-dv-v-derivation"
+                      ],
+                      "depth": 2,
+                      "breakdown": null,
+                      "breakdowns": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "stepIndex": 2,
+              "id": "ibp2_multiply",
+              "badge": "Combine Fractions",
+              "ready": true,
+              "path": [
+                "assemble_ibp_parts"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stepIndex": 3,
+      "id": "03_boundary_zero",
+      "badge": "Boundary Term = 0",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 4,
+      "id": "04_symmetry",
+      "badge": "King's Property",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 5,
+      "id": "05_add_both",
+      "badge": "Add Both Forms of I",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 6,
+      "id": "06_num_identity",
+      "badge": "Rewrite Numerator",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": {
+        "id": "why_two_minus_sq",
+        "title": "Why (cos x \u2212 sin x)\u00b2 = 2 \u2212 (cos x + sin x)\u00b2",
+        "path": [
+          "why_two_minus_sq"
+        ],
+        "depth": 1,
+        "cached": true,
+        "steps": [
+          {
+            "stepIndex": 1,
+            "id": "id_1_exp",
+            "badge": "Expand Squares",
+            "ready": true,
+            "path": [
+              "why_two_minus_sq"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          },
+          {
+            "stepIndex": 2,
+            "id": "id_2_add",
+            "badge": "Cancel \u00b1sin 2x",
+            "ready": true,
+            "path": [
+              "why_two_minus_sq"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          }
+        ]
+      },
+      "breakdowns": [
+        {
+          "id": "why_two_minus_sq",
+          "title": "Why (cos x \u2212 sin x)\u00b2 = 2 \u2212 (cos x + sin x)\u00b2",
+          "path": [
+            "why_two_minus_sq"
+          ],
+          "depth": 1,
+          "cached": true,
+          "steps": [
+            {
+              "stepIndex": 1,
+              "id": "id_1_exp",
+              "badge": "Expand Squares",
+              "ready": true,
+              "path": [
+                "why_two_minus_sq"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            },
+            {
+              "stepIndex": 2,
+              "id": "id_2_add",
+              "badge": "Cancel \u00b1sin 2x",
+              "ready": true,
+              "path": [
+                "why_two_minus_sq"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stepIndex": 7,
+      "id": "07_split_divide2",
+      "badge": "Split & Divide by 2",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 8,
+      "id": "08_antiderivative",
+      "badge": "Evaluate Both Integrals",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 9,
+      "id": "09_final_answer",
+      "badge": "Simplify",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    }
+  ]
+}

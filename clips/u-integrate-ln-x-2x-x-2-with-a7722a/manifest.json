@@ -1,0 +1,142 @@
+{
+  "id": "u-integrate-ln-x-2x-x-2-with-a7722a",
+  "deckId": "u-integrate-ln-x-2x-x-2-with-a7722a",
+  "path": [],
+  "depth": 0,
+  "maxDepth": 2,
+  "title": "Definite Integral of (\\ln x + 2x)/x^2",
+  "subtitle": "Evaluate the integral from e^{-1} to 1, yielding 2 - e",
+  "quality": "l",
+  "isBreakdown": false,
+  "poster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/start.png",
+  "totalSteps": 6,
+  "readyCount": 6,
+  "steps": [
+    {
+      "id": "step_split",
+      "badge": "Fraction Splitting",
+      "note": "Break the fraction into two separate integrals.",
+      "ready": true,
+      "clip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_split.mp4",
+      "reverseClip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_split_rev.mp4",
+      "endPoster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_split_end.png",
+      "quiz": {
+        "question": "How do we split the numerator?",
+        "options": [
+          "Divide each term by x^2",
+          "Use integration by parts directly",
+          "Multiply by x^{-2}"
+        ],
+        "correctIndex": 0,
+        "hint": "Split (A + B)/C into A/C + B/C."
+      },
+      "explain": null,
+      "canBreakdown": true
+    },
+    {
+      "id": "step_linearity",
+      "badge": "Linearity",
+      "note": "Express as the sum of two separate integrals.",
+      "ready": true,
+      "clip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_linearity.mp4",
+      "reverseClip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_linearity_rev.mp4",
+      "endPoster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_linearity_end.png",
+      "quiz": {
+        "question": "What rule allows splitting across the sum?",
+        "options": [
+          "Linearity of integration",
+          "Chain rule",
+          "Product rule"
+        ],
+        "correctIndex": 0,
+        "hint": "Integral of a sum is the sum of integrals."
+      },
+      "explain": null,
+      "canBreakdown": true
+    },
+    {
+      "id": "step_integration",
+      "badge": "Integration",
+      "note": "Evaluate the first integral using integration by parts and the second directly.",
+      "ready": true,
+      "clip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_integration.mp4",
+      "reverseClip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_integration_rev.mp4",
+      "endPoster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_integration_end.png",
+      "quiz": {
+        "question": "What is the antiderivative of 2/x?",
+        "options": [
+          "2\\ln|x|",
+          "-2/x^2",
+          "\\ln(x^2)"
+        ],
+        "correctIndex": 0,
+        "hint": "Recall \\int \\frac{1}{x} dx = \\ln|x|."
+      },
+      "explain": null,
+      "canBreakdown": true
+    },
+    {
+      "id": "step_simplify_antideriv",
+      "badge": "Combine Terms",
+      "note": "Combine the algebraic terms into a single expression.",
+      "ready": true,
+      "clip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_simplify_antideriv.mp4",
+      "reverseClip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_simplify_antideriv_rev.mp4",
+      "endPoster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_simplify_antideriv_end.png",
+      "quiz": {
+        "question": "What is the combined expression?",
+        "options": [
+          "-\\frac{\\ln x + 1}{x} + 2\\ln x",
+          "\\frac{\\ln x}{x^2}",
+          "-\\frac{1}{x} + 2x"
+        ],
+        "correctIndex": 0,
+        "hint": "Factor out common terms in the numerator."
+      },
+      "explain": null,
+      "canBreakdown": true
+    },
+    {
+      "id": "step_bounds",
+      "badge": "Fundamental Theorem",
+      "note": "Substitute the upper bound 1 and lower bound e^{-1}.",
+      "ready": true,
+      "clip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_bounds.mp4",
+      "reverseClip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_bounds_rev.mp4",
+      "endPoster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_bounds_end.png",
+      "quiz": {
+        "question": "What is \\ln(1)?",
+        "options": [
+          "0",
+          "1",
+          "e"
+        ],
+        "correctIndex": 0,
+        "hint": "Logarithm of 1 is always zero."
+      },
+      "explain": null,
+      "canBreakdown": true
+    },
+    {
+      "id": "step_final",
+      "badge": "Arithmetic Simplification",
+      "note": "Simplify the evaluated expression to the final exact value.",
+      "ready": true,
+      "clip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_final.mp4",
+      "reverseClip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_final_rev.mp4",
+      "endPoster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/step_final_end.png",
+      "quiz": {
+        "question": "What is the final evaluated result?",
+        "options": [
+          "2 - e",
+          "e - 1",
+          "1 + e"
+        ],
+        "correctIndex": 0,
+        "hint": "Simplify -1 - (-2 - e)."
+      },
+      "explain": null,
+      "canBreakdown": true
+    }
+  ]
+}

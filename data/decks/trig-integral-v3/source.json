@@ -1,0 +1,1741 @@
+{
+  "schemaVersion": "4.0-progressive",
+  "id": "trig-integral-v3",
+  "title": "Integrating 2 / (2sin x + sin 2x)",
+  "subtitle": "Definite integral from \u03c0/3 to \u03c0/2 \u2014 double angle, u-sub, and partial fractions",
+  "backgroundColor": "#0F1117",
+  "states": {
+    "t0": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_a",
+            "kind": "sym",
+            "tex": "\\pi/3",
+            "role": "aux"
+          },
+          "b": {
+            "id": "lim_b",
+            "kind": "sym",
+            "tex": "\\pi/2",
+            "role": "aux"
+          },
+          "body": {
+            "id": "f_main",
+            "kind": "frac",
+            "num": {
+              "id": "num_2",
+              "kind": "sym",
+              "tex": "2"
+            },
+            "den": {
+              "id": "den_row",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "two_sin",
+                  "kind": "sym",
+                  "tex": "2"
+                },
+                {
+                  "id": "sin_x1",
+                  "kind": "func",
+                  "name": "\\sin",
+                  "arg": {
+                    "id": "x1",
+                    "kind": "sym",
+                    "tex": "x"
+                  }
+                },
+                {
+                  "id": "plus_d",
+                  "kind": "sym",
+                  "tex": "+"
+                },
+                {
+                  "id": "sin_2x",
+                  "kind": "func",
+                  "name": "\\sin",
+                  "arg": {
+                    "id": "two_x",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "two_arg",
+                        "kind": "sym",
+                        "tex": "2",
+                        "role": "focus"
+                      },
+                      {
+                        "id": "x2",
+                        "kind": "sym",
+                        "tex": "x",
+                        "role": "focus"
+                      }
+                    ]
+                  },
+                  "role": "focus"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "sym",
+          "tex": "dx"
+        }
+      ]
+    },
+    "t1": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_a",
+            "kind": "sym",
+            "tex": "\\pi/3"
+          },
+          "b": {
+            "id": "lim_b",
+            "kind": "sym",
+            "tex": "\\pi/2"
+          },
+          "body": {
+            "id": "f_main",
+            "kind": "frac",
+            "num": {
+              "id": "num_2",
+              "kind": "sym",
+              "tex": "2"
+            },
+            "den": {
+              "id": "den_row",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "two_sin",
+                  "kind": "sym",
+                  "tex": "2",
+                  "role": "focus"
+                },
+                {
+                  "id": "sin_x1",
+                  "kind": "func",
+                  "name": "\\sin",
+                  "arg": {
+                    "id": "x1",
+                    "kind": "sym",
+                    "tex": "x"
+                  },
+                  "role": "focus"
+                },
+                {
+                  "id": "plus_d",
+                  "kind": "sym",
+                  "tex": "+"
+                },
+                {
+                  "id": "two_arg",
+                  "kind": "sym",
+                  "tex": "2",
+                  "role": "aux"
+                },
+                {
+                  "id": "sin_x2",
+                  "kind": "func",
+                  "name": "\\sin",
+                  "arg": {
+                    "id": "x2",
+                    "kind": "sym",
+                    "tex": "x"
+                  },
+                  "role": "aux"
+                },
+                {
+                  "id": "cos_x1",
+                  "kind": "func",
+                  "name": "\\cos",
+                  "arg": {
+                    "id": "x3",
+                    "kind": "sym",
+                    "tex": "x"
+                  },
+                  "role": "aux"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "sym",
+          "tex": "dx"
+        }
+      ]
+    },
+    "t2": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_a",
+            "kind": "sym",
+            "tex": "\\pi/3"
+          },
+          "b": {
+            "id": "lim_b",
+            "kind": "sym",
+            "tex": "\\pi/2"
+          },
+          "body": {
+            "id": "f_main",
+            "kind": "frac",
+            "num": {
+              "id": "num_2",
+              "kind": "sym",
+              "tex": "2",
+              "role": "cancel"
+            },
+            "den": {
+              "id": "den_row",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "two_sin",
+                  "kind": "sym",
+                  "tex": "2",
+                  "role": "cancel"
+                },
+                {
+                  "id": "sin_x1",
+                  "kind": "func",
+                  "name": "\\sin",
+                  "arg": {
+                    "id": "x1",
+                    "kind": "sym",
+                    "tex": "x"
+                  },
+                  "role": "focus"
+                },
+                {
+                  "id": "p_cos",
+                  "kind": "paren",
+                  "body": {
+                    "id": "one_p_cos",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "one_d",
+                        "kind": "sym",
+                        "tex": "1"
+                      },
+                      {
+                        "id": "plus_d",
+                        "kind": "sym",
+                        "tex": "+"
+                      },
+                      {
+                        "id": "cos_x1",
+                        "kind": "func",
+                        "name": "\\cos",
+                        "arg": {
+                          "id": "x3",
+                          "kind": "sym",
+                          "tex": "x"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "sym",
+          "tex": "dx"
+        }
+      ]
+    },
+    "t3": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_a",
+            "kind": "sym",
+            "tex": "\\pi/3"
+          },
+          "b": {
+            "id": "lim_b",
+            "kind": "sym",
+            "tex": "\\pi/2"
+          },
+          "body": {
+            "id": "f_main",
+            "kind": "frac",
+            "num": {
+              "id": "num_1",
+              "kind": "sym",
+              "tex": "1"
+            },
+            "den": {
+              "id": "den_row",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "sin_x1",
+                  "kind": "func",
+                  "name": "\\sin",
+                  "arg": {
+                    "id": "x1",
+                    "kind": "sym",
+                    "tex": "x"
+                  },
+                  "role": "focus"
+                },
+                {
+                  "id": "p_cos",
+                  "kind": "paren",
+                  "body": {
+                    "id": "one_p_cos",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "one_d",
+                        "kind": "sym",
+                        "tex": "1"
+                      },
+                      {
+                        "id": "plus_d",
+                        "kind": "sym",
+                        "tex": "+"
+                      },
+                      {
+                        "id": "cos_x1",
+                        "kind": "func",
+                        "name": "\\cos",
+                        "arg": {
+                          "id": "x3",
+                          "kind": "sym",
+                          "tex": "x"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "sym",
+          "tex": "dx"
+        }
+      ]
+    },
+    "t4": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_a",
+            "kind": "sym",
+            "tex": "\\pi/3"
+          },
+          "b": {
+            "id": "lim_b",
+            "kind": "sym",
+            "tex": "\\pi/2"
+          },
+          "body": {
+            "id": "f_main",
+            "kind": "frac",
+            "num": {
+              "id": "sin_top",
+              "kind": "func",
+              "name": "\\sin",
+              "arg": {
+                "id": "xt",
+                "kind": "sym",
+                "tex": "x"
+              },
+              "role": "aux"
+            },
+            "den": {
+              "id": "den_row",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "sin2_d",
+                  "kind": "term",
+                  "base": {
+                    "id": "sin_nm",
+                    "kind": "sym",
+                    "tex": "\\sin",
+                    "role": "focus"
+                  },
+                  "sup": {
+                    "id": "sin_e2",
+                    "kind": "sym",
+                    "tex": "2",
+                    "role": "focus"
+                  }
+                },
+                {
+                  "id": "p_sx",
+                  "kind": "paren",
+                  "body": {
+                    "id": "x1",
+                    "kind": "sym",
+                    "tex": "x",
+                    "role": "focus"
+                  },
+                  "role": "focus"
+                },
+                {
+                  "id": "p_cos",
+                  "kind": "paren",
+                  "body": {
+                    "id": "one_p_cos",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "one_d",
+                        "kind": "sym",
+                        "tex": "1"
+                      },
+                      {
+                        "id": "plus_d",
+                        "kind": "sym",
+                        "tex": "+"
+                      },
+                      {
+                        "id": "cos_x1",
+                        "kind": "func",
+                        "name": "\\cos",
+                        "arg": {
+                          "id": "x3",
+                          "kind": "sym",
+                          "tex": "x"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "sym",
+          "tex": "dx"
+        }
+      ]
+    },
+    "t5": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_a",
+            "kind": "sym",
+            "tex": "\\pi/3",
+            "role": "aux"
+          },
+          "b": {
+            "id": "lim_b",
+            "kind": "sym",
+            "tex": "\\pi/2",
+            "role": "aux"
+          },
+          "body": {
+            "id": "f_main",
+            "kind": "frac",
+            "num": {
+              "id": "sin_top",
+              "kind": "func",
+              "name": "\\sin",
+              "arg": {
+                "id": "xt",
+                "kind": "sym",
+                "tex": "x"
+              },
+              "role": "result"
+            },
+            "den": {
+              "id": "den_row",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "p_pyth",
+                  "kind": "paren",
+                  "body": {
+                    "id": "pyth_row",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "one_p",
+                        "kind": "sym",
+                        "tex": "1",
+                        "role": "focus"
+                      },
+                      {
+                        "id": "minus_p",
+                        "kind": "sym",
+                        "tex": "-",
+                        "role": "focus"
+                      },
+                      {
+                        "id": "cos2_d",
+                        "kind": "term",
+                        "base": {
+                          "id": "cos_nm",
+                          "kind": "sym",
+                          "tex": "\\cos",
+                          "role": "focus"
+                        },
+                        "sup": {
+                          "id": "sin_e2",
+                          "kind": "sym",
+                          "tex": "2",
+                          "role": "focus"
+                        }
+                      },
+                      {
+                        "id": "p_sx",
+                        "kind": "paren",
+                        "body": {
+                          "id": "x1",
+                          "kind": "sym",
+                          "tex": "x",
+                          "role": "focus"
+                        },
+                        "role": "focus"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "p_cos",
+                  "kind": "paren",
+                  "body": {
+                    "id": "one_p_cos",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "one_d",
+                        "kind": "sym",
+                        "tex": "1"
+                      },
+                      {
+                        "id": "plus_d",
+                        "kind": "sym",
+                        "tex": "+"
+                      },
+                      {
+                        "id": "cos_x1",
+                        "kind": "func",
+                        "name": "\\cos",
+                        "arg": {
+                          "id": "x3",
+                          "kind": "sym",
+                          "tex": "x"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "sym",
+          "tex": "dx",
+          "role": "result"
+        }
+      ]
+    },
+    "t6": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_a",
+            "kind": "sym",
+            "tex": "1/2",
+            "role": "aux"
+          },
+          "b": {
+            "id": "lim_b",
+            "kind": "sym",
+            "tex": "0",
+            "role": "aux"
+          },
+          "body": {
+            "id": "f_main",
+            "kind": "frac",
+            "num": {
+              "id": "neg_du",
+              "kind": "sym",
+              "tex": "-du",
+              "role": "result"
+            },
+            "den": {
+              "id": "den_row",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "p_pyth",
+                  "kind": "paren",
+                  "body": {
+                    "id": "pyth_row",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "one_p",
+                        "kind": "sym",
+                        "tex": "1"
+                      },
+                      {
+                        "id": "minus_p",
+                        "kind": "sym",
+                        "tex": "-"
+                      },
+                      {
+                        "id": "u2_d",
+                        "kind": "term",
+                        "base": {
+                          "id": "u1",
+                          "kind": "sym",
+                          "tex": "u",
+                          "role": "focus"
+                        },
+                        "sup": {
+                          "id": "sin_e2",
+                          "kind": "sym",
+                          "tex": "2",
+                          "role": "focus"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "p_cos",
+                  "kind": "paren",
+                  "body": {
+                    "id": "one_p_cos",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "one_d",
+                        "kind": "sym",
+                        "tex": "1"
+                      },
+                      {
+                        "id": "plus_d",
+                        "kind": "sym",
+                        "tex": "+"
+                      },
+                      {
+                        "id": "u2",
+                        "kind": "sym",
+                        "tex": "u",
+                        "role": "focus"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "t7": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_b",
+            "kind": "sym",
+            "tex": "0",
+            "role": "result"
+          },
+          "b": {
+            "id": "lim_a",
+            "kind": "sym",
+            "tex": "1/2",
+            "role": "result"
+          },
+          "body": {
+            "id": "f_main",
+            "kind": "frac",
+            "num": {
+              "id": "one_top",
+              "kind": "sym",
+              "tex": "1"
+            },
+            "den": {
+              "id": "den_row",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "p_pyth",
+                  "kind": "paren",
+                  "body": {
+                    "id": "pyth_row",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "one_p",
+                        "kind": "sym",
+                        "tex": "1"
+                      },
+                      {
+                        "id": "minus_p",
+                        "kind": "sym",
+                        "tex": "-"
+                      },
+                      {
+                        "id": "u1",
+                        "kind": "sym",
+                        "tex": "u"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "p_sq",
+                  "kind": "term",
+                  "base": {
+                    "id": "p_cos",
+                    "kind": "paren",
+                    "body": {
+                      "id": "one_p_cos",
+                      "kind": "row",
+                      "children": [
+                        {
+                          "id": "one_d",
+                          "kind": "sym",
+                          "tex": "1"
+                        },
+                        {
+                          "id": "plus_d",
+                          "kind": "sym",
+                          "tex": "+"
+                        },
+                        {
+                          "id": "u2",
+                          "kind": "sym",
+                          "tex": "u"
+                        }
+                      ]
+                    }
+                  },
+                  "sup": {
+                    "id": "sin_e2",
+                    "kind": "sym",
+                    "tex": "2",
+                    "role": "aux"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "du_tail",
+          "kind": "sym",
+          "tex": "du"
+        }
+      ]
+    },
+    "t8": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_b",
+            "kind": "sym",
+            "tex": "0"
+          },
+          "b": {
+            "id": "lim_a",
+            "kind": "sym",
+            "tex": "1/2"
+          },
+          "body": {
+            "id": "pf_paren",
+            "kind": "paren",
+            "body": {
+              "id": "pf_row",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "pf_1",
+                  "kind": "frac",
+                  "num": {
+                    "id": "pf1_n",
+                    "kind": "sym",
+                    "tex": "1",
+                    "role": "focus"
+                  },
+                  "den": {
+                    "id": "pf1_d",
+                    "kind": "sym",
+                    "tex": "4(1-u)",
+                    "role": "focus"
+                  }
+                },
+                {
+                  "id": "pf_p1",
+                  "kind": "sym",
+                  "tex": "+"
+                },
+                {
+                  "id": "pf_2",
+                  "kind": "frac",
+                  "num": {
+                    "id": "pf2_n",
+                    "kind": "sym",
+                    "tex": "1",
+                    "role": "aux"
+                  },
+                  "den": {
+                    "id": "pf2_d",
+                    "kind": "sym",
+                    "tex": "4(1+u)",
+                    "role": "aux"
+                  }
+                },
+                {
+                  "id": "pf_p2",
+                  "kind": "sym",
+                  "tex": "+"
+                },
+                {
+                  "id": "pf_3",
+                  "kind": "frac",
+                  "num": {
+                    "id": "pf3_n",
+                    "kind": "sym",
+                    "tex": "1",
+                    "role": "result"
+                  },
+                  "den": {
+                    "id": "pf3_d",
+                    "kind": "sym",
+                    "tex": "2(1+u)^2",
+                    "role": "result"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "du_tail",
+          "kind": "sym",
+          "tex": "du"
+        }
+      ]
+    },
+    "t9": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "brk_l",
+          "kind": "sym",
+          "tex": "\\Big["
+        },
+        {
+          "id": "c_14",
+          "kind": "frac",
+          "num": {
+            "id": "n_14",
+            "kind": "sym",
+            "tex": "1",
+            "role": "focus"
+          },
+          "den": {
+            "id": "d_14",
+            "kind": "sym",
+            "tex": "4",
+            "role": "focus"
+          }
+        },
+        {
+          "id": "ln_op",
+          "kind": "sym",
+          "tex": "\\ln\\Big|",
+          "role": "focus"
+        },
+        {
+          "id": "ln_frac",
+          "kind": "frac",
+          "num": {
+            "id": "ln_num",
+            "kind": "sym",
+            "tex": "1+u",
+            "role": "aux"
+          },
+          "den": {
+            "id": "ln_den",
+            "kind": "sym",
+            "tex": "1-u",
+            "role": "focus"
+          }
+        },
+        {
+          "id": "ln_cl",
+          "kind": "sym",
+          "tex": "\\Big|",
+          "role": "focus"
+        },
+        {
+          "id": "m_half",
+          "kind": "sym",
+          "tex": "-",
+          "role": "result"
+        },
+        {
+          "id": "t_half",
+          "kind": "frac",
+          "num": {
+            "id": "n_half",
+            "kind": "sym",
+            "tex": "1",
+            "role": "result"
+          },
+          "den": {
+            "id": "d_half",
+            "kind": "sym",
+            "tex": "2(1+u)",
+            "role": "result"
+          }
+        },
+        {
+          "id": "brk_r",
+          "kind": "term",
+          "base": {
+            "id": "brk_r_s",
+            "kind": "sym",
+            "tex": "\\Big]"
+          },
+          "sub": {
+            "id": "lim_b",
+            "kind": "sym",
+            "tex": "0",
+            "role": "aux"
+          },
+          "sup": {
+            "id": "lim_a",
+            "kind": "sym",
+            "tex": "1/2",
+            "role": "aux"
+          }
+        }
+      ]
+    },
+    "t10": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "ev_top",
+          "kind": "paren",
+          "body": {
+            "id": "ev_top_row",
+            "kind": "row",
+            "children": [
+              {
+                "id": "c_14",
+                "kind": "frac",
+                "num": {
+                  "id": "n_14",
+                  "kind": "sym",
+                  "tex": "1",
+                  "role": "focus"
+                },
+                "den": {
+                  "id": "d_14",
+                  "kind": "sym",
+                  "tex": "4",
+                  "role": "focus"
+                }
+              },
+              {
+                "id": "ln_3",
+                "kind": "sym",
+                "tex": "\\ln 3",
+                "role": "focus"
+              },
+              {
+                "id": "m_half",
+                "kind": "sym",
+                "tex": "-"
+              },
+              {
+                "id": "t_third",
+                "kind": "frac",
+                "num": {
+                  "id": "n_third",
+                  "kind": "sym",
+                  "tex": "1",
+                  "role": "aux"
+                },
+                "den": {
+                  "id": "d_third",
+                  "kind": "sym",
+                  "tex": "3",
+                  "role": "aux"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "sub_ev",
+          "kind": "sym",
+          "tex": "-"
+        },
+        {
+          "id": "ev_bot",
+          "kind": "paren",
+          "body": {
+            "id": "ev_bot_row",
+            "kind": "row",
+            "children": [
+              {
+                "id": "z_ln",
+                "kind": "sym",
+                "tex": "0",
+                "role": "cancel"
+              },
+              {
+                "id": "m_b",
+                "kind": "sym",
+                "tex": "-"
+              },
+              {
+                "id": "t_half",
+                "kind": "frac",
+                "num": {
+                  "id": "n_half",
+                  "kind": "sym",
+                  "tex": "1",
+                  "role": "result"
+                },
+                "den": {
+                  "id": "d_half",
+                  "kind": "sym",
+                  "tex": "2",
+                  "role": "result"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "t11": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "c_14",
+          "kind": "frac",
+          "num": {
+            "id": "n_14",
+            "kind": "sym",
+            "tex": "1",
+            "role": "result"
+          },
+          "den": {
+            "id": "d_14",
+            "kind": "sym",
+            "tex": "4",
+            "role": "result"
+          }
+        },
+        {
+          "id": "ln_3",
+          "kind": "sym",
+          "tex": "\\ln 3",
+          "role": "result"
+        },
+        {
+          "id": "p_fin",
+          "kind": "sym",
+          "tex": "+",
+          "role": "result"
+        },
+        {
+          "id": "t_sixth",
+          "kind": "frac",
+          "num": {
+            "id": "n_sixth",
+            "kind": "sym",
+            "tex": "1",
+            "role": "result"
+          },
+          "den": {
+            "id": "d_sixth",
+            "kind": "sym",
+            "tex": "6",
+            "role": "result"
+          }
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "01_double_angle",
+      "from": "t0",
+      "to": "t1",
+      "badge": "Double Angle",
+      "note": "Expand sin(2x) = 2sin(x)cos(x) in the denominator.",
+      "lagRatio": 0.35,
+      "quiz": {
+        "question": "Which identity simplifies sin(2x) in the denominator?",
+        "options": [
+          "2 sin(x) cos(x)",
+          "cos\u00b2(x) \u2212 sin\u00b2(x)",
+          "1 \u2212 2 sin\u00b2(x)"
+        ],
+        "correctIndex": 0,
+        "hint": "Look for a common factor with 2 sin(x)."
+      }
+    },
+    {
+      "id": "02_factor_denom",
+      "from": "t1",
+      "to": "t2",
+      "badge": "Factor 2sin(x)",
+      "note": "Factor 2sin(x) out of the denominator to spot the common 2.",
+      "lagRatio": 0.35
+    },
+    {
+      "id": "03_cancel_two",
+      "from": "t2",
+      "to": "t3",
+      "badge": "Cancel 2",
+      "note": "Cancel 2 in the numerator and denominator.",
+      "lagRatio": 0.3
+    },
+    {
+      "id": "04_multiply_sin",
+      "from": "t3",
+      "to": "t4",
+      "badge": "Multiply by sin x / sin x",
+      "note": "Engineer sin(x) dx in the numerator and sin\u00b2(x) below.",
+      "lagRatio": 0.35
+    },
+    {
+      "id": "05_pythagorean",
+      "from": "t4",
+      "to": "t5",
+      "badge": "Pythagorean Identity",
+      "note": "Rewrite sin\u00b2(x) = 1 \u2212 cos\u00b2(x) so everything is in terms of cos(x).",
+      "lagRatio": 0.35,
+      "links": [
+        [
+          "sin_nm",
+          "cos_nm"
+        ]
+      ]
+    },
+    {
+      "id": "06_u_substitution",
+      "from": "t5",
+      "to": "t6",
+      "badge": "u-Substitution",
+      "note": "Let u = cos(x), du = \u2212sin(x)dx. Limits: \u03c0/3 \u2192 1/2, \u03c0/2 \u2192 0.",
+      "lagRatio": 0.35,
+      "links": [
+        [
+          "cos_nm",
+          "u1"
+        ],
+        [
+          "cos_x1",
+          "u2"
+        ]
+      ],
+      "quiz": {
+        "question": "With u = cos(x), what are the new bounds for x from \u03c0/3 to \u03c0/2?",
+        "options": [
+          "u: 1/2 \u2192 0",
+          "u: \u221a3/2 \u2192 1",
+          "u: 0 \u2192 1"
+        ],
+        "correctIndex": 0,
+        "hint": "cos(\u03c0/3) = 1/2 and cos(\u03c0/2) = 0."
+      }
+    },
+    {
+      "id": "07_flip_and_factor",
+      "from": "t6",
+      "to": "t7",
+      "badge": "Flip Bounds & Factor",
+      "note": "Swap limits 1/2 \u2194 0 to absorb the minus sign, and factor 1 \u2212 u\u00b2 = (1\u2212u)(1+u).",
+      "lagRatio": 0.35,
+      "arcs": {
+        "lim_a": 1.0,
+        "lim_b": -1.0
+      }
+    },
+    {
+      "id": "08_partial_fractions",
+      "from": "t7",
+      "to": "t8",
+      "badge": "Partial Fractions",
+      "note": "Decompose into 1/[4(1\u2212u)] + 1/[4(1+u)] + 1/[2(1+u)\u00b2].",
+      "lagRatio": 0.38,
+      "quiz": {
+        "question": "What form do we use for 1 / [(1 \u2212 u)(1 + u)\u00b2]?",
+        "options": [
+          "A/(1\u2212u) + B/(1+u)",
+          "A/(1\u2212u) + B/(1+u) + C/(1+u)\u00b2",
+          "A/(1\u2212u)\u00b2 + B/(1+u)"
+        ],
+        "correctIndex": 1,
+        "hint": "Repeated linear factor (1 + u)\u00b2 needs both power 1 and power 2 terms."
+      },
+      "breakdown": {
+        "id": "partial_fractions_solve",
+        "title": "Partial Fractions: Solving A, B, and C",
+        "subtitle": "How 1 / [(1 \u2212 u)(1 + u)\u00b2] splits into 1/4, 1/4, and 1/2",
+        "buttonLabel": "Breakdown: partial fractions",
+        "states": {
+          "p0": {
+            "id": "eq",
+            "kind": "row",
+            "children": [
+              {
+                "id": "lhs",
+                "kind": "frac",
+                "num": {
+                  "id": "o1",
+                  "kind": "sym",
+                  "tex": "1"
+                },
+                "den": {
+                  "id": "d_all",
+                  "kind": "sym",
+                  "tex": "(1-u)(1+u)^2"
+                }
+              },
+              {
+                "id": "eqs",
+                "kind": "sym",
+                "tex": "="
+              },
+              {
+                "id": "fA",
+                "kind": "frac",
+                "num": {
+                  "id": "A",
+                  "kind": "sym",
+                  "tex": "A",
+                  "role": "focus"
+                },
+                "den": {
+                  "id": "dA",
+                  "kind": "sym",
+                  "tex": "1-u"
+                }
+              },
+              {
+                "id": "pl1",
+                "kind": "sym",
+                "tex": "+"
+              },
+              {
+                "id": "fB",
+                "kind": "frac",
+                "num": {
+                  "id": "B",
+                  "kind": "sym",
+                  "tex": "B",
+                  "role": "aux"
+                },
+                "den": {
+                  "id": "dB",
+                  "kind": "sym",
+                  "tex": "1+u"
+                }
+              },
+              {
+                "id": "pl2",
+                "kind": "sym",
+                "tex": "+"
+              },
+              {
+                "id": "fC",
+                "kind": "frac",
+                "num": {
+                  "id": "C",
+                  "kind": "sym",
+                  "tex": "C",
+                  "role": "result"
+                },
+                "den": {
+                  "id": "dC",
+                  "kind": "sym",
+                  "tex": "(1+u)^2"
+                }
+              }
+            ]
+          },
+          "p1": {
+            "id": "eq",
+            "kind": "row",
+            "children": [
+              {
+                "id": "o1",
+                "kind": "sym",
+                "tex": "1"
+              },
+              {
+                "id": "eqs",
+                "kind": "sym",
+                "tex": "="
+              },
+              {
+                "id": "A",
+                "kind": "sym",
+                "tex": "A",
+                "role": "focus"
+              },
+              {
+                "id": "mA",
+                "kind": "sym",
+                "tex": "(1+u)^2"
+              },
+              {
+                "id": "pl1",
+                "kind": "sym",
+                "tex": "+"
+              },
+              {
+                "id": "B",
+                "kind": "sym",
+                "tex": "B",
+                "role": "aux"
+              },
+              {
+                "id": "mB",
+                "kind": "sym",
+                "tex": "(1-u)(1+u)"
+              },
+              {
+                "id": "pl2",
+                "kind": "sym",
+                "tex": "+"
+              },
+              {
+                "id": "C",
+                "kind": "sym",
+                "tex": "C",
+                "role": "result"
+              },
+              {
+                "id": "mC",
+                "kind": "sym",
+                "tex": "(1-u)"
+              }
+            ]
+          },
+          "p2": {
+            "id": "eq",
+            "kind": "row",
+            "children": [
+              {
+                "id": "sub1",
+                "kind": "sym",
+                "tex": "u=1:"
+              },
+              {
+                "id": "o1",
+                "kind": "sym",
+                "tex": "1"
+              },
+              {
+                "id": "eqs",
+                "kind": "sym",
+                "tex": "="
+              },
+              {
+                "id": "fourA",
+                "kind": "sym",
+                "tex": "4A",
+                "role": "focus"
+              },
+              {
+                "id": "imp1",
+                "kind": "sym",
+                "tex": "\\Rightarrow"
+              },
+              {
+                "id": "A",
+                "kind": "sym",
+                "tex": "A",
+                "role": "focus"
+              },
+              {
+                "id": "eqA",
+                "kind": "sym",
+                "tex": "="
+              },
+              {
+                "id": "valA",
+                "kind": "frac",
+                "num": {
+                  "id": "vAn",
+                  "kind": "sym",
+                  "tex": "1",
+                  "role": "focus"
+                },
+                "den": {
+                  "id": "vAd",
+                  "kind": "sym",
+                  "tex": "4",
+                  "role": "focus"
+                }
+              }
+            ]
+          },
+          "p3": {
+            "id": "eq",
+            "kind": "row",
+            "children": [
+              {
+                "id": "sub2",
+                "kind": "sym",
+                "tex": "u=-1:"
+              },
+              {
+                "id": "o1",
+                "kind": "sym",
+                "tex": "1"
+              },
+              {
+                "id": "eqs",
+                "kind": "sym",
+                "tex": "="
+              },
+              {
+                "id": "twoC",
+                "kind": "sym",
+                "tex": "2C",
+                "role": "result"
+              },
+              {
+                "id": "imp2",
+                "kind": "sym",
+                "tex": "\\Rightarrow"
+              },
+              {
+                "id": "C",
+                "kind": "sym",
+                "tex": "C",
+                "role": "result"
+              },
+              {
+                "id": "eqC",
+                "kind": "sym",
+                "tex": "="
+              },
+              {
+                "id": "valC",
+                "kind": "frac",
+                "num": {
+                  "id": "vCn",
+                  "kind": "sym",
+                  "tex": "1",
+                  "role": "result"
+                },
+                "den": {
+                  "id": "vCd",
+                  "kind": "sym",
+                  "tex": "2",
+                  "role": "result"
+                }
+              }
+            ]
+          },
+          "p4": {
+            "id": "eq",
+            "kind": "row",
+            "children": [
+              {
+                "id": "sub3",
+                "kind": "sym",
+                "tex": "u=0:"
+              },
+              {
+                "id": "o1",
+                "kind": "sym",
+                "tex": "1"
+              },
+              {
+                "id": "eqs",
+                "kind": "sym",
+                "tex": "="
+              },
+              {
+                "id": "valA",
+                "kind": "frac",
+                "num": {
+                  "id": "vAn",
+                  "kind": "sym",
+                  "tex": "1",
+                  "role": "focus"
+                },
+                "den": {
+                  "id": "vAd",
+                  "kind": "sym",
+                  "tex": "4",
+                  "role": "focus"
+                }
+              },
+              {
+                "id": "pl1",
+                "kind": "sym",
+                "tex": "+"
+              },
+              {
+                "id": "B",
+                "kind": "sym",
+                "tex": "B",
+                "role": "aux"
+              },
+              {
+                "id": "pl2",
+                "kind": "sym",
+                "tex": "+"
+              },
+              {
+                "id": "valC",
+                "kind": "frac",
+                "num": {
+                  "id": "vCn",
+                  "kind": "sym",
+                  "tex": "1",
+                  "role": "result"
+                },
+                "den": {
+                  "id": "vCd",
+                  "kind": "sym",
+                  "tex": "2",
+                  "role": "result"
+                }
+              },
+              {
+                "id": "imp3",
+                "kind": "sym",
+                "tex": "\\Rightarrow"
+              },
+              {
+                "id": "B2",
+                "kind": "sym",
+                "tex": "B",
+                "role": "aux"
+              },
+              {
+                "id": "eqB",
+                "kind": "sym",
+                "tex": "="
+              },
+              {
+                "id": "valB",
+                "kind": "frac",
+                "num": {
+                  "id": "vBn",
+                  "kind": "sym",
+                  "tex": "1",
+                  "role": "aux"
+                },
+                "den": {
+                  "id": "vBd",
+                  "kind": "sym",
+                  "tex": "4",
+                  "role": "aux"
+                }
+              }
+            ]
+          },
+          "p5": {
+            "id": "eq",
+            "kind": "row",
+            "children": [
+              {
+                "id": "fA",
+                "kind": "frac",
+                "num": {
+                  "id": "vAn",
+                  "kind": "sym",
+                  "tex": "1",
+                  "role": "focus"
+                },
+                "den": {
+                  "id": "dA",
+                  "kind": "sym",
+                  "tex": "4(1-u)",
+                  "role": "focus"
+                }
+              },
+              {
+                "id": "pl1",
+                "kind": "sym",
+                "tex": "+"
+              },
+              {
+                "id": "fB",
+                "kind": "frac",
+                "num": {
+                  "id": "vBn",
+                  "kind": "sym",
+                  "tex": "1",
+                  "role": "aux"
+                },
+                "den": {
+                  "id": "dB",
+                  "kind": "sym",
+                  "tex": "4(1+u)",
+                  "role": "aux"
+                }
+              },
+              {
+                "id": "pl2",
+                "kind": "sym",
+                "tex": "+"
+              },
+              {
+                "id": "fC",
+                "kind": "frac",
+                "num": {
+                  "id": "vCn",
+                  "kind": "sym",
+                  "tex": "1",
+                  "role": "result"
+                },
+                "den": {
+                  "id": "dC",
+                  "kind": "sym",
+                  "tex": "2(1+u)^2",
+                  "role": "result"
+                }
+              }
+            ]
+          }
+        },
+        "steps": [
+          {
+            "id": "pf_1_clear",
+            "from": "p0",
+            "to": "p1",
+            "badge": "Clear Denominators",
+            "note": "Multiply both sides by (1 \u2212 u)(1 + u)\u00b2.",
+            "lagRatio": 0.35
+          },
+          {
+            "id": "pf_2_u1",
+            "from": "p1",
+            "to": "p2",
+            "badge": "Plug u = 1",
+            "note": "B and C terms vanish! 1 = 4A gives A = 1/4.",
+            "lagRatio": 0.32
+          },
+          {
+            "id": "pf_3_um1",
+            "from": "p2",
+            "to": "p3",
+            "badge": "Plug u = \u22121",
+            "note": "A and B terms vanish! 1 = 2C gives C = 1/2.",
+            "lagRatio": 0.32
+          },
+          {
+            "id": "pf_4_u0",
+            "from": "p3",
+            "to": "p4",
+            "badge": "Plug u = 0",
+            "note": "Substitute A = 1/4 and C = 1/2: 1 = 1/4 + B + 1/2 \u2192 B = 1/4.",
+            "lagRatio": 0.32
+          },
+          {
+            "id": "pf_5_result",
+            "from": "p4",
+            "to": "p5",
+            "badge": "Substitute Back",
+            "note": "We obtain 1/[4(1\u2212u)] + 1/[4(1+u)] + 1/[2(1+u)\u00b2]!",
+            "lagRatio": 0.32
+          }
+        ]
+      }
+    },
+    {
+      "id": "09_integrate",
+      "from": "t8",
+      "to": "t9",
+      "badge": "Integrate",
+      "note": "Integrate term by term and combine logs into (1/4)ln|(1+u)/(1\u2212u)| \u2212 1/[2(1+u)].",
+      "lagRatio": 0.35
+    },
+    {
+      "id": "10_evaluate_bounds",
+      "from": "t9",
+      "to": "t10",
+      "badge": "Evaluate Bounds",
+      "note": "At u = 1/2: (1/4)ln 3 \u2212 1/3. At u = 0: 0 \u2212 1/2.",
+      "lagRatio": 0.35
+    },
+    {
+      "id": "11_final_answer",
+      "from": "t10",
+      "to": "t11",
+      "badge": "Simplify",
+      "note": "\u22121/3 \u2212 (\u22121/2) = +1/6, giving (1/4)ln 3 + 1/6 \u2248 0.4413!",
+      "lagRatio": 0.32
+    }
+  ]
+}

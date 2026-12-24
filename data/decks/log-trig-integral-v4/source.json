@@ -1,0 +1,2269 @@
+{
+  "schemaVersion": "4.0-progressive",
+  "id": "log-trig-integral-v4",
+  "title": "Integrating ln(cos x + sin x) / (1 + sin 2x)",
+  "subtitle": "Definite integral from 0 to \u03c0/2 = 1 \u2212 \u03c0/4 (IBP + Symmetry + Breakdowns)",
+  "backgroundColor": "#0F1117",
+  "states": {
+    "s0": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "I_lbl",
+          "kind": "sym",
+          "tex": "I"
+        },
+        {
+          "id": "eq_s",
+          "kind": "sym",
+          "tex": "="
+        },
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_0",
+            "kind": "sym",
+            "tex": "0",
+            "role": "aux"
+          },
+          "b": {
+            "id": "lim_p2",
+            "kind": "sym",
+            "tex": "\\pi/2",
+            "role": "aux"
+          },
+          "body": {
+            "id": "f_main",
+            "kind": "frac",
+            "num": {
+              "id": "ln_cs",
+              "kind": "func",
+              "name": "\\ln",
+              "arg": {
+                "id": "cs_n",
+                "kind": "sym",
+                "tex": "\\cos x + \\sin x"
+              },
+              "role": "focus"
+            },
+            "den": {
+              "id": "den_1s2",
+              "kind": "sym",
+              "tex": "1 + \\sin(2x)",
+              "role": "aux"
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "sym",
+          "tex": "dx"
+        }
+      ]
+    },
+    "s1": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "I_lbl",
+          "kind": "sym",
+          "tex": "I"
+        },
+        {
+          "id": "eq_s",
+          "kind": "sym",
+          "tex": "="
+        },
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_0",
+            "kind": "sym",
+            "tex": "0"
+          },
+          "b": {
+            "id": "lim_p2",
+            "kind": "sym",
+            "tex": "\\pi/2"
+          },
+          "body": {
+            "id": "f_main",
+            "kind": "frac",
+            "num": {
+              "id": "ln_cs",
+              "kind": "func",
+              "name": "\\ln",
+              "arg": {
+                "id": "cs_n",
+                "kind": "sym",
+                "tex": "\\cos x + \\sin x"
+              },
+              "role": "focus"
+            },
+            "den": {
+              "id": "cs_sq",
+              "kind": "term",
+              "base": {
+                "id": "p_cs",
+                "kind": "paren",
+                "body": {
+                  "id": "cs_d",
+                  "kind": "sym",
+                  "tex": "\\cos x + \\sin x"
+                }
+              },
+              "sup": {
+                "id": "e2_d",
+                "kind": "sym",
+                "tex": "2"
+              },
+              "role": "result"
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "sym",
+          "tex": "dx"
+        }
+      ]
+    },
+    "s2": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "I_lbl",
+          "kind": "sym",
+          "tex": "I"
+        },
+        {
+          "id": "eq_s",
+          "kind": "sym",
+          "tex": "="
+        },
+        {
+          "id": "brk_l",
+          "kind": "sym",
+          "tex": "\\Big["
+        },
+        {
+          "id": "v_f",
+          "kind": "frac",
+          "num": {
+            "id": "sx_v",
+            "kind": "sym",
+            "tex": "\\sin x",
+            "role": "aux"
+          },
+          "den": {
+            "id": "cs_v",
+            "kind": "sym",
+            "tex": "\\cos x + \\sin x",
+            "role": "aux"
+          }
+        },
+        {
+          "id": "ln_cs",
+          "kind": "func",
+          "name": "\\ln",
+          "arg": {
+            "id": "cs_n",
+            "kind": "sym",
+            "tex": "\\cos x + \\sin x"
+          },
+          "role": "focus"
+        },
+        {
+          "id": "brk_r",
+          "kind": "term",
+          "base": {
+            "id": "brk_rs",
+            "kind": "sym",
+            "tex": "\\Big]"
+          },
+          "sub": {
+            "id": "lim_0",
+            "kind": "sym",
+            "tex": "0"
+          },
+          "sup": {
+            "id": "lim_p2",
+            "kind": "sym",
+            "tex": "\\pi/2"
+          }
+        },
+        {
+          "id": "minus_ibp",
+          "kind": "sym",
+          "tex": "-"
+        },
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_0b",
+            "kind": "sym",
+            "tex": "0"
+          },
+          "b": {
+            "id": "lim_p2b",
+            "kind": "sym",
+            "tex": "\\pi/2"
+          },
+          "body": {
+            "id": "f_rem",
+            "kind": "frac",
+            "num": {
+              "id": "num_rem",
+              "kind": "sym",
+              "tex": "\\sin x(\\cos x - \\sin x)",
+              "role": "result"
+            },
+            "den": {
+              "id": "cs_sq",
+              "kind": "term",
+              "base": {
+                "id": "p_cs",
+                "kind": "paren",
+                "body": {
+                  "id": "cs_d",
+                  "kind": "sym",
+                  "tex": "\\cos x + \\sin x"
+                }
+              },
+              "sup": {
+                "id": "e2_d",
+                "kind": "sym",
+                "tex": "2"
+              }
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "sym",
+          "tex": "dx"
+        }
+      ]
+    },
+    "s3": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "I_lbl",
+          "kind": "sym",
+          "tex": "I"
+        },
+        {
+          "id": "eq_s",
+          "kind": "sym",
+          "tex": "="
+        },
+        {
+          "id": "minus_ibp",
+          "kind": "sym",
+          "tex": "-",
+          "role": "focus"
+        },
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_0b",
+            "kind": "sym",
+            "tex": "0"
+          },
+          "b": {
+            "id": "lim_p2b",
+            "kind": "sym",
+            "tex": "\\pi/2"
+          },
+          "body": {
+            "id": "f_rem",
+            "kind": "frac",
+            "num": {
+              "id": "num_rem",
+              "kind": "sym",
+              "tex": "\\sin x(\\cos x - \\sin x)",
+              "role": "focus"
+            },
+            "den": {
+              "id": "cs_sq",
+              "kind": "term",
+              "base": {
+                "id": "p_cs",
+                "kind": "paren",
+                "body": {
+                  "id": "cs_d",
+                  "kind": "sym",
+                  "tex": "\\cos x + \\sin x"
+                }
+              },
+              "sup": {
+                "id": "e2_d",
+                "kind": "sym",
+                "tex": "2"
+              }
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "sym",
+          "tex": "dx"
+        }
+      ]
+    },
+    "s4": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "I_lbl",
+          "kind": "sym",
+          "tex": "I"
+        },
+        {
+          "id": "eq_s",
+          "kind": "sym",
+          "tex": "="
+        },
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_0b",
+            "kind": "sym",
+            "tex": "0"
+          },
+          "b": {
+            "id": "lim_p2b",
+            "kind": "sym",
+            "tex": "\\pi/2"
+          },
+          "body": {
+            "id": "f_rem",
+            "kind": "frac",
+            "num": {
+              "id": "num_sym",
+              "kind": "sym",
+              "tex": "\\cos x(\\cos x - \\sin x)",
+              "role": "aux"
+            },
+            "den": {
+              "id": "cs_sq",
+              "kind": "term",
+              "base": {
+                "id": "p_cs",
+                "kind": "paren",
+                "body": {
+                  "id": "cs_d",
+                  "kind": "sym",
+                  "tex": "\\cos x + \\sin x"
+                }
+              },
+              "sup": {
+                "id": "e2_d",
+                "kind": "sym",
+                "tex": "2"
+              }
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "sym",
+          "tex": "dx"
+        }
+      ]
+    },
+    "s5": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "two_I",
+          "kind": "sym",
+          "tex": "2I",
+          "role": "result"
+        },
+        {
+          "id": "eq_s",
+          "kind": "sym",
+          "tex": "="
+        },
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_0b",
+            "kind": "sym",
+            "tex": "0"
+          },
+          "b": {
+            "id": "lim_p2b",
+            "kind": "sym",
+            "tex": "\\pi/2"
+          },
+          "body": {
+            "id": "f_rem",
+            "kind": "frac",
+            "num": {
+              "id": "num_sq_m",
+              "kind": "sym",
+              "tex": "(\\cos x - \\sin x)^2",
+              "role": "result"
+            },
+            "den": {
+              "id": "cs_sq",
+              "kind": "term",
+              "base": {
+                "id": "p_cs",
+                "kind": "paren",
+                "body": {
+                  "id": "cs_d",
+                  "kind": "sym",
+                  "tex": "\\cos x + \\sin x"
+                }
+              },
+              "sup": {
+                "id": "e2_d",
+                "kind": "sym",
+                "tex": "2"
+              }
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "sym",
+          "tex": "dx"
+        }
+      ]
+    },
+    "s6": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "two_I",
+          "kind": "sym",
+          "tex": "2I"
+        },
+        {
+          "id": "eq_s",
+          "kind": "sym",
+          "tex": "="
+        },
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_0b",
+            "kind": "sym",
+            "tex": "0"
+          },
+          "b": {
+            "id": "lim_p2b",
+            "kind": "sym",
+            "tex": "\\pi/2"
+          },
+          "body": {
+            "id": "f_rem",
+            "kind": "frac",
+            "num": {
+              "id": "num_2sub",
+              "kind": "sym",
+              "tex": "2 - (\\cos x + \\sin x)^2",
+              "role": "aux"
+            },
+            "den": {
+              "id": "cs_sq",
+              "kind": "term",
+              "base": {
+                "id": "p_cs",
+                "kind": "paren",
+                "body": {
+                  "id": "cs_d",
+                  "kind": "sym",
+                  "tex": "\\cos x + \\sin x"
+                }
+              },
+              "sup": {
+                "id": "e2_d",
+                "kind": "sym",
+                "tex": "2"
+              }
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "sym",
+          "tex": "dx"
+        }
+      ]
+    },
+    "s7": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "I_lbl",
+          "kind": "sym",
+          "tex": "I",
+          "role": "focus"
+        },
+        {
+          "id": "eq_s",
+          "kind": "sym",
+          "tex": "="
+        },
+        {
+          "id": "int_op",
+          "kind": "integral",
+          "a": {
+            "id": "lim_0b",
+            "kind": "sym",
+            "tex": "0"
+          },
+          "b": {
+            "id": "lim_p2b",
+            "kind": "sym",
+            "tex": "\\pi/2"
+          },
+          "body": {
+            "id": "f_sp",
+            "kind": "frac",
+            "num": {
+              "id": "o_n",
+              "kind": "sym",
+              "tex": "1",
+              "role": "result"
+            },
+            "den": {
+              "id": "cs_sq",
+              "kind": "term",
+              "base": {
+                "id": "p_cs",
+                "kind": "paren",
+                "body": {
+                  "id": "cs_d",
+                  "kind": "sym",
+                  "tex": "\\cos x + \\sin x"
+                }
+              },
+              "sup": {
+                "id": "e2_d",
+                "kind": "sym",
+                "tex": "2"
+              }
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "sym",
+          "tex": "dx"
+        },
+        {
+          "id": "m_half",
+          "kind": "sym",
+          "tex": "-"
+        },
+        {
+          "id": "half_f",
+          "kind": "frac",
+          "num": {
+            "id": "hn",
+            "kind": "sym",
+            "tex": "1",
+            "role": "aux"
+          },
+          "den": {
+            "id": "hd",
+            "kind": "sym",
+            "tex": "2",
+            "role": "aux"
+          }
+        },
+        {
+          "id": "int_1",
+          "kind": "integral",
+          "a": {
+            "id": "l0c",
+            "kind": "sym",
+            "tex": "0"
+          },
+          "b": {
+            "id": "lp2c",
+            "kind": "sym",
+            "tex": "\\pi/2"
+          },
+          "body": {
+            "id": "one_dx",
+            "kind": "sym",
+            "tex": "1\\,dx"
+          }
+        }
+      ]
+    },
+    "s8": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "I_lbl",
+          "kind": "sym",
+          "tex": "I",
+          "role": "result"
+        },
+        {
+          "id": "eq_s",
+          "kind": "sym",
+          "tex": "="
+        },
+        {
+          "id": "brk_l",
+          "kind": "sym",
+          "tex": "\\Big["
+        },
+        {
+          "id": "v_f",
+          "kind": "frac",
+          "num": {
+            "id": "sx_v",
+            "kind": "sym",
+            "tex": "\\sin x",
+            "role": "result"
+          },
+          "den": {
+            "id": "cs_v",
+            "kind": "sym",
+            "tex": "\\cos x + \\sin x",
+            "role": "result"
+          }
+        },
+        {
+          "id": "brk_r",
+          "kind": "term",
+          "base": {
+            "id": "brk_rs",
+            "kind": "sym",
+            "tex": "\\Big]"
+          },
+          "sub": {
+            "id": "lim_0b",
+            "kind": "sym",
+            "tex": "0"
+          },
+          "sup": {
+            "id": "lim_p2b",
+            "kind": "sym",
+            "tex": "\\pi/2"
+          }
+        },
+        {
+          "id": "m_half",
+          "kind": "sym",
+          "tex": "-"
+        },
+        {
+          "id": "pi4",
+          "kind": "frac",
+          "num": {
+            "id": "pin",
+            "kind": "sym",
+            "tex": "\\pi",
+            "role": "result"
+          },
+          "den": {
+            "id": "p4d",
+            "kind": "sym",
+            "tex": "4",
+            "role": "result"
+          }
+        }
+      ]
+    },
+    "s9": {
+      "id": "eq",
+      "kind": "row",
+      "children": [
+        {
+          "id": "I_lbl",
+          "kind": "sym",
+          "tex": "I",
+          "role": "result"
+        },
+        {
+          "id": "eq_s",
+          "kind": "sym",
+          "tex": "="
+        },
+        {
+          "id": "one_res",
+          "kind": "sym",
+          "tex": "1",
+          "role": "result"
+        },
+        {
+          "id": "m_half",
+          "kind": "sym",
+          "tex": "-",
+          "role": "result"
+        },
+        {
+          "id": "pi4",
+          "kind": "frac",
+          "num": {
+            "id": "pin",
+            "kind": "sym",
+            "tex": "\\pi",
+            "role": "result"
+          },
+          "den": {
+            "id": "p4d",
+            "kind": "sym",
+            "tex": "4",
+            "role": "result"
+          }
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "01_rewrite_denom",
+      "from": "s0",
+      "to": "s1",
+      "badge": "Factor Denominator",
+      "note": "Use 1 + sin(2x) = cos\u00b2x + sin\u00b2x + 2sin x cos x = (cos x + sin x)\u00b2.",
+      "lagRatio": 0.35,
+      "quiz": {
+        "question": "How can we rewrite 1 + sin(2x) to match the numerator?",
+        "options": [
+          "(cos x + sin x)\u00b2",
+          "(cos x \u2212 sin x)\u00b2",
+          "2 cos\u00b2(x)"
+        ],
+        "correctIndex": 0,
+        "hint": "Recall 1 = cos\u00b2x + sin\u00b2x and sin(2x) = 2sin x cos x."
+      },
+      "breakdown": {
+        "id": "bd-01-rewrite-denom-factor-de-8368e8",
+        "title": "Factor the Denominator",
+        "subtitle": "Transforming 1 + sin(2x) into (cos x + sin x)\u00b2",
+        "buttonLabel": "Breakdown: Denominator",
+        "states": {
+          "b0": {
+            "id": "eq",
+            "kind": "row",
+            "children": [
+              {
+                "id": "I_lbl",
+                "kind": "sym",
+                "tex": "I"
+              },
+              {
+                "id": "eq_s",
+                "kind": "sym",
+                "tex": "="
+              },
+              {
+                "id": "int_op",
+                "kind": "integral",
+                "a": {
+                  "id": "lim_0",
+                  "kind": "sym",
+                  "tex": "0",
+                  "role": "aux"
+                },
+                "b": {
+                  "id": "lim_p2",
+                  "kind": "sym",
+                  "tex": "\\pi/2",
+                  "role": "aux"
+                },
+                "body": {
+                  "id": "f_main",
+                  "kind": "frac",
+                  "num": {
+                    "id": "ln_cs",
+                    "kind": "func",
+                    "name": "\\ln",
+                    "arg": {
+                      "id": "cs_n",
+                      "kind": "sym",
+                      "tex": "\\cos x + \\sin x"
+                    },
+                    "role": "focus"
+                  },
+                  "den": {
+                    "id": "den_1s2",
+                    "kind": "sym",
+                    "tex": "1 + \\sin(2x)",
+                    "role": "aux"
+                  }
+                }
+              },
+              {
+                "id": "dx",
+                "kind": "sym",
+                "tex": "dx"
+              }
+            ]
+          },
+          "b1": {
+            "id": "eq",
+            "kind": "row",
+            "children": [
+              {
+                "id": "I_lbl",
+                "kind": "sym",
+                "tex": "I"
+              },
+              {
+                "id": "eq_s",
+                "kind": "sym",
+                "tex": "="
+              },
+              {
+                "id": "int_op",
+                "kind": "integral",
+                "a": {
+                  "id": "lim_0",
+                  "kind": "sym",
+                  "tex": "0",
+                  "role": "aux"
+                },
+                "b": {
+                  "id": "lim_p2",
+                  "kind": "sym",
+                  "tex": "\\pi/2",
+                  "role": "aux"
+                },
+                "body": {
+                  "id": "f_main",
+                  "kind": "frac",
+                  "num": {
+                    "id": "ln_cs",
+                    "kind": "func",
+                    "name": "\\ln",
+                    "arg": {
+                      "id": "cs_n",
+                      "kind": "sym",
+                      "tex": "\\cos x + \\sin x"
+                    },
+                    "role": "focus"
+                  },
+                  "den": {
+                    "id": "den_expanded",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "c2s2",
+                        "kind": "sym",
+                        "tex": "\\cos^2 x + \\sin^2 x"
+                      },
+                      {
+                        "id": "plus",
+                        "kind": "sym",
+                        "tex": "+"
+                      },
+                      {
+                        "id": "s2x",
+                        "kind": "sym",
+                        "tex": "2\\sin x \\cos x"
+                      }
+                    ],
+                    "role": "aux"
+                  }
+                }
+              },
+              {
+                "id": "dx",
+                "kind": "sym",
+                "tex": "dx"
+              }
+            ]
+          },
+          "b2": {
+            "id": "eq",
+            "kind": "row",
+            "children": [
+              {
+                "id": "I_lbl",
+                "kind": "sym",
+                "tex": "I"
+              },
+              {
+                "id": "eq_s",
+                "kind": "sym",
+                "tex": "="
+              },
+              {
+                "id": "int_op",
+                "kind": "integral",
+                "a": {
+                  "id": "lim_0",
+                  "kind": "sym",
+                  "tex": "0"
+                },
+                "b": {
+                  "id": "lim_p2",
+                  "kind": "sym",
+                  "tex": "\\pi/2"
+                },
+                "body": {
+                  "id": "f_main",
+                  "kind": "frac",
+                  "num": {
+                    "id": "ln_cs",
+                    "kind": "func",
+                    "name": "\\ln",
+                    "arg": {
+                      "id": "cs_n",
+                      "kind": "sym",
+                      "tex": "\\cos x + \\sin x"
+                    },
+                    "role": "focus"
+                  },
+                  "den": {
+                    "id": "cs_sq",
+                    "kind": "term",
+                    "base": {
+                      "id": "p_cs",
+                      "kind": "paren",
+                      "body": {
+                        "id": "cs_d",
+                        "kind": "sym",
+                        "tex": "\\cos x + \\sin x"
+                      }
+                    },
+                    "sup": {
+                      "id": "e2_d",
+                      "kind": "sym",
+                      "tex": "2"
+                    },
+                    "role": "result"
+                  }
+                }
+              },
+              {
+                "id": "dx",
+                "kind": "sym",
+                "tex": "dx"
+              }
+            ]
+          }
+        },
+        "steps": [
+          {
+            "id": "step_expand",
+            "from": "b0",
+            "to": "b1",
+            "badge": "Trig Identity",
+            "note": "Replace 1 with cos\u00b2x + sin\u00b2x and sin(2x) with 2sin x cos x.",
+            "lagRatio": 0.35
+          },
+          {
+            "id": "step_factor",
+            "from": "b1",
+            "to": "b2",
+            "badge": "Complete Square",
+            "note": "Recognize the trinomial as the square of a binomial: (cos x + sin x)\u00b2.",
+            "lagRatio": 0.35
+          }
+        ]
+      }
+    },
+    {
+      "id": "02_ibp",
+      "from": "s1",
+      "to": "s2",
+      "badge": "Integration by Parts",
+      "note": "Set u = ln(cos x + sin x) and v = sin x / (cos x + sin x), since v' = 1/(cos x + sin x)\u00b2.",
+      "lagRatio": 0.35,
+      "breakdowns": [
+        {
+          "id": "verify_v_derivative",
+          "title": "Verify Antiderivative v = sin x / (cos x + sin x)",
+          "subtitle": "Quotient rule check that v' = 1 / (cos x + sin x)\u00b2",
+          "buttonLabel": "Breakdown: why v = sin/(cos+sin)?",
+          "states": {
+            "v0": {
+              "id": "eq",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "vp",
+                  "kind": "sym",
+                  "tex": "v'"
+                },
+                {
+                  "id": "eqs",
+                  "kind": "sym",
+                  "tex": "="
+                },
+                {
+                  "id": "qf",
+                  "kind": "frac",
+                  "num": {
+                    "id": "qn",
+                    "kind": "sym",
+                    "tex": "\\cos x(\\cos x+\\sin x) - \\sin x(\\cos x-\\sin x)",
+                    "role": "focus"
+                  },
+                  "den": {
+                    "id": "qd",
+                    "kind": "sym",
+                    "tex": "(\\cos x + \\sin x)^2"
+                  }
+                }
+              ]
+            },
+            "v1": {
+              "id": "eq",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "vp",
+                  "kind": "sym",
+                  "tex": "v'"
+                },
+                {
+                  "id": "eqs",
+                  "kind": "sym",
+                  "tex": "="
+                },
+                {
+                  "id": "qf",
+                  "kind": "frac",
+                  "num": {
+                    "id": "qn2",
+                    "kind": "sym",
+                    "tex": "\\cos^2 x + \\sin^2 x",
+                    "role": "aux"
+                  },
+                  "den": {
+                    "id": "qd",
+                    "kind": "sym",
+                    "tex": "(\\cos x + \\sin x)^2"
+                  }
+                }
+              ]
+            },
+            "v2": {
+              "id": "eq",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "vp",
+                  "kind": "sym",
+                  "tex": "v'",
+                  "role": "result"
+                },
+                {
+                  "id": "eqs",
+                  "kind": "sym",
+                  "tex": "="
+                },
+                {
+                  "id": "qf",
+                  "kind": "frac",
+                  "num": {
+                    "id": "o1",
+                    "kind": "sym",
+                    "tex": "1",
+                    "role": "result"
+                  },
+                  "den": {
+                    "id": "qd",
+                    "kind": "sym",
+                    "tex": "(\\cos x + \\sin x)^2",
+                    "role": "result"
+                  }
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "id": "vd_1_cancel",
+              "from": "v0",
+              "to": "v1",
+              "badge": "Expand Numerator",
+              "note": "The +cos x sin x and \u2212sin x cos x terms cancel out!",
+              "lagRatio": 0.35
+            },
+            {
+              "id": "vd_2_pyth",
+              "from": "v1",
+              "to": "v2",
+              "badge": "Pythagorean Identity",
+              "note": "cos\u00b2x + sin\u00b2x = 1, matching 1 / (1 + sin 2x) exactly!",
+              "lagRatio": 0.3
+            }
+          ]
+        },
+        {
+          "id": "find_du_chain_rule",
+          "title": "Find du (differentiate u)",
+          "subtitle": "Chain rule derivative of u = ln(cos x + sin x)",
+          "buttonLabel": "Find du",
+          "states": {
+            "d0": {
+              "id": "eq",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "ulbl",
+                  "kind": "sym",
+                  "tex": "u"
+                },
+                {
+                  "id": "eqs",
+                  "kind": "sym",
+                  "tex": "="
+                },
+                {
+                  "id": "ln_u",
+                  "kind": "func",
+                  "name": "\\ln",
+                  "arg": {
+                    "id": "cs_u",
+                    "kind": "sym",
+                    "tex": "\\cos x + \\sin x",
+                    "role": "focus"
+                  }
+                }
+              ]
+            },
+            "d1": {
+              "id": "eq",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "dulbl",
+                  "kind": "sym",
+                  "tex": "\\frac{du}{dx}"
+                },
+                {
+                  "id": "eqs",
+                  "kind": "sym",
+                  "tex": "="
+                },
+                {
+                  "id": "f_du1",
+                  "kind": "frac",
+                  "num": {
+                    "id": "gprime",
+                    "kind": "sym",
+                    "tex": "\\frac{d}{dx}(\\cos x + \\sin x)",
+                    "role": "focus"
+                  },
+                  "den": {
+                    "id": "cs_u",
+                    "kind": "sym",
+                    "tex": "\\cos x + \\sin x"
+                  }
+                }
+              ]
+            },
+            "d2": {
+              "id": "eq",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "dulbl",
+                  "kind": "sym",
+                  "tex": "du"
+                },
+                {
+                  "id": "eqs",
+                  "kind": "sym",
+                  "tex": "="
+                },
+                {
+                  "id": "f_du2",
+                  "kind": "frac",
+                  "num": {
+                    "id": "neg_s_p_c",
+                    "kind": "sym",
+                    "tex": "-\\sin x + \\cos x",
+                    "role": "result"
+                  },
+                  "den": {
+                    "id": "cs_u",
+                    "kind": "sym",
+                    "tex": "\\cos x + \\sin x"
+                  }
+                },
+                {
+                  "id": "dx",
+                  "kind": "sym",
+                  "tex": "dx"
+                }
+              ]
+            },
+            "d3": {
+              "id": "eq",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "dulbl",
+                  "kind": "sym",
+                  "tex": "du"
+                },
+                {
+                  "id": "eqs",
+                  "kind": "sym",
+                  "tex": "="
+                },
+                {
+                  "id": "f_du3",
+                  "kind": "frac",
+                  "num": {
+                    "id": "c_m_s",
+                    "kind": "sym",
+                    "tex": "\\cos x - \\sin x",
+                    "role": "result"
+                  },
+                  "den": {
+                    "id": "cs_u",
+                    "kind": "sym",
+                    "tex": "\\cos x + \\sin x"
+                  }
+                },
+                {
+                  "id": "dx",
+                  "kind": "sym",
+                  "tex": "dx"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "id": "du1_chain_rule",
+              "from": "d0",
+              "to": "d1",
+              "badge": "Chain Rule",
+              "note": "Differentiate ln(g(x)) as g'(x) / g(x).",
+              "callout": "\\frac{d}{dx}\\ln(g(x)) = \\frac{g'(x)}{g(x)}",
+              "lagRatio": 0.35
+            },
+            {
+              "id": "du2_diff_trig",
+              "from": "d1",
+              "to": "d2",
+              "badge": "Trig Derivatives",
+              "note": "d/dx(cos x) = \u2212sin x and d/dx(sin x) = cos x, then multiply both sides by dx.",
+              "callout": "(\\cos x)' = -\\sin x, \\quad (\\sin x)' = \\cos x",
+              "lagRatio": 0.35
+            },
+            {
+              "id": "du3_reorder",
+              "from": "d2",
+              "to": "d3",
+              "badge": "Reorder Terms",
+              "note": "Write \u2212sin x + cos x cleanly as cos x \u2212 sin x.",
+              "lagRatio": 0.35
+            }
+          ]
+        },
+        {
+          "id": "assemble_ibp_parts",
+          "title": "Assemble [uv] \u2212 \u222b v du",
+          "subtitle": "Plug u, v, and du into the Integration by Parts formula",
+          "buttonLabel": "Assemble IBP",
+          "states": {
+            "a0": {
+              "id": "eq",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "ilbl",
+                  "kind": "sym",
+                  "tex": "I"
+                },
+                {
+                  "id": "eqs",
+                  "kind": "sym",
+                  "tex": "="
+                },
+                {
+                  "id": "uv_box",
+                  "kind": "sym",
+                  "tex": "\\Big[u \\cdot v\\Big]_0^{\\pi/2}",
+                  "role": "focus"
+                },
+                {
+                  "id": "minus",
+                  "kind": "sym",
+                  "tex": "-"
+                },
+                {
+                  "id": "int_vdu",
+                  "kind": "integral",
+                  "a": {
+                    "id": "la",
+                    "kind": "sym",
+                    "tex": "0"
+                  },
+                  "b": {
+                    "id": "lb",
+                    "kind": "sym",
+                    "tex": "\\pi/2"
+                  },
+                  "body": {
+                    "id": "vdu_s",
+                    "kind": "sym",
+                    "tex": "v\\,du",
+                    "role": "aux"
+                  }
+                }
+              ]
+            },
+            "a1": {
+              "id": "eq",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "ilbl",
+                  "kind": "sym",
+                  "tex": "I"
+                },
+                {
+                  "id": "eqs",
+                  "kind": "sym",
+                  "tex": "="
+                },
+                {
+                  "id": "bl",
+                  "kind": "sym",
+                  "tex": "\\Big["
+                },
+                {
+                  "id": "vf",
+                  "kind": "frac",
+                  "num": {
+                    "id": "sn",
+                    "kind": "sym",
+                    "tex": "\\sin x",
+                    "role": "aux"
+                  },
+                  "den": {
+                    "id": "cs",
+                    "kind": "sym",
+                    "tex": "\\cos x + \\sin x",
+                    "role": "aux"
+                  }
+                },
+                {
+                  "id": "lnu",
+                  "kind": "sym",
+                  "tex": "\\ln(\\cos x + \\sin x)",
+                  "role": "focus"
+                },
+                {
+                  "id": "br",
+                  "kind": "term",
+                  "base": {
+                    "id": "brs",
+                    "kind": "sym",
+                    "tex": "\\Big]"
+                  },
+                  "sub": {
+                    "id": "la",
+                    "kind": "sym",
+                    "tex": "0"
+                  },
+                  "sup": {
+                    "id": "lb",
+                    "kind": "sym",
+                    "tex": "\\pi/2"
+                  }
+                },
+                {
+                  "id": "minus",
+                  "kind": "sym",
+                  "tex": "-"
+                },
+                {
+                  "id": "int_vdu",
+                  "kind": "integral",
+                  "a": {
+                    "id": "la2",
+                    "kind": "sym",
+                    "tex": "0"
+                  },
+                  "b": {
+                    "id": "lb2",
+                    "kind": "sym",
+                    "tex": "\\pi/2"
+                  },
+                  "body": {
+                    "id": "vdu_row",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "v_in",
+                        "kind": "frac",
+                        "num": {
+                          "id": "sn2",
+                          "kind": "sym",
+                          "tex": "\\sin x"
+                        },
+                        "den": {
+                          "id": "cs2",
+                          "kind": "sym",
+                          "tex": "\\cos x + \\sin x"
+                        }
+                      },
+                      {
+                        "id": "cdot",
+                        "kind": "sym",
+                        "tex": "\\cdot"
+                      },
+                      {
+                        "id": "du_in",
+                        "kind": "frac",
+                        "num": {
+                          "id": "cms",
+                          "kind": "sym",
+                          "tex": "\\cos x - \\sin x"
+                        },
+                        "den": {
+                          "id": "cs3",
+                          "kind": "sym",
+                          "tex": "\\cos x + \\sin x"
+                        }
+                      },
+                      {
+                        "id": "dx",
+                        "kind": "sym",
+                        "tex": "dx"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "a2": {
+              "id": "eq",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "ilbl",
+                  "kind": "sym",
+                  "tex": "I"
+                },
+                {
+                  "id": "eqs",
+                  "kind": "sym",
+                  "tex": "="
+                },
+                {
+                  "id": "bl",
+                  "kind": "sym",
+                  "tex": "\\Big["
+                },
+                {
+                  "id": "vf",
+                  "kind": "frac",
+                  "num": {
+                    "id": "sn",
+                    "kind": "sym",
+                    "tex": "\\sin x",
+                    "role": "aux"
+                  },
+                  "den": {
+                    "id": "cs",
+                    "kind": "sym",
+                    "tex": "\\cos x + \\sin x",
+                    "role": "aux"
+                  }
+                },
+                {
+                  "id": "lnu",
+                  "kind": "sym",
+                  "tex": "\\ln(\\cos x + \\sin x)",
+                  "role": "focus"
+                },
+                {
+                  "id": "br",
+                  "kind": "term",
+                  "base": {
+                    "id": "brs",
+                    "kind": "sym",
+                    "tex": "\\Big]"
+                  },
+                  "sub": {
+                    "id": "la",
+                    "kind": "sym",
+                    "tex": "0"
+                  },
+                  "sup": {
+                    "id": "lb",
+                    "kind": "sym",
+                    "tex": "\\pi/2"
+                  }
+                },
+                {
+                  "id": "minus",
+                  "kind": "sym",
+                  "tex": "-"
+                },
+                {
+                  "id": "int_vdu",
+                  "kind": "integral",
+                  "a": {
+                    "id": "la2",
+                    "kind": "sym",
+                    "tex": "0"
+                  },
+                  "b": {
+                    "id": "lb2",
+                    "kind": "sym",
+                    "tex": "\\pi/2"
+                  },
+                  "body": {
+                    "id": "rem_f",
+                    "kind": "frac",
+                    "num": {
+                      "id": "rem_n",
+                      "kind": "sym",
+                      "tex": "\\sin x(\\cos x - \\sin x)",
+                      "role": "result"
+                    },
+                    "den": {
+                      "id": "rem_d",
+                      "kind": "sym",
+                      "tex": "(\\cos x + \\sin x)^2",
+                      "role": "result"
+                    }
+                  }
+                },
+                {
+                  "id": "dx",
+                  "kind": "sym",
+                  "tex": "dx"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "id": "ibp1_plug_in",
+              "from": "a0",
+              "to": "a1",
+              "badge": "Substitute u, v, du",
+              "note": "Insert u = ln(cos x + sin x), v = sin x/(cos x + sin x), and du = (cos x \u2212 sin x)/(cos x + sin x) dx.",
+              "callout": "\\int_a^b u\\,dv = \\Big[u v\\Big]_a^b - \\int_a^b v\\,du",
+              "lagRatio": 0.35,
+              "breakdowns": [
+                {
+                  "id": "ibp-u-du-dv-v-derivation",
+                  "title": "Deriving du and v for Integration by Parts",
+                  "subtitle": "Differentiating u = ln(cos x + sin x) and integrating dv = dx/(cos x + sin x)\u00b2",
+                  "buttonLabel": "Breakdown: Derive u, du, dv, v",
+                  "states": {
+                    "b0": {
+                      "id": "setup_row",
+                      "kind": "row",
+                      "children": [
+                        {
+                          "id": "u_def",
+                          "kind": "sym",
+                          "tex": "u =\\ln (\\cos x + \\sin x)",
+                          "role": "focus"
+                        },
+                        {
+                          "id": "sep_0",
+                          "kind": "sym",
+                          "tex": ",\\quad "
+                        },
+                        {
+                          "id": "dv_def",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "dv_lhs",
+                              "kind": "sym",
+                              "tex": "dv =",
+                              "role": "focus"
+                            },
+                            {
+                              "id": "dv_frac",
+                              "kind": "frac",
+                              "num": {
+                                "id": "dx_top",
+                                "kind": "sym",
+                                "tex": "dx",
+                                "role": "focus"
+                              },
+                              "den": {
+                                "id": "cs_sq",
+                                "kind": "sym",
+                                "tex": "(\\cos x + \\sin x)^2",
+                                "role": "focus"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "b1": {
+                      "id": "du_v_row",
+                      "kind": "row",
+                      "children": [
+                        {
+                          "id": "du_def",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "du_lhs",
+                              "kind": "sym",
+                              "tex": "du =",
+                              "role": "focus"
+                            },
+                            {
+                              "id": "du_in",
+                              "kind": "frac",
+                              "num": {
+                                "id": "cms",
+                                "kind": "sym",
+                                "tex": "\\cos x - \\sin x",
+                                "role": "focus"
+                              },
+                              "den": {
+                                "id": "cs3",
+                                "kind": "sym",
+                                "tex": "\\cos x + \\sin x",
+                                "role": "focus"
+                              }
+                            },
+                            {
+                              "id": "dx",
+                              "kind": "sym",
+                              "tex": "dx",
+                              "role": "focus"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "sep_1",
+                          "kind": "sym",
+                          "tex": ",\\quad "
+                        },
+                        {
+                          "id": "v_int_row",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "v_lhs",
+                              "kind": "sym",
+                              "tex": "v ="
+                            },
+                            {
+                              "id": "v_int",
+                              "kind": "integral",
+                              "body": {
+                                "id": "v_int_body",
+                                "kind": "row",
+                                "children": [
+                                  {
+                                    "id": "dv_frac",
+                                    "kind": "frac",
+                                    "num": {
+                                      "id": "one_top",
+                                      "kind": "sym",
+                                      "tex": "1"
+                                    },
+                                    "den": {
+                                      "id": "cs_sq",
+                                      "kind": "sym",
+                                      "tex": "(\\cos x + \\sin x)^2"
+                                    }
+                                  },
+                                  {
+                                    "id": "dx_v",
+                                    "kind": "sym",
+                                    "tex": "dx"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "b2": {
+                      "id": "du_v_row",
+                      "kind": "row",
+                      "children": [
+                        {
+                          "id": "du_def",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "du_lhs",
+                              "kind": "sym",
+                              "tex": "du ="
+                            },
+                            {
+                              "id": "du_in",
+                              "kind": "frac",
+                              "num": {
+                                "id": "cms",
+                                "kind": "sym",
+                                "tex": "\\cos x - \\sin x"
+                              },
+                              "den": {
+                                "id": "cs3",
+                                "kind": "sym",
+                                "tex": "\\cos x + \\sin x"
+                              }
+                            },
+                            {
+                              "id": "dx",
+                              "kind": "sym",
+                              "tex": "dx"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "sep_1",
+                          "kind": "sym",
+                          "tex": ",\\quad "
+                        },
+                        {
+                          "id": "v_int_row",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "v_lhs",
+                              "kind": "sym",
+                              "tex": "v ="
+                            },
+                            {
+                              "id": "v_int",
+                              "kind": "integral",
+                              "body": {
+                                "id": "v_int_sec2_body",
+                                "kind": "row",
+                                "children": [
+                                  {
+                                    "id": "sec2_frac",
+                                    "kind": "frac",
+                                    "num": {
+                                      "id": "sec2_top",
+                                      "kind": "sym",
+                                      "tex": "\\sec ^{2} x",
+                                      "role": "focus"
+                                    },
+                                    "den": {
+                                      "id": "one_tan_sq",
+                                      "kind": "sym",
+                                      "tex": "(1 + \\tan x)^2",
+                                      "role": "focus"
+                                    }
+                                  },
+                                  {
+                                    "id": "dx_v",
+                                    "kind": "sym",
+                                    "tex": "dx"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "b3": {
+                      "id": "du_v_row",
+                      "kind": "row",
+                      "children": [
+                        {
+                          "id": "du_def",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "du_lhs",
+                              "kind": "sym",
+                              "tex": "du ="
+                            },
+                            {
+                              "id": "du_in",
+                              "kind": "frac",
+                              "num": {
+                                "id": "cms",
+                                "kind": "sym",
+                                "tex": "\\cos x - \\sin x"
+                              },
+                              "den": {
+                                "id": "cs3",
+                                "kind": "sym",
+                                "tex": "\\cos x + \\sin x"
+                              }
+                            },
+                            {
+                              "id": "dx",
+                              "kind": "sym",
+                              "tex": "dx"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "sep_1",
+                          "kind": "sym",
+                          "tex": ",\\quad "
+                        },
+                        {
+                          "id": "v_tan_row",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "v_lhs",
+                              "kind": "sym",
+                              "tex": "v ="
+                            },
+                            {
+                              "id": "v_tan_frac",
+                              "kind": "frac",
+                              "num": {
+                                "id": "neg_one",
+                                "kind": "sym",
+                                "tex": "-1",
+                                "role": "focus"
+                              },
+                              "den": {
+                                "id": "one_tan",
+                                "kind": "sym",
+                                "tex": "1 + \\tan x",
+                                "role": "focus"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "b4": {
+                      "id": "du_v_row",
+                      "kind": "row",
+                      "children": [
+                        {
+                          "id": "du_def",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "du_lhs",
+                              "kind": "sym",
+                              "tex": "du ="
+                            },
+                            {
+                              "id": "du_in",
+                              "kind": "frac",
+                              "num": {
+                                "id": "cms",
+                                "kind": "sym",
+                                "tex": "\\cos x - \\sin x"
+                              },
+                              "den": {
+                                "id": "cs3",
+                                "kind": "sym",
+                                "tex": "\\cos x + \\sin x"
+                              }
+                            },
+                            {
+                              "id": "dx",
+                              "kind": "sym",
+                              "tex": "dx"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "sep_1",
+                          "kind": "sym",
+                          "tex": ",\\quad "
+                        },
+                        {
+                          "id": "v_sin_row",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "v_lhs",
+                              "kind": "sym",
+                              "tex": "v ="
+                            },
+                            {
+                              "id": "vf",
+                              "kind": "frac",
+                              "num": {
+                                "id": "sn",
+                                "kind": "sym",
+                                "tex": "\\sin  x",
+                                "role": "result"
+                              },
+                              "den": {
+                                "id": "cs",
+                                "kind": "sym",
+                                "tex": "\\cos x + \\sin x",
+                                "role": "result"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "b5": {
+                      "id": "eq",
+                      "kind": "row",
+                      "children": [
+                        {
+                          "id": "ilbl",
+                          "kind": "sym",
+                          "tex": "I"
+                        },
+                        {
+                          "id": "eqs",
+                          "kind": "sym",
+                          "tex": "="
+                        },
+                        {
+                          "id": "bl",
+                          "kind": "sym",
+                          "tex": "\\Big["
+                        },
+                        {
+                          "id": "vf",
+                          "kind": "frac",
+                          "num": {
+                            "id": "sn",
+                            "kind": "sym",
+                            "tex": "\\sin  x",
+                            "role": "aux"
+                          },
+                          "den": {
+                            "id": "cs",
+                            "kind": "sym",
+                            "tex": "\\cos x + \\sin x",
+                            "role": "aux"
+                          }
+                        },
+                        {
+                          "id": "lnu",
+                          "kind": "sym",
+                          "tex": "\\ln (\\cos x + \\sin x)",
+                          "role": "focus"
+                        },
+                        {
+                          "id": "br",
+                          "kind": "term",
+                          "base": {
+                            "id": "brs",
+                            "kind": "sym",
+                            "tex": "\\Big]"
+                          },
+                          "sub": {
+                            "id": "la",
+                            "kind": "sym",
+                            "tex": "0"
+                          },
+                          "sup": {
+                            "id": "lb",
+                            "kind": "sym",
+                            "tex": "\\pi/2"
+                          }
+                        },
+                        {
+                          "id": "minus",
+                          "kind": "sym",
+                          "tex": "-"
+                        },
+                        {
+                          "id": "int_vdu",
+                          "kind": "integral",
+                          "a": {
+                            "id": "la2",
+                            "kind": "sym",
+                            "tex": "0"
+                          },
+                          "b": {
+                            "id": "lb2",
+                            "kind": "sym",
+                            "tex": "\\pi/2"
+                          },
+                          "body": {
+                            "id": "vdu_row",
+                            "kind": "row",
+                            "children": [
+                              {
+                                "id": "v_in",
+                                "kind": "frac",
+                                "num": {
+                                  "id": "sn2",
+                                  "kind": "sym",
+                                  "tex": "\\sin  x"
+                                },
+                                "den": {
+                                  "id": "cs2",
+                                  "kind": "sym",
+                                  "tex": "\\cos x + \\sin x"
+                                }
+                              },
+                              {
+                                "id": "cdot",
+                                "kind": "sym",
+                                "tex": "\\cdot "
+                              },
+                              {
+                                "id": "du_in",
+                                "kind": "frac",
+                                "num": {
+                                  "id": "cms",
+                                  "kind": "sym",
+                                  "tex": "\\cos x - \\sin x"
+                                },
+                                "den": {
+                                  "id": "cs3",
+                                  "kind": "sym",
+                                  "tex": "\\cos x + \\sin x"
+                                }
+                              },
+                              {
+                                "id": "dx",
+                                "kind": "sym",
+                                "tex": "dx"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "steps": [
+                    {
+                      "id": "b1_differentiate_u",
+                      "from": "b0",
+                      "to": "b1",
+                      "badge": "Chain Rule",
+                      "note": "Differentiate u = ln(cos x + sin x) using (ln f)' = f'/f and set up v = \u222b dv.",
+                      "callout": "\\frac{d}{dx}\\ln(\\cos x + \\sin x) = \\frac{-\\sin x + \\cos x}{\\cos x + \\sin x}",
+                      "lagRatio": 0.35
+                    },
+                    {
+                      "id": "b2_divide_cos2",
+                      "from": "b1",
+                      "to": "b2",
+                      "badge": "Trig Rewrite",
+                      "note": "Divide top and bottom of v's integrand by cos\u00b2 x to express it in terms of tan x.",
+                      "callout": "\\frac{1}{(\\cos x + \\sin x)^2} = \\frac{1/\\cos^2 x}{(1 + \\tan x)^2} = \\frac{\\sec^2 x}{(1 + \\tan x)^2}",
+                      "lagRatio": 0.35
+                    },
+                    {
+                      "id": "b3_integrate_dv",
+                      "from": "b2",
+                      "to": "b3",
+                      "badge": "w-Substitution",
+                      "note": "Integrate w\u207b\u00b2 dw with w = 1 + tan x and dw = sec\u00b2 x dx to get \u22121/(1 + tan x).",
+                      "callout": "w = 1 + \\tan x, \\; dw = \\sec^2 x\\,dx \\implies \\int w^{-2}\\,dw = -\\frac{1}{w}",
+                      "lagRatio": 0.35
+                    },
+                    {
+                      "id": "b4_adjust_constant",
+                      "from": "b3",
+                      "to": "b4",
+                      "badge": "Add Constant +1",
+                      "note": "Add +1 to the antiderivative v so it simplifies cleanly to sin x / (cos x + sin x).",
+                      "callout": "v = 1 - \\frac{1}{1 + \\tan x} = \\frac{\\tan x}{1 + \\tan x} = \\frac{\\sin x}{\\cos x + \\sin x}",
+                      "lagRatio": 0.35
+                    },
+                    {
+                      "id": "b5_substitute_ibp",
+                      "from": "b4",
+                      "to": "b5",
+                      "badge": "Assemble IBP",
+                      "note": "Plug u, v, and du into I = [uv]\u2080^(\u03c0/2) \u2212 \u222b\u2080^(\u03c0/2) v du.",
+                      "callout": "I = \\Big[u \\cdot v\\Big]_0^{\\pi/2} - \\int_0^{\\pi/2} v,du",
+                      "lagRatio": 0.35
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ibp2_multiply",
+              "from": "a1",
+              "to": "a2",
+              "badge": "Combine Fractions",
+              "note": "Multiply the two fractions inside the integral to get (cos x + sin x)\u00b2 in the denominator.",
+              "callout": "\\frac{\\sin x}{\\cos x + \\sin x} \\cdot \\frac{\\cos x - \\sin x}{\\cos x + \\sin x} = \\frac{\\sin x(\\cos x - \\sin x)}{(\\cos x + \\sin x)^2}",
+              "lagRatio": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03_boundary_zero",
+      "from": "s2",
+      "to": "s3",
+      "badge": "Boundary Term = 0",
+      "note": "At both x = \u03c0/2 and x = 0, ln(cos x + sin x) = ln(1) = 0, so the bracket vanishes!",
+      "lagRatio": 0.32
+    },
+    {
+      "id": "04_symmetry",
+      "from": "s3",
+      "to": "s4",
+      "badge": "King's Property",
+      "note": "Substitute x \u2192 \u03c0/2 \u2212 x: sin x \u2194 cos x, turning \u2212sin(cos\u2212sin) into +cos(cos\u2212sin).",
+      "lagRatio": 0.35,
+      "quiz": {
+        "question": "Under x \u2192 \u03c0/2 \u2212 x, what happens to (cos x \u2212 sin x)?",
+        "options": [
+          "Stays identical",
+          "Flips sign to (sin x \u2212 cos x)",
+          "Becomes (cos x + sin x)"
+        ],
+        "correctIndex": 1,
+        "hint": "cos(\u03c0/2 \u2212 x) = sin x and sin(\u03c0/2 \u2212 x) = cos x."
+      }
+    },
+    {
+      "id": "05_add_both",
+      "from": "s4",
+      "to": "s5",
+      "badge": "Add Both Forms of I",
+      "note": "Adding the step-3 and step-4 integrals gives 2I with numerator (cos x \u2212 sin x)\u00b2!",
+      "lagRatio": 0.35,
+      "links": [
+        [
+          "I_lbl",
+          "two_I"
+        ]
+      ]
+    },
+    {
+      "id": "06_num_identity",
+      "from": "s5",
+      "to": "s6",
+      "badge": "Rewrite Numerator",
+      "note": "Use (cos x \u2212 sin x)\u00b2 = 2 \u2212 (cos x + sin x)\u00b2 so the fraction splits cleanly.",
+      "lagRatio": 0.32,
+      "breakdown": {
+        "id": "why_two_minus_sq",
+        "title": "Why (cos x \u2212 sin x)\u00b2 = 2 \u2212 (cos x + sin x)\u00b2",
+        "subtitle": "Adding the two squares gives 2",
+        "buttonLabel": "Breakdown: numerator identity",
+        "states": {
+          "i0": {
+            "id": "eq",
+            "kind": "row",
+            "children": [
+              {
+                "id": "lhs",
+                "kind": "sym",
+                "tex": "(\\cos x - \\sin x)^2 + (\\cos x + \\sin x)^2",
+                "role": "focus"
+              }
+            ]
+          },
+          "i1": {
+            "id": "eq",
+            "kind": "row",
+            "children": [
+              {
+                "id": "e1",
+                "kind": "sym",
+                "tex": "(1 - \\sin 2x)",
+                "role": "aux"
+              },
+              {
+                "id": "pl",
+                "kind": "sym",
+                "tex": "+"
+              },
+              {
+                "id": "e2",
+                "kind": "sym",
+                "tex": "(1 + \\sin 2x)",
+                "role": "focus"
+              }
+            ]
+          },
+          "i2": {
+            "id": "eq",
+            "kind": "row",
+            "children": [
+              {
+                "id": "res2",
+                "kind": "sym",
+                "tex": "2",
+                "role": "result"
+              }
+            ]
+          }
+        },
+        "steps": [
+          {
+            "id": "id_1_exp",
+            "from": "i0",
+            "to": "i1",
+            "badge": "Expand Squares",
+            "note": "cos\u00b2x + sin\u00b2x = 1 in both brackets; \u00b12sin x cos x = \u00b1sin 2x.",
+            "lagRatio": 0.35
+          },
+          {
+            "id": "id_2_add",
+            "from": "i1",
+            "to": "i2",
+            "badge": "Cancel \u00b1sin 2x",
+            "note": "\u2212sin 2x and +sin 2x cancel, leaving 1 + 1 = 2!",
+            "lagRatio": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "id": "07_split_divide2",
+      "from": "s6",
+      "to": "s7",
+      "badge": "Split & Divide by 2",
+      "note": "Split the fraction into two terms and divide the whole equation by 2.",
+      "lagRatio": 0.35,
+      "links": [
+        [
+          "two_I",
+          "I_lbl"
+        ]
+      ]
+    },
+    {
+      "id": "08_antiderivative",
+      "from": "s7",
+      "to": "s8",
+      "badge": "Evaluate Both Integrals",
+      "note": "Use v = sin x / (cos x + sin x) for the first integral and (1/2)(\u03c0/2) = \u03c0/4 for the second.",
+      "lagRatio": 0.35
+    },
+    {
+      "id": "09_final_answer",
+      "from": "s8",
+      "to": "s9",
+      "badge": "Simplify",
+      "note": "At \u03c0/2: 1/1 = 1. At 0: 0/1 = 0. Final exact answer: I = 1 \u2212 \u03c0/4 \u2248 0.2146!",
+      "lagRatio": 0.32
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "integral-square-root-tangent__complete-square-integration-bridge",
+  "deckId": "integral-square-root-tangent",
+  "path": [
+    "complete-square-integration-bridge"
+  ],
+  "depth": 1,
+  "maxDepth": 2,
+  "title": "From Partial Fractions to Integration",
+  "subtitle": "Complete the square, separate logarithmic and inverse-tangent terms, and integrate each part.",
+  "quality": "l",
+  "isBreakdown": true,
+  "poster": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/start.png",
+  "totalSteps": 2,
+  "readyCount": 2,
+  "steps": [
+    {
+      "id": "b1_complete_the_square",
+      "badge": "Complete the Square",
+      "note": "Rewrite each quadratic using a\u00b2 \u00b1 2ab + b\u00b2 = (a \u00b1 b)\u00b2, giving a perfect square plus 1/2.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/b1_complete_the_square.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/b1_complete_the_square_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/b1_complete_the_square_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true
+    },
+    {
+      "id": "b2_separate_and_integrate",
+      "badge": "Integration Rules",
+      "note": "Split each numerator into half its denominator's derivative plus a constant. Integrate the derivative-over-denominator terms using ln|u| and the remaining terms using arctan.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/b2_separate_and_integrate.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/b2_separate_and_integrate_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/b2_separate_and_integrate_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true
+    }
+  ]
+}

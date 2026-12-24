@@ -1,0 +1,57 @@
+{
+  "deckId": "int-1-over-1-plus-lnx",
+  "title": "Definite Integral of 1 / (1 + ln x)",
+  "maxDepth": 5,
+  "steps": [
+    {
+      "stepIndex": 1,
+      "id": "01_substitution_setup",
+      "badge": "u-Substitution",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 2,
+      "id": "02_transform_integral",
+      "badge": "Change Bounds",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 3,
+      "id": "03_factor_constant",
+      "badge": "Exponent Rule",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 4,
+      "id": "04_exponential_integral",
+      "badge": "Special Function",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 5,
+      "id": "05_evaluate_bounds",
+      "badge": "Evaluate Limits",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "log-trig-integral-v4__verify_v_derivative",
+  "deckId": "log-trig-integral-v4",
+  "title": "Verify Antiderivative v = sin x / (cos x + sin x)",
+  "subtitle": "Quotient rule check that v' = 1 / (cos x + sin x)\u00b2",
+  "quality": "l",
+  "isBreakdown": true,
+  "poster": "/clips/log-trig-integral-v4/breakdowns/verify_v_derivative/start.png",
+  "totalSteps": 2,
+  "readyCount": 2,
+  "steps": [
+    {
+      "id": "vd_1_cancel",
+      "badge": "Expand Numerator",
+      "note": "The +cos x sin x and \u2212sin x cos x terms cancel out!",
+      "ready": true,
+      "clip": "/clips/log-trig-integral-v4/breakdowns/verify_v_derivative/vd_1_cancel.mp4",
+      "reverseClip": "/clips/log-trig-integral-v4/breakdowns/verify_v_derivative/vd_1_cancel_rev.mp4",
+      "endPoster": "/clips/log-trig-integral-v4/breakdowns/verify_v_derivative/vd_1_cancel_end.png",
+      "quiz": null
+    },
+    {
+      "id": "vd_2_pyth",
+      "badge": "Pythagorean Identity",
+      "note": "cos\u00b2x + sin\u00b2x = 1, matching 1 / (1 + sin 2x) exactly!",
+      "ready": true,
+      "clip": "/clips/log-trig-integral-v4/breakdowns/verify_v_derivative/vd_2_pyth.mp4",
+      "reverseClip": "/clips/log-trig-integral-v4/breakdowns/verify_v_derivative/vd_2_pyth_rev.mp4",
+      "endPoster": "/clips/log-trig-integral-v4/breakdowns/verify_v_derivative/vd_2_pyth_end.png",
+      "quiz": null
+    }
+  ]
+}

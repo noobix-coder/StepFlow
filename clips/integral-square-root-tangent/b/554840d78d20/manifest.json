@@ -1,0 +1,157 @@
+{
+  "id": "integral-square-root-tangent__complete-square-integration-bridge__partial-fractions-to-integration-bridge__integrate-log-and-arctan-bridge__log-integral-u-sub-bridge",
+  "deckId": "integral-square-root-tangent",
+  "path": [
+    "complete-square-integration-bridge",
+    "partial-fractions-to-integration-bridge",
+    "integrate-log-and-arctan-bridge",
+    "log-integral-u-sub-bridge"
+  ],
+  "depth": 4,
+  "maxDepth": 5,
+  "title": "Integrating Logarithmic Fractions",
+  "subtitle": "Splitting the difference and applying the u'/u integration rule",
+  "quality": "l",
+  "isBreakdown": true,
+  "poster": "/clips/integral-square-root-tangent/b/554840d78d20/start.png",
+  "totalSteps": 2,
+  "readyCount": 2,
+  "steps": [
+    {
+      "id": "b1_split_log_difference",
+      "badge": "Split Difference",
+      "note": "Split the integral of the difference into two separate integrals while keeping 1/(2\u221a2) factored outside.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/b/554840d78d20/b1_split_log_difference.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/b/554840d78d20/b1_split_log_difference_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/b/554840d78d20/b1_split_log_difference_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true,
+      "focusTokens": "\\frac{1}{2\\sqrt{2}} int (2t-\\sqrt{2})/(t^2-\\sqrt{2}t+1) - (2t+\\sqrt{2})/(t^2+\\sqrt{2}t+1) dt \\frac{1}{2\\sqrt{2}} int (2t-\\sqrt{2})/(t^2-\\sqrt{2}t+1) dt - int (2t+\\sqrt{2})/(t^2+\\sqrt{2}t+1) dt"
+    },
+    {
+      "id": "b2_apply_du_over_u",
+      "badge": "Logarithmic Rule",
+      "note": "Each numerator equals the exact derivative of its denominator, so both integrate directly to ln|u|.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/b/554840d78d20/b2_apply_du_over_u.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/b/554840d78d20/b2_apply_du_over_u_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/b/554840d78d20/b2_apply_du_over_u_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true,
+      "focusTokens": "\\frac{1}{2\\sqrt{2}} int (2t-\\sqrt{2})/(t^2-\\sqrt{2}t+1) dt - int (2t+\\sqrt{2})/(t^2+\\sqrt{2}t+1) dt \\frac{1}{2\\sqrt{2}} \\ln\\vert t^2-\\sqrt{2}t+1\\vert - \\ln\\vert t^2+\\sqrt{2}t+1\\vert"
+    }
+  ],
+  "bigPicture": {
+    "parentTitle": "Distributing & Applying Integral Formulas",
+    "parentStepBadge": "Log Integral Only",
+    "parentStepNote": "Focus on the log integral alone \u2014 each numerator is the derivative of its denominator.",
+    "parentFrom": {
+      "id": "log_focus_start",
+      "kind": "row",
+      "children": [
+        {
+          "id": "c_log_only",
+          "kind": "sym",
+          "tex": "\\frac{1}{2\\sqrt{2}}"
+        },
+        {
+          "id": "log_only_int",
+          "kind": "integral",
+          "body": {
+            "id": "log_only_body",
+            "kind": "paren",
+            "body": {
+              "id": "log_diff",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "lf1",
+                  "kind": "frac",
+                  "num": {
+                    "id": "ln1",
+                    "kind": "sym",
+                    "tex": "2t-\\sqrt{2}",
+                    "role": "focus"
+                  },
+                  "den": {
+                    "id": "ld1",
+                    "kind": "sym",
+                    "tex": "t^2-\\sqrt{2}t+1"
+                  }
+                },
+                {
+                  "id": "lminus",
+                  "kind": "sym",
+                  "tex": "-"
+                },
+                {
+                  "id": "lf2",
+                  "kind": "frac",
+                  "num": {
+                    "id": "ln2",
+                    "kind": "sym",
+                    "tex": "2t+\\sqrt{2}",
+                    "role": "focus"
+                  },
+                  "den": {
+                    "id": "ld2",
+                    "kind": "sym",
+                    "tex": "t^2+\\sqrt{2}t+1"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ldt",
+          "kind": "sym",
+          "tex": "dt"
+        }
+      ]
+    },
+    "parentTo": {
+      "id": "log_focus_end",
+      "kind": "row",
+      "children": [
+        {
+          "id": "c_log_only",
+          "kind": "sym",
+          "tex": "\\frac{1}{2\\sqrt{2}}"
+        },
+        {
+          "id": "log_res_paren",
+          "kind": "paren",
+          "body": {
+            "id": "log_res_row",
+            "kind": "row",
+            "children": [
+              {
+                "id": "lr1",
+                "kind": "sym",
+                "tex": "\\ln\\vert t^2-\\sqrt{2}t+1\\vert",
+                "role": "result"
+              },
+              {
+                "id": "lminus",
+                "kind": "sym",
+                "tex": "-"
+              },
+              {
+                "id": "lr2",
+                "kind": "sym",
+                "tex": "\\ln\\vert t^2+\\sqrt{2}t+1\\vert",
+                "role": "result"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "depth": 4,
+    "maxDepth": 5
+  }
+}

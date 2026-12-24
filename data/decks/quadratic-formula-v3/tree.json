@@ -1,0 +1,267 @@
+{
+  "deckId": "quadratic-formula-v3",
+  "title": "Deriving the Quadratic Formula",
+  "maxDepth": 5,
+  "steps": [
+    {
+      "stepIndex": 1,
+      "id": "01_divide_by_a",
+      "badge": "Divide by a",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 2,
+      "id": "02_simplify",
+      "badge": "Simplify",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": {
+        "id": "bd-02-simplify-simplify-0d9bc1",
+        "title": "Divide by a",
+        "path": [
+          "bd-02-simplify-simplify-0d9bc1"
+        ],
+        "depth": 1,
+        "cached": true,
+        "steps": [
+          {
+            "stepIndex": 1,
+            "id": "b1_slug",
+            "badge": "Simplify",
+            "ready": true,
+            "path": [
+              "bd-02-simplify-simplify-0d9bc1"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          }
+        ]
+      },
+      "breakdowns": [
+        {
+          "id": "bd-02-simplify-simplify-0d9bc1",
+          "title": "Divide by a",
+          "path": [
+            "bd-02-simplify-simplify-0d9bc1"
+          ],
+          "depth": 1,
+          "cached": true,
+          "steps": [
+            {
+              "stepIndex": 1,
+              "id": "b1_slug",
+              "badge": "Simplify",
+              "ready": true,
+              "path": [
+                "bd-02-simplify-simplify-0d9bc1"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stepIndex": 3,
+      "id": "03_isolate_x",
+      "badge": "Isolate x Terms",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 4,
+      "id": "04_complete_square",
+      "badge": "Complete the Square",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": {
+        "id": "why_b_over_2a_sq",
+        "title": "Why Add (b / 2a)\u00b2?",
+        "path": [
+          "why_b_over_2a_sq"
+        ],
+        "depth": 1,
+        "cached": false,
+        "steps": [
+          {
+            "stepIndex": 1,
+            "id": "bd_1_match",
+            "badge": "Match x-term",
+            "ready": false,
+            "path": [
+              "why_b_over_2a_sq"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          },
+          {
+            "stepIndex": 2,
+            "id": "bd_2_divide",
+            "badge": "Divide by 2",
+            "ready": false,
+            "path": [
+              "why_b_over_2a_sq"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          },
+          {
+            "stepIndex": 3,
+            "id": "bd_3_square",
+            "badge": "Square k",
+            "ready": false,
+            "path": [
+              "why_b_over_2a_sq"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          }
+        ]
+      },
+      "breakdowns": [
+        {
+          "id": "why_b_over_2a_sq",
+          "title": "Why Add (b / 2a)\u00b2?",
+          "path": [
+            "why_b_over_2a_sq"
+          ],
+          "depth": 1,
+          "cached": false,
+          "steps": [
+            {
+              "stepIndex": 1,
+              "id": "bd_1_match",
+              "badge": "Match x-term",
+              "ready": false,
+              "path": [
+                "why_b_over_2a_sq"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            },
+            {
+              "stepIndex": 2,
+              "id": "bd_2_divide",
+              "badge": "Divide by 2",
+              "ready": false,
+              "path": [
+                "why_b_over_2a_sq"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            },
+            {
+              "stepIndex": 3,
+              "id": "bd_3_square",
+              "badge": "Square k",
+              "ready": false,
+              "path": [
+                "why_b_over_2a_sq"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stepIndex": 5,
+      "id": "05_factor_lhs",
+      "badge": "Factor LHS",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 6,
+      "id": "06_expand_rhs_square",
+      "badge": "Power of a Quotient",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 7,
+      "id": "07_common_denom",
+      "badge": "Common Denominator",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 8,
+      "id": "08_combine_rhs",
+      "badge": "Combine Fractions",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 9,
+      "id": "09_square_root",
+      "badge": "Square Root",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 10,
+      "id": "10_simplify_radical",
+      "badge": "Simplify Radical",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 11,
+      "id": "11_isolate_x_final",
+      "badge": "Isolate x",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 12,
+      "id": "12_final_formula",
+      "badge": "Final Formula",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    }
+  ]
+}

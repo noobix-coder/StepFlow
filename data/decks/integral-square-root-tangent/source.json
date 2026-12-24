@@ -1,0 +1,2277 @@
+{
+  "schemaVersion": "5.0-user-input",
+  "id": "integral-square-root-tangent",
+  "title": "Integrating the Square Root of Tangent",
+  "subtitle": "Using substitution and partial fractions: the final answer is expressed using logarithms and inverse tangent functions.",
+  "backgroundColor": "#0F1117",
+  "states": {
+    "s0": {
+      "id": "integral-original",
+      "kind": "integral",
+      "body": {
+        "id": "sqrt-tan",
+        "kind": "root",
+        "body": {
+          "id": "tan-x",
+          "kind": "func",
+          "name": "\\tan",
+          "arg": {
+            "id": "x",
+            "kind": "sym",
+            "tex": "x"
+          }
+        }
+      }
+    },
+    "s1": {
+      "id": "substitution-result",
+      "kind": "row",
+      "children": [
+        {
+          "id": "let-t",
+          "kind": "sym",
+          "tex": "t=\\sqrt{\\tan x}"
+        },
+        {
+          "id": "tan-relation",
+          "kind": "sym",
+          "tex": ",\\quad \\tan x=t^2"
+        }
+      ]
+    },
+    "s2": {
+      "id": "transformed-integral",
+      "kind": "integral",
+      "body": {
+        "id": "transformed-fraction",
+        "kind": "frac",
+        "num": {
+          "id": "numerator-2t2",
+          "kind": "sym",
+          "tex": "2t^2"
+        },
+        "den": {
+          "id": "denominator-t4",
+          "kind": "sym",
+          "tex": "1+t^4"
+        }
+      }
+    },
+    "s3": {
+      "id": "partial-fraction-result",
+      "kind": "integral",
+      "body": {
+        "id": "partial-fraction-expression",
+        "kind": "row",
+        "children": [
+          {
+            "id": "coefficient",
+            "kind": "sym",
+            "tex": "\\frac{1}{\\sqrt{2}}"
+          },
+          {
+            "id": "partial-difference-paren",
+            "kind": "paren",
+            "body": {
+              "id": "partial-difference",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "first-partial",
+                  "kind": "frac",
+                  "num": {
+                    "id": "first-t",
+                    "kind": "sym",
+                    "tex": "t"
+                  },
+                  "den": {
+                    "id": "first-quadratic",
+                    "kind": "sym",
+                    "tex": "t^2-\\sqrt{2}t+1"
+                  }
+                },
+                {
+                  "id": "partial-minus",
+                  "kind": "sym",
+                  "tex": "-"
+                },
+                {
+                  "id": "second-partial",
+                  "kind": "frac",
+                  "num": {
+                    "id": "second-t",
+                    "kind": "sym",
+                    "tex": "t"
+                  },
+                  "den": {
+                    "id": "second-quadratic",
+                    "kind": "sym",
+                    "tex": "t^2+\\sqrt{2}t+1"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "s4": {
+      "id": "integrated-expression",
+      "kind": "row",
+      "children": [
+        {
+          "id": "log-term",
+          "kind": "sym",
+          "tex": "\\frac{1}{2\\sqrt{2}}\\ln\\left|\\frac{t^2-\\sqrt{2}t+1}{t^2+\\sqrt{2}t+1}\\right|",
+          "role": "focus"
+        },
+        {
+          "id": "plus-integrated",
+          "kind": "sym",
+          "tex": "+"
+        },
+        {
+          "id": "arctan-terms",
+          "kind": "sym",
+          "tex": "\\frac{1}{2}\\left[\\tan^{-1}(\\sqrt{2}t-1)+\\tan^{-1}(\\sqrt{2}t+1)\\right]"
+        },
+        {
+          "id": "constant-c",
+          "kind": "sym",
+          "tex": "+C"
+        }
+      ]
+    },
+    "s5": {
+      "id": "final-answer",
+      "kind": "row",
+      "children": [
+        {
+          "id": "final-log",
+          "kind": "sym",
+          "tex": "\\frac{1}{2\\sqrt{2}}\\ln\\left|\\frac{\\tan x-\\sqrt{2\\tan x}+1}{\\tan x+\\sqrt{2\\tan x}+1}\\right|",
+          "role": "result"
+        },
+        {
+          "id": "final-plus",
+          "kind": "sym",
+          "tex": "+"
+        },
+        {
+          "id": "final-arctan",
+          "kind": "sym",
+          "tex": "\\frac{1}{2}\\left[\\tan^{-1}(\\sqrt{2\\tan x}-1)+\\tan^{-1}(\\sqrt{2\\tan x}+1)\\right]",
+          "role": "result"
+        },
+        {
+          "id": "final-c",
+          "kind": "sym",
+          "tex": "+C"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "01_choose_substitution",
+      "from": "s0",
+      "to": "s1",
+      "badge": "Substitution",
+      "note": "Let t = \u221atan x, so that tan x = t\u00b2.",
+      "lagRatio": 0.4,
+      "quiz": {
+        "question": "What is the derivative of tan x = t\u00b2?",
+        "options": [
+          "sec\u00b2 x dx = 2t dt",
+          "sec x dx = t dt",
+          "tan x dx = 2t dt"
+        ],
+        "correctIndex": 0,
+        "hint": "Differentiate both sides with respect to their respective variables."
+      }
+    },
+    {
+      "id": "02_transform_integral",
+      "from": "s1",
+      "to": "s2",
+      "badge": "Change of Variable",
+      "note": "Using sec\u00b2 x dx = 2t dt, obtain \u222b 2t\u00b2/(1+t\u2074) dt.",
+      "lagRatio": 0.4
+    },
+    {
+      "id": "03_factor_quartic",
+      "from": "s2",
+      "to": "s3",
+      "badge": "Partial Fractions",
+      "note": "Factor t\u2074 + 1 into two quadratic factors and decompose the rational expression.",
+      "lagRatio": 0.45,
+      "breakdown": {
+        "id": "quartic-partial-fractions",
+        "title": "Partial Fraction Decomposition",
+        "subtitle": "Factor the quartic denominator and express the rational function as a difference of simpler fractions.",
+        "buttonLabel": "Breakdown: Partial Fractions",
+        "states": {
+          "b0": {
+            "id": "factor-start",
+            "kind": "sym",
+            "tex": "\\frac{2t^2}{t^4+1}"
+          },
+          "b1": {
+            "id": "factor-result",
+            "kind": "row",
+            "children": [
+              {
+                "id": "factor-coeff",
+                "kind": "sym",
+                "tex": "\\frac{1}{\\sqrt{2}}"
+              },
+              {
+                "id": "factor-difference-paren",
+                "kind": "paren",
+                "body": {
+                  "id": "factor-difference",
+                  "kind": "row",
+                  "children": [
+                    {
+                      "id": "factor-first",
+                      "kind": "frac",
+                      "num": {
+                        "id": "factor-t1",
+                        "kind": "sym",
+                        "tex": "t"
+                      },
+                      "den": {
+                        "id": "factor-d1",
+                        "kind": "sym",
+                        "tex": "t^2-\\sqrt{2}t+1"
+                      }
+                    },
+                    {
+                      "id": "factor-minus",
+                      "kind": "sym",
+                      "tex": "-"
+                    },
+                    {
+                      "id": "factor-second",
+                      "kind": "frac",
+                      "num": {
+                        "id": "factor-t2",
+                        "kind": "sym",
+                        "tex": "t"
+                      },
+                      "den": {
+                        "id": "factor-d2",
+                        "kind": "sym",
+                        "tex": "t^2+\\sqrt{2}t+1"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "steps": [
+          {
+            "id": "b1_factor_quartic",
+            "from": "b0",
+            "to": "b1",
+            "badge": "Factor and Decompose",
+            "note": "Use t\u2074 + 1 = (t\u00b2 \u2212 \u221a2t + 1)(t\u00b2 + \u221a2t + 1), then combine the two partial fractions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "04_integrate_log_terms",
+      "from": "s3",
+      "to": "s4",
+      "badge": "Complete the Square",
+      "note": "Rewrite each quadratic denominator as a perfect square plus 1/2, then integrate using logarithmic and inverse tangent rules.",
+      "lagRatio": 0.45,
+      "quiz": {
+        "question": "What is the integral of 1/((t \u2212 1/\u221a2)\u00b2 + 1/2)?",
+        "options": [
+          "\u221a2 tan\u207b\u00b9(\u221a2t \u2212 1) + C",
+          "ln(t\u00b2 + 1) + C",
+          "tan\u207b\u00b9(t) + C"
+        ],
+        "correctIndex": 0,
+        "hint": "Use the standard inverse tangent integration formula."
+      },
+      "breakdown": {
+        "id": "complete-square-integration-bridge",
+        "title": "From Partial Fractions to Integration",
+        "subtitle": "Complete the square, separate logarithmic and inverse-tangent terms, and integrate each part.",
+        "buttonLabel": "Breakdown: Complete the Square",
+        "states": {
+          "b0": {
+            "id": "partial-fraction-result",
+            "kind": "integral",
+            "body": {
+              "id": "partial-fraction-expression",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "coefficient",
+                  "kind": "sym",
+                  "tex": "\\frac{1}{\\sqrt{2}}"
+                },
+                {
+                  "id": "partial-difference-paren",
+                  "kind": "paren",
+                  "body": {
+                    "id": "partial-difference",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "first-partial",
+                        "kind": "frac",
+                        "num": {
+                          "id": "first-t",
+                          "kind": "sym",
+                          "tex": "t"
+                        },
+                        "den": {
+                          "id": "first-quadratic",
+                          "kind": "sym",
+                          "tex": "t^2-\\sqrt{2}t+1"
+                        }
+                      },
+                      {
+                        "id": "partial-minus",
+                        "kind": "sym",
+                        "tex": "-"
+                      },
+                      {
+                        "id": "second-partial",
+                        "kind": "frac",
+                        "num": {
+                          "id": "second-t",
+                          "kind": "sym",
+                          "tex": "t"
+                        },
+                        "den": {
+                          "id": "second-quadratic",
+                          "kind": "sym",
+                          "tex": "t^2+\\sqrt{2}t+1"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "b1": {
+            "id": "completed-square-integrand",
+            "kind": "integral",
+            "body": {
+              "id": "completed-square-row",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "completed-coefficient",
+                  "kind": "sym",
+                  "tex": "\\frac{1}{\\sqrt{2}}"
+                },
+                {
+                  "id": "completed-difference",
+                  "kind": "paren",
+                  "body": {
+                    "id": "completed-inner-row",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "completed-first",
+                        "kind": "frac",
+                        "num": {
+                          "id": "completed-t1",
+                          "kind": "sym",
+                          "tex": "t"
+                        },
+                        "den": {
+                          "id": "completed-den1",
+                          "kind": "sym",
+                          "tex": "(t-\\frac{1}{\\sqrt{2}})^2+\\frac{1}{2}"
+                        }
+                      },
+                      {
+                        "id": "completed-minus",
+                        "kind": "sym",
+                        "tex": "-"
+                      },
+                      {
+                        "id": "completed-second",
+                        "kind": "frac",
+                        "num": {
+                          "id": "completed-t2",
+                          "kind": "sym",
+                          "tex": "t"
+                        },
+                        "den": {
+                          "id": "completed-den2",
+                          "kind": "sym",
+                          "tex": "(t+\\frac{1}{\\sqrt{2}})^2+\\frac{1}{2}"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "b2": {
+            "id": "correct-integrated-expression",
+            "kind": "row",
+            "children": [
+              {
+                "id": "log-term",
+                "kind": "sym",
+                "tex": "\\frac{1}{2\\sqrt{2}}\\ln\\left|\\frac{t^2-\\sqrt{2}t+1}{t^2+\\sqrt{2}t+1}\\right|",
+                "role": "focus"
+              },
+              {
+                "id": "plus-integrated",
+                "kind": "sym",
+                "tex": "+"
+              },
+              {
+                "id": "arctan-terms",
+                "kind": "sym",
+                "tex": "\\frac{1}{\\sqrt{2}}\\left[\\tan^{-1}(\\sqrt{2}t-1)+\\tan^{-1}(\\sqrt{2}t+1)\\right]"
+              },
+              {
+                "id": "constant-c",
+                "kind": "sym",
+                "tex": "+C"
+              }
+            ]
+          }
+        },
+        "steps": [
+          {
+            "id": "b1_complete_the_square",
+            "from": "b0",
+            "to": "b1",
+            "badge": "Complete the Square",
+            "note": "Rewrite each quadratic using a\u00b2 \u00b1 2ab + b\u00b2 = (a \u00b1 b)\u00b2, giving a perfect square plus 1/2.",
+            "lagRatio": 0.4
+          },
+          {
+            "id": "b2_separate_and_integrate",
+            "from": "b1",
+            "to": "b2",
+            "badge": "Integration Rules",
+            "note": "Split each numerator into half its denominator's derivative plus a constant. Integrate the derivative-over-denominator terms using ln|u| and the remaining terms using arctan.",
+            "lagRatio": 0.45,
+            "explain": {
+              "summary": "Split each numerator into two parts: half the derivative of its denominator and a constant. The derivative-over-denominator parts produce logarithms, while the remaining parts produce inverse tangent functions.",
+              "bullets": [
+                "For the first fraction, write t = \u00bd(2t \u2212 \u221a2) + \u221a2/2.",
+                "For the second fraction, write t = \u00bd(2t + \u221a2) \u2212 \u221a2/2.",
+                "Apply \u222bu'/u dt = ln|u| and \u222bdu/(u\u00b2 + a\u00b2) = (1/a) arctan(u/a), then simplify the coefficients."
+              ],
+              "ruleFormula": "\u222bu'/u dt = ln|u| + C;  \u222bdu/(u\u00b2 + a\u00b2) = (1/a) arctan(u/a) + C"
+            },
+            "breakdown": {
+              "id": "partial-fractions-to-integration-bridge",
+              "title": "Numerator Splitting & Integration",
+              "subtitle": "Separating derivative terms for ln|u| and constants for arctan",
+              "buttonLabel": "Breakdown: Integration Steps",
+              "states": {
+                "b0": {
+                  "id": "completed-square-integrand",
+                  "kind": "integral",
+                  "body": {
+                    "id": "completed-square-row",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "completed-coefficient",
+                        "kind": "sym",
+                        "tex": "\\frac{1}{\\sqrt{2}}"
+                      },
+                      {
+                        "id": "completed-difference",
+                        "kind": "paren",
+                        "body": {
+                          "id": "completed-inner-row",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "completed-first",
+                              "kind": "frac",
+                              "num": {
+                                "id": "completed-t1",
+                                "kind": "sym",
+                                "tex": "t"
+                              },
+                              "den": {
+                                "id": "completed-den1",
+                                "kind": "sym",
+                                "tex": "(t-\\frac{1}{\\sqrt{2}})^2+\\frac{1}{2}"
+                              }
+                            },
+                            {
+                              "id": "completed-minus",
+                              "kind": "sym",
+                              "tex": "-"
+                            },
+                            {
+                              "id": "completed-second",
+                              "kind": "frac",
+                              "num": {
+                                "id": "completed-t2",
+                                "kind": "sym",
+                                "tex": "t"
+                              },
+                              "den": {
+                                "id": "completed-den2",
+                                "kind": "sym",
+                                "tex": "(t+\\frac{1}{\\sqrt{2}})^2+\\frac{1}{2}"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "dt-sym",
+                        "kind": "sym",
+                        "tex": "dt"
+                      }
+                    ]
+                  }
+                },
+                "b1": {
+                  "id": "completed-square-integrand",
+                  "kind": "integral",
+                  "body": {
+                    "id": "completed-square-row",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "completed-coefficient",
+                        "kind": "sym",
+                        "tex": "\\frac{1}{\\sqrt{2}}"
+                      },
+                      {
+                        "id": "completed-difference",
+                        "kind": "paren",
+                        "body": {
+                          "id": "completed-inner-row",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "completed-first",
+                              "kind": "frac",
+                              "num": {
+                                "id": "completed-t1",
+                                "kind": "sym",
+                                "tex": "\\frac{1}{2}(2t-\\sqrt{2})+\\frac{1}{\\sqrt{2}}",
+                                "role": "focus"
+                              },
+                              "den": {
+                                "id": "completed-den1",
+                                "kind": "sym",
+                                "tex": "t^2-\\sqrt{2}t+1"
+                              }
+                            },
+                            {
+                              "id": "completed-minus",
+                              "kind": "sym",
+                              "tex": "-"
+                            },
+                            {
+                              "id": "completed-second",
+                              "kind": "frac",
+                              "num": {
+                                "id": "completed-t2",
+                                "kind": "sym",
+                                "tex": "\\frac{1}{2}(2t+\\sqrt{2})-\\frac{1}{\\sqrt{2}}",
+                                "role": "focus"
+                              },
+                              "den": {
+                                "id": "completed-den2",
+                                "kind": "sym",
+                                "tex": "t^2+\\sqrt{2}t+1"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "dt-sym",
+                        "kind": "sym",
+                        "tex": "dt"
+                      }
+                    ]
+                  }
+                },
+                "b2": {
+                  "id": "completed-square-integrand",
+                  "kind": "integral",
+                  "body": {
+                    "id": "completed-square-row",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "completed-coefficient",
+                        "kind": "sym",
+                        "tex": "\\frac{1}{\\sqrt{2}}"
+                      },
+                      {
+                        "id": "completed-difference",
+                        "kind": "paren",
+                        "body": {
+                          "id": "completed-inner-row",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "log-integrand-group",
+                              "kind": "row",
+                              "children": [
+                                {
+                                  "id": "half-coeff",
+                                  "kind": "sym",
+                                  "tex": "\\frac{1}{2}",
+                                  "role": "focus"
+                                },
+                                {
+                                  "id": "log-diff-paren",
+                                  "kind": "paren",
+                                  "body": {
+                                    "id": "log-diff-row",
+                                    "kind": "row",
+                                    "children": [
+                                      {
+                                        "id": "completed-first",
+                                        "kind": "frac",
+                                        "num": {
+                                          "id": "completed-t1",
+                                          "kind": "sym",
+                                          "tex": "2t-\\sqrt{2}"
+                                        },
+                                        "den": {
+                                          "id": "completed-den1",
+                                          "kind": "sym",
+                                          "tex": "t^2-\\sqrt{2}t+1"
+                                        }
+                                      },
+                                      {
+                                        "id": "completed-minus",
+                                        "kind": "sym",
+                                        "tex": "-"
+                                      },
+                                      {
+                                        "id": "completed-second",
+                                        "kind": "frac",
+                                        "num": {
+                                          "id": "completed-t2",
+                                          "kind": "sym",
+                                          "tex": "2t+\\sqrt{2}"
+                                        },
+                                        "den": {
+                                          "id": "completed-den2",
+                                          "kind": "sym",
+                                          "tex": "t^2+\\sqrt{2}t+1"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "plus-split",
+                              "kind": "sym",
+                              "tex": "+"
+                            },
+                            {
+                              "id": "arctan-integrand-group",
+                              "kind": "row",
+                              "children": [
+                                {
+                                  "id": "inv-sqrt2-coeff",
+                                  "kind": "sym",
+                                  "tex": "\\frac{1}{\\sqrt{2}}",
+                                  "role": "focus"
+                                },
+                                {
+                                  "id": "arctan-sum-paren",
+                                  "kind": "paren",
+                                  "body": {
+                                    "id": "arctan-sum-row",
+                                    "kind": "row",
+                                    "children": [
+                                      {
+                                        "id": "arctan-frac1",
+                                        "kind": "frac",
+                                        "num": {
+                                          "id": "one1",
+                                          "kind": "sym",
+                                          "tex": "1"
+                                        },
+                                        "den": {
+                                          "id": "arctan-den1",
+                                          "kind": "sym",
+                                          "tex": "(t-\\frac{1}{\\sqrt{2}})^2+\\frac{1}{2}"
+                                        }
+                                      },
+                                      {
+                                        "id": "plus-arctan-inner",
+                                        "kind": "sym",
+                                        "tex": "+"
+                                      },
+                                      {
+                                        "id": "arctan-frac2",
+                                        "kind": "frac",
+                                        "num": {
+                                          "id": "one2",
+                                          "kind": "sym",
+                                          "tex": "1"
+                                        },
+                                        "den": {
+                                          "id": "arctan-den2",
+                                          "kind": "sym",
+                                          "tex": "(t+\\frac{1}{\\sqrt{2}})^2+\\frac{1}{2}"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "dt-sym",
+                        "kind": "sym",
+                        "tex": "dt"
+                      }
+                    ]
+                  }
+                },
+                "b3": {
+                  "id": "integrated-uncombined",
+                  "kind": "row",
+                  "children": [
+                    {
+                      "id": "log-term",
+                      "kind": "sym",
+                      "tex": "\\frac{1}{2\\sqrt{2}}\\left(\\ln\\vert{}t^2-\\sqrt{2}t+1\\vert{}-\\ln\\vert{}t^2+\\sqrt{2}t+1\\vert{}\\right)",
+                      "role": "focus"
+                    },
+                    {
+                      "id": "plus-integrated",
+                      "kind": "sym",
+                      "tex": "+"
+                    },
+                    {
+                      "id": "arctan-terms",
+                      "kind": "sym",
+                      "tex": "\\frac{1}{2}\\left[\\sqrt{2}\\tan^{-1}\\left(\\frac{t-\\frac{1}{\\sqrt{2}}}{\\frac{1}{\\sqrt{2}}}\\right)+\\sqrt{2}\\tan^{-1}\\left(\\frac{t+\\frac{1}{\\sqrt{2}}}{\\frac{1}{\\sqrt{2}}}\\right)\\right]",
+                      "role": "focus"
+                    },
+                    {
+                      "id": "constant-c",
+                      "kind": "sym",
+                      "tex": "+C"
+                    }
+                  ]
+                },
+                "b4": {
+                  "id": "correct-integrated-expression",
+                  "kind": "row",
+                  "children": [
+                    {
+                      "id": "log-term",
+                      "kind": "sym",
+                      "tex": "\\frac{1}{2\\sqrt{2}}\\ln\\left\\vert{}\\frac{t^2-\\sqrt{2}t+1}{t^2+\\sqrt{2}t+1}\\right\\vert{}",
+                      "role": "focus"
+                    },
+                    {
+                      "id": "plus-integrated",
+                      "kind": "sym",
+                      "tex": "+"
+                    },
+                    {
+                      "id": "arctan-terms",
+                      "kind": "sym",
+                      "tex": "\\frac{1}{\\sqrt{2}}\\left[\\tan^{-1}(\\sqrt{2}t-1)+\\tan^{-1}(\\sqrt{2}t+1)\\right]"
+                    },
+                    {
+                      "id": "constant-c",
+                      "kind": "sym",
+                      "tex": "+C"
+                    }
+                  ]
+                }
+              },
+              "steps": [
+                {
+                  "id": "b1_rewrite_numerators",
+                  "from": "b0",
+                  "to": "b1",
+                  "badge": "Match Derivatives",
+                  "note": "Rewrite each t as half the denominator's derivative (2t \u00b1 \u221a2) plus a balancing constant.",
+                  "lagRatio": 0.35
+                },
+                {
+                  "id": "b2_split_fractions",
+                  "from": "b1",
+                  "to": "b2",
+                  "badge": "Group Terms",
+                  "note": "Split each fraction into u'/u terms for logarithms and 1/((t \u00b1 a)^2 + a^2) terms for arctan.",
+                  "lagRatio": 0.35,
+                  "breakdown": {
+                    "id": "split-and-group-integrand-bridge",
+                    "title": "Splitting & Regrouping Fractions",
+                    "subtitle": "Separating each fraction into derivative and constant parts, then grouping them",
+                    "buttonLabel": "Breakdown: Split & Group",
+                    "states": {
+                      "b0": {
+                        "id": "completed-square-integrand",
+                        "kind": "integral",
+                        "body": {
+                          "id": "completed-square-row",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "completed-coefficient",
+                              "kind": "sym",
+                              "tex": "\\frac{1}{\\sqrt{2}}"
+                            },
+                            {
+                              "id": "completed-difference",
+                              "kind": "paren",
+                              "body": {
+                                "id": "completed-inner-row",
+                                "kind": "row",
+                                "children": [
+                                  {
+                                    "id": "completed-first",
+                                    "kind": "frac",
+                                    "num": {
+                                      "id": "completed-t1",
+                                      "kind": "sym",
+                                      "tex": "\\frac{1}{2}(2t-\\sqrt{2})+\\frac{1}{\\sqrt{2}}",
+                                      "role": "focus"
+                                    },
+                                    "den": {
+                                      "id": "completed-den1",
+                                      "kind": "sym",
+                                      "tex": "t^2-\\sqrt{2}t+1"
+                                    }
+                                  },
+                                  {
+                                    "id": "completed-minus",
+                                    "kind": "sym",
+                                    "tex": "-"
+                                  },
+                                  {
+                                    "id": "completed-second",
+                                    "kind": "frac",
+                                    "num": {
+                                      "id": "completed-t2",
+                                      "kind": "sym",
+                                      "tex": "\\frac{1}{2}(2t+\\sqrt{2})-\\frac{1}{\\sqrt{2}}",
+                                      "role": "focus"
+                                    },
+                                    "den": {
+                                      "id": "completed-den2",
+                                      "kind": "sym",
+                                      "tex": "t^2+\\sqrt{2}t+1"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "id": "dt-sym",
+                              "kind": "sym",
+                              "tex": "dt"
+                            }
+                          ]
+                        }
+                      },
+                      "b1": {
+                        "id": "completed-square-integrand",
+                        "kind": "integral",
+                        "body": {
+                          "id": "completed-square-row",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "completed-coefficient",
+                              "kind": "sym",
+                              "tex": "\\frac{1}{\\sqrt{2}}"
+                            },
+                            {
+                              "id": "completed-difference",
+                              "kind": "paren",
+                              "body": {
+                                "id": "completed-inner-row",
+                                "kind": "row",
+                                "children": [
+                                  {
+                                    "id": "first-split-group",
+                                    "kind": "paren",
+                                    "body": {
+                                      "id": "first-split-row",
+                                      "kind": "row",
+                                      "children": [
+                                        {
+                                          "id": "completed-first",
+                                          "kind": "frac",
+                                          "num": {
+                                            "id": "completed-t1",
+                                            "kind": "sym",
+                                            "tex": "\\frac{1}{2}(2t-\\sqrt{2})",
+                                            "role": "focus"
+                                          },
+                                          "den": {
+                                            "id": "completed-den1",
+                                            "kind": "sym",
+                                            "tex": "t^2-\\sqrt{2}t+1"
+                                          }
+                                        },
+                                        {
+                                          "id": "plus-first-split",
+                                          "kind": "sym",
+                                          "tex": "+"
+                                        },
+                                        {
+                                          "id": "arctan-frac1",
+                                          "kind": "frac",
+                                          "num": {
+                                            "id": "num-const1",
+                                            "kind": "sym",
+                                            "tex": "\\frac{1}{\\sqrt{2}}",
+                                            "role": "focus"
+                                          },
+                                          "den": {
+                                            "id": "arctan-den1",
+                                            "kind": "sym",
+                                            "tex": "t^2-\\sqrt{2}t+1"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "id": "completed-minus",
+                                    "kind": "sym",
+                                    "tex": "-"
+                                  },
+                                  {
+                                    "id": "second-split-group",
+                                    "kind": "paren",
+                                    "body": {
+                                      "id": "second-split-row",
+                                      "kind": "row",
+                                      "children": [
+                                        {
+                                          "id": "completed-second",
+                                          "kind": "frac",
+                                          "num": {
+                                            "id": "completed-t2",
+                                            "kind": "sym",
+                                            "tex": "\\frac{1}{2}(2t+\\sqrt{2})",
+                                            "role": "focus"
+                                          },
+                                          "den": {
+                                            "id": "completed-den2",
+                                            "kind": "sym",
+                                            "tex": "t^2+\\sqrt{2}t+1"
+                                          }
+                                        },
+                                        {
+                                          "id": "minus-second-split",
+                                          "kind": "sym",
+                                          "tex": "-"
+                                        },
+                                        {
+                                          "id": "arctan-frac2",
+                                          "kind": "frac",
+                                          "num": {
+                                            "id": "num-const2",
+                                            "kind": "sym",
+                                            "tex": "\\frac{1}{\\sqrt{2}}",
+                                            "role": "focus"
+                                          },
+                                          "den": {
+                                            "id": "arctan-den2",
+                                            "kind": "sym",
+                                            "tex": "t^2+\\sqrt{2}t+1"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "id": "dt-sym",
+                              "kind": "sym",
+                              "tex": "dt"
+                            }
+                          ]
+                        }
+                      },
+                      "b2": {
+                        "id": "completed-square-integrand",
+                        "kind": "integral",
+                        "body": {
+                          "id": "completed-square-row",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "completed-coefficient",
+                              "kind": "sym",
+                              "tex": "\\frac{1}{\\sqrt{2}}"
+                            },
+                            {
+                              "id": "completed-difference",
+                              "kind": "paren",
+                              "body": {
+                                "id": "completed-inner-row",
+                                "kind": "row",
+                                "children": [
+                                  {
+                                    "id": "completed-first",
+                                    "kind": "frac",
+                                    "num": {
+                                      "id": "completed-t1",
+                                      "kind": "sym",
+                                      "tex": "\\frac{1}{2}(2t-\\sqrt{2})"
+                                    },
+                                    "den": {
+                                      "id": "completed-den1",
+                                      "kind": "sym",
+                                      "tex": "t^2-\\sqrt{2}t+1"
+                                    }
+                                  },
+                                  {
+                                    "id": "completed-minus",
+                                    "kind": "sym",
+                                    "tex": "-"
+                                  },
+                                  {
+                                    "id": "completed-second",
+                                    "kind": "frac",
+                                    "num": {
+                                      "id": "completed-t2",
+                                      "kind": "sym",
+                                      "tex": "\\frac{1}{2}(2t+\\sqrt{2})"
+                                    },
+                                    "den": {
+                                      "id": "completed-den2",
+                                      "kind": "sym",
+                                      "tex": "t^2+\\sqrt{2}t+1"
+                                    }
+                                  },
+                                  {
+                                    "id": "plus-first-split",
+                                    "kind": "sym",
+                                    "tex": "+"
+                                  },
+                                  {
+                                    "id": "arctan-frac1",
+                                    "kind": "frac",
+                                    "num": {
+                                      "id": "num-const1",
+                                      "kind": "sym",
+                                      "tex": "\\frac{1}{\\sqrt{2}}"
+                                    },
+                                    "den": {
+                                      "id": "arctan-den1",
+                                      "kind": "sym",
+                                      "tex": "t^2-\\sqrt{2}t+1"
+                                    }
+                                  },
+                                  {
+                                    "id": "plus-arctan-inner",
+                                    "kind": "sym",
+                                    "tex": "+",
+                                    "role": "focus"
+                                  },
+                                  {
+                                    "id": "arctan-frac2",
+                                    "kind": "frac",
+                                    "num": {
+                                      "id": "num-const2",
+                                      "kind": "sym",
+                                      "tex": "\\frac{1}{\\sqrt{2}}"
+                                    },
+                                    "den": {
+                                      "id": "arctan-den2",
+                                      "kind": "sym",
+                                      "tex": "t^2+\\sqrt{2}t+1"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "id": "dt-sym",
+                              "kind": "sym",
+                              "tex": "dt"
+                            }
+                          ]
+                        }
+                      },
+                      "b3": {
+                        "id": "completed-square-integrand",
+                        "kind": "integral",
+                        "body": {
+                          "id": "completed-square-row",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "completed-coefficient",
+                              "kind": "sym",
+                              "tex": "\\frac{1}{\\sqrt{2}}"
+                            },
+                            {
+                              "id": "completed-difference",
+                              "kind": "paren",
+                              "body": {
+                                "id": "completed-inner-row",
+                                "kind": "row",
+                                "children": [
+                                  {
+                                    "id": "log-integrand-group",
+                                    "kind": "row",
+                                    "children": [
+                                      {
+                                        "id": "half-coeff",
+                                        "kind": "sym",
+                                        "tex": "\\frac{1}{2}",
+                                        "role": "focus"
+                                      },
+                                      {
+                                        "id": "log-diff-paren",
+                                        "kind": "paren",
+                                        "body": {
+                                          "id": "log-diff-row",
+                                          "kind": "row",
+                                          "children": [
+                                            {
+                                              "id": "completed-first",
+                                              "kind": "frac",
+                                              "num": {
+                                                "id": "completed-t1",
+                                                "kind": "sym",
+                                                "tex": "2t-\\sqrt{2}"
+                                              },
+                                              "den": {
+                                                "id": "completed-den1",
+                                                "kind": "sym",
+                                                "tex": "t^2-\\sqrt{2}t+1"
+                                              }
+                                            },
+                                            {
+                                              "id": "completed-minus",
+                                              "kind": "sym",
+                                              "tex": "-"
+                                            },
+                                            {
+                                              "id": "completed-second",
+                                              "kind": "frac",
+                                              "num": {
+                                                "id": "completed-t2",
+                                                "kind": "sym",
+                                                "tex": "2t+\\sqrt{2}"
+                                              },
+                                              "den": {
+                                                "id": "completed-den2",
+                                                "kind": "sym",
+                                                "tex": "t^2+\\sqrt{2}t+1"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "id": "plus-split",
+                                    "kind": "sym",
+                                    "tex": "+"
+                                  },
+                                  {
+                                    "id": "arctan-integrand-group",
+                                    "kind": "row",
+                                    "children": [
+                                      {
+                                        "id": "inv-sqrt2-coeff",
+                                        "kind": "sym",
+                                        "tex": "\\frac{1}{\\sqrt{2}}",
+                                        "role": "focus"
+                                      },
+                                      {
+                                        "id": "arctan-sum-paren",
+                                        "kind": "paren",
+                                        "body": {
+                                          "id": "arctan-sum-row",
+                                          "kind": "row",
+                                          "children": [
+                                            {
+                                              "id": "arctan-frac1",
+                                              "kind": "frac",
+                                              "num": {
+                                                "id": "one1",
+                                                "kind": "sym",
+                                                "tex": "1"
+                                              },
+                                              "den": {
+                                                "id": "arctan-den1",
+                                                "kind": "sym",
+                                                "tex": "(t-\\frac{1}{\\sqrt{2}})^2+\\frac{1}{2}"
+                                              }
+                                            },
+                                            {
+                                              "id": "plus-arctan-inner",
+                                              "kind": "sym",
+                                              "tex": "+"
+                                            },
+                                            {
+                                              "id": "arctan-frac2",
+                                              "kind": "frac",
+                                              "num": {
+                                                "id": "one2",
+                                                "kind": "sym",
+                                                "tex": "1"
+                                              },
+                                              "den": {
+                                                "id": "arctan-den2",
+                                                "kind": "sym",
+                                                "tex": "(t+\\frac{1}{\\sqrt{2}})^2+\\frac{1}{2}"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "id": "dt-sym",
+                              "kind": "sym",
+                              "tex": "dt"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "steps": [
+                      {
+                        "id": "b1_split_numerators",
+                        "from": "b0",
+                        "to": "b1",
+                        "badge": "Split Numerators",
+                        "note": "Split each fraction at the + or - sign in its numerator using (a \u00b1 b)/c = a/c \u00b1 b/c.",
+                        "lagRatio": 0.35
+                      },
+                      {
+                        "id": "b2_distribute_minus",
+                        "from": "b1",
+                        "to": "b2",
+                        "badge": "Distribute & Regroup",
+                        "note": "Distribute the minus sign so -(-1/\u221a2) becomes +1/\u221a2, then group like terms.",
+                        "lagRatio": 0.35
+                      },
+                      {
+                        "id": "b3_factor_and_complete",
+                        "from": "b2",
+                        "to": "b3",
+                        "badge": "Factor & Complete Square",
+                        "note": "Factor out 1/2 and 1/\u221a2, and rewrite the arctan denominators in completed-square form.",
+                        "lagRatio": 0.35
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "b3_apply_formulas",
+                  "from": "b2",
+                  "to": "b3",
+                  "badge": "Integrate",
+                  "note": "Apply \u222b(u'/u)dt = ln|u| and \u222b1/(u^2+a^2)du = (1/a)arctan(u/a) with a = 1/\u221a2.",
+                  "lagRatio": 0.35,
+                  "breakdown": {
+                    "id": "integrate-log-and-arctan-bridge",
+                    "title": "Distributing & Applying Integral Formulas",
+                    "subtitle": "Focuses on each integral separately with animated rule callouts",
+                    "buttonLabel": "Breakdown: Integration",
+                    "states": {
+                      "b0": {
+                        "id": "full_start",
+                        "kind": "integral",
+                        "body": {
+                          "id": "full_body",
+                          "kind": "row",
+                          "children": [
+                            {
+                              "id": "c_outer",
+                              "kind": "sym",
+                              "tex": "\\frac{1}{\\sqrt{2}}",
+                              "role": "focus"
+                            },
+                            {
+                              "id": "outer_paren",
+                              "kind": "paren",
+                              "body": {
+                                "id": "outer_sum",
+                                "kind": "row",
+                                "children": [
+                                  {
+                                    "id": "c_half",
+                                    "kind": "sym",
+                                    "tex": "\\frac{1}{2}",
+                                    "role": "focus"
+                                  },
+                                  {
+                                    "id": "log_grp",
+                                    "kind": "sym",
+                                    "tex": "\\left(\\frac{2t-\\sqrt{2}}{t^2-\\sqrt{2}t+1}-\\frac{2t+\\sqrt{2}}{t^2+\\sqrt{2}t+1}\\right)"
+                                  },
+                                  {
+                                    "id": "plus_mid",
+                                    "kind": "sym",
+                                    "tex": "+"
+                                  },
+                                  {
+                                    "id": "c_inv_s2",
+                                    "kind": "sym",
+                                    "tex": "\\frac{1}{\\sqrt{2}}",
+                                    "role": "focus"
+                                  },
+                                  {
+                                    "id": "arc_grp",
+                                    "kind": "sym",
+                                    "tex": "\\left(\\frac{1}{(t-\\frac{1}{\\sqrt{2}})^2+\\frac{1}{2}}+\\frac{1}{(t+\\frac{1}{\\sqrt{2}})^2+\\frac{1}{2}}\\right)"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "id": "dt_all",
+                              "kind": "sym",
+                              "tex": "dt"
+                            }
+                          ]
+                        }
+                      },
+                      "b1": {
+                        "id": "split_both",
+                        "kind": "row",
+                        "children": [
+                          {
+                            "id": "c_log_out",
+                            "kind": "sym",
+                            "tex": "\\frac{1}{2\\sqrt{2}}",
+                            "role": "focus"
+                          },
+                          {
+                            "id": "log_int",
+                            "kind": "integral",
+                            "body": {
+                              "id": "log_int_body",
+                              "kind": "row",
+                              "children": [
+                                {
+                                  "id": "log_grp",
+                                  "kind": "sym",
+                                  "tex": "\\left(\\frac{2t-\\sqrt{2}}{t^2-\\sqrt{2}t+1}-\\frac{2t+\\sqrt{2}}{t^2+\\sqrt{2}t+1}\\right)"
+                                },
+                                {
+                                  "id": "dt_1",
+                                  "kind": "sym",
+                                  "tex": "dt"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "plus_mid",
+                            "kind": "sym",
+                            "tex": "+"
+                          },
+                          {
+                            "id": "c_arc_out",
+                            "kind": "sym",
+                            "tex": "\\frac{1}{2}",
+                            "role": "focus"
+                          },
+                          {
+                            "id": "arc_int",
+                            "kind": "integral",
+                            "body": {
+                              "id": "arc_int_body",
+                              "kind": "row",
+                              "children": [
+                                {
+                                  "id": "arc_grp",
+                                  "kind": "sym",
+                                  "tex": "\\left(\\frac{1}{(t-\\frac{1}{\\sqrt{2}})^2+\\frac{1}{2}}+\\frac{1}{(t+\\frac{1}{\\sqrt{2}})^2+\\frac{1}{2}}\\right)"
+                                },
+                                {
+                                  "id": "dt_2",
+                                  "kind": "sym",
+                                  "tex": "dt"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "b2_log_only": {
+                        "id": "log_focus_start",
+                        "kind": "row",
+                        "children": [
+                          {
+                            "id": "c_log_only",
+                            "kind": "sym",
+                            "tex": "\\frac{1}{2\\sqrt{2}}"
+                          },
+                          {
+                            "id": "log_only_int",
+                            "kind": "integral",
+                            "body": {
+                              "id": "log_only_body",
+                              "kind": "paren",
+                              "body": {
+                                "id": "log_diff",
+                                "kind": "row",
+                                "children": [
+                                  {
+                                    "id": "lf1",
+                                    "kind": "frac",
+                                    "num": {
+                                      "id": "ln1",
+                                      "kind": "sym",
+                                      "tex": "2t-\\sqrt{2}",
+                                      "role": "focus"
+                                    },
+                                    "den": {
+                                      "id": "ld1",
+                                      "kind": "sym",
+                                      "tex": "t^2-\\sqrt{2}t+1"
+                                    }
+                                  },
+                                  {
+                                    "id": "lminus",
+                                    "kind": "sym",
+                                    "tex": "-"
+                                  },
+                                  {
+                                    "id": "lf2",
+                                    "kind": "frac",
+                                    "num": {
+                                      "id": "ln2",
+                                      "kind": "sym",
+                                      "tex": "2t+\\sqrt{2}",
+                                      "role": "focus"
+                                    },
+                                    "den": {
+                                      "id": "ld2",
+                                      "kind": "sym",
+                                      "tex": "t^2+\\sqrt{2}t+1"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "id": "ldt",
+                            "kind": "sym",
+                            "tex": "dt"
+                          }
+                        ]
+                      },
+                      "b2_log_done": {
+                        "id": "log_focus_end",
+                        "kind": "row",
+                        "children": [
+                          {
+                            "id": "c_log_only",
+                            "kind": "sym",
+                            "tex": "\\frac{1}{2\\sqrt{2}}"
+                          },
+                          {
+                            "id": "log_res_paren",
+                            "kind": "paren",
+                            "body": {
+                              "id": "log_res_row",
+                              "kind": "row",
+                              "children": [
+                                {
+                                  "id": "lr1",
+                                  "kind": "sym",
+                                  "tex": "\\ln\\vert t^2-\\sqrt{2}t+1\\vert",
+                                  "role": "result"
+                                },
+                                {
+                                  "id": "lminus",
+                                  "kind": "sym",
+                                  "tex": "-"
+                                },
+                                {
+                                  "id": "lr2",
+                                  "kind": "sym",
+                                  "tex": "\\ln\\vert t^2+\\sqrt{2}t+1\\vert",
+                                  "role": "result"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "b3_arc_only": {
+                        "id": "arc_focus_start",
+                        "kind": "row",
+                        "children": [
+                          {
+                            "id": "c_arc_only",
+                            "kind": "sym",
+                            "tex": "\\frac{1}{2}"
+                          },
+                          {
+                            "id": "arc_only_int",
+                            "kind": "integral",
+                            "body": {
+                              "id": "arc_only_paren",
+                              "kind": "paren",
+                              "body": {
+                                "id": "arc_sum",
+                                "kind": "row",
+                                "children": [
+                                  {
+                                    "id": "af1",
+                                    "kind": "frac",
+                                    "num": {
+                                      "id": "a1",
+                                      "kind": "sym",
+                                      "tex": "1"
+                                    },
+                                    "den": {
+                                      "id": "ad1",
+                                      "kind": "sym",
+                                      "tex": "(t-\\frac{1}{\\sqrt{2}})^2+\\frac{1}{2}",
+                                      "role": "focus"
+                                    }
+                                  },
+                                  {
+                                    "id": "aplus",
+                                    "kind": "sym",
+                                    "tex": "+"
+                                  },
+                                  {
+                                    "id": "af2",
+                                    "kind": "frac",
+                                    "num": {
+                                      "id": "a2",
+                                      "kind": "sym",
+                                      "tex": "1"
+                                    },
+                                    "den": {
+                                      "id": "ad2",
+                                      "kind": "sym",
+                                      "tex": "(t+\\frac{1}{\\sqrt{2}})^2+\\frac{1}{2}",
+                                      "role": "focus"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "id": "adt",
+                            "kind": "sym",
+                            "tex": "dt"
+                          }
+                        ]
+                      },
+                      "b3_arc_a2": {
+                        "id": "arc_focus_a2",
+                        "kind": "row",
+                        "children": [
+                          {
+                            "id": "c_arc_only",
+                            "kind": "sym",
+                            "tex": "\\frac{1}{2}"
+                          },
+                          {
+                            "id": "arc_only_int",
+                            "kind": "integral",
+                            "body": {
+                              "id": "arc_only_paren",
+                              "kind": "paren",
+                              "body": {
+                                "id": "arc_sum",
+                                "kind": "row",
+                                "children": [
+                                  {
+                                    "id": "af1",
+                                    "kind": "frac",
+                                    "num": {
+                                      "id": "a1",
+                                      "kind": "sym",
+                                      "tex": "1"
+                                    },
+                                    "den": {
+                                      "id": "ad1",
+                                      "kind": "sym",
+                                      "tex": "(t-\\frac{1}{\\sqrt{2}})^2+(\\frac{1}{\\sqrt{2}})^2",
+                                      "role": "focus"
+                                    }
+                                  },
+                                  {
+                                    "id": "aplus",
+                                    "kind": "sym",
+                                    "tex": "+"
+                                  },
+                                  {
+                                    "id": "af2",
+                                    "kind": "frac",
+                                    "num": {
+                                      "id": "a2",
+                                      "kind": "sym",
+                                      "tex": "1"
+                                    },
+                                    "den": {
+                                      "id": "ad2",
+                                      "kind": "sym",
+                                      "tex": "(t+\\frac{1}{\\sqrt{2}})^2+(\\frac{1}{\\sqrt{2}})^2",
+                                      "role": "focus"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "id": "adt",
+                            "kind": "sym",
+                            "tex": "dt"
+                          }
+                        ]
+                      },
+                      "b4_arc_done": {
+                        "id": "arc_focus_end",
+                        "kind": "row",
+                        "children": [
+                          {
+                            "id": "c_arc_only",
+                            "kind": "sym",
+                            "tex": "\\frac{1}{2}"
+                          },
+                          {
+                            "id": "arc_res_paren",
+                            "kind": "paren",
+                            "body": {
+                              "id": "arc_res_row",
+                              "kind": "row",
+                              "children": [
+                                {
+                                  "id": "ar1",
+                                  "kind": "sym",
+                                  "tex": "\\sqrt{2}\\tan^{-1}\\!\\left(\\frac{t-\\frac{1}{\\sqrt{2}}}{\\frac{1}{\\sqrt{2}}}\\right)",
+                                  "role": "result"
+                                },
+                                {
+                                  "id": "aplus",
+                                  "kind": "sym",
+                                  "tex": "+"
+                                },
+                                {
+                                  "id": "ar2",
+                                  "kind": "sym",
+                                  "tex": "\\sqrt{2}\\tan^{-1}\\!\\left(\\frac{t+\\frac{1}{\\sqrt{2}}}{\\frac{1}{\\sqrt{2}}}\\right)",
+                                  "role": "result"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "plus_c",
+                            "kind": "sym",
+                            "tex": "+C",
+                            "role": "aux"
+                          }
+                        ]
+                      }
+                    },
+                    "steps": [
+                      {
+                        "id": "b1_split_integrals",
+                        "from": "b0",
+                        "to": "b1",
+                        "badge": "Split Integrals",
+                        "note": "Distribute 1/\u221a2 into both groups and separate into two integrals.",
+                        "callout": "\\int (c f + d g)\\,dt = c\\!\\int f\\,dt + d\\!\\int g\\,dt",
+                        "lagRatio": 0.35
+                      },
+                      {
+                        "id": "b2_log_part_only",
+                        "from": "b2_log_only",
+                        "to": "b2_log_done",
+                        "badge": "Log Integral Only",
+                        "note": "Focus on the log integral alone \u2014 each numerator is the derivative of its denominator.",
+                        "callout": "\\int \\frac{u'}{u}\\,du = \\ln\\vert u\\vert",
+                        "lagRatio": 0.35,
+                        "breakdown": {
+                          "id": "log-integral-u-sub-bridge",
+                          "title": "Integrating Logarithmic Fractions",
+                          "subtitle": "Splitting the difference and applying the u'/u integration rule",
+                          "buttonLabel": "Breakdown: Log Integral",
+                          "states": {
+                            "b0": {
+                              "id": "log_focus_start",
+                              "kind": "row",
+                              "children": [
+                                {
+                                  "id": "c_log_only",
+                                  "kind": "sym",
+                                  "tex": "\\frac{1}{2\\sqrt{2}}"
+                                },
+                                {
+                                  "id": "log_only_int",
+                                  "kind": "integral",
+                                  "body": {
+                                    "id": "log_only_body",
+                                    "kind": "paren",
+                                    "body": {
+                                      "id": "log_diff",
+                                      "kind": "row",
+                                      "children": [
+                                        {
+                                          "id": "lf1",
+                                          "kind": "frac",
+                                          "num": {
+                                            "id": "ln1",
+                                            "kind": "sym",
+                                            "tex": "2t-\\sqrt{2}",
+                                            "role": "focus"
+                                          },
+                                          "den": {
+                                            "id": "ld1",
+                                            "kind": "sym",
+                                            "tex": "t^2-\\sqrt{2}t+1"
+                                          }
+                                        },
+                                        {
+                                          "id": "lminus",
+                                          "kind": "sym",
+                                          "tex": "-"
+                                        },
+                                        {
+                                          "id": "lf2",
+                                          "kind": "frac",
+                                          "num": {
+                                            "id": "ln2",
+                                            "kind": "sym",
+                                            "tex": "2t+\\sqrt{2}",
+                                            "role": "focus"
+                                          },
+                                          "den": {
+                                            "id": "ld2",
+                                            "kind": "sym",
+                                            "tex": "t^2+\\sqrt{2}t+1"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "ldt",
+                                  "kind": "sym",
+                                  "tex": "dt"
+                                }
+                              ]
+                            },
+                            "b1": {
+                              "id": "log_focus_split",
+                              "kind": "row",
+                              "children": [
+                                {
+                                  "id": "c_log_only",
+                                  "kind": "sym",
+                                  "tex": "\\frac{1}{2\\sqrt{2}}"
+                                },
+                                {
+                                  "id": "log_res_paren",
+                                  "kind": "paren",
+                                  "body": {
+                                    "id": "log_res_row",
+                                    "kind": "row",
+                                    "children": [
+                                      {
+                                        "id": "log_int_1",
+                                        "kind": "integral",
+                                        "body": {
+                                          "id": "log_int_body_1",
+                                          "kind": "row",
+                                          "children": [
+                                            {
+                                              "id": "lf1",
+                                              "kind": "frac",
+                                              "num": {
+                                                "id": "ln1",
+                                                "kind": "sym",
+                                                "tex": "2t-\\sqrt{2}",
+                                                "role": "focus"
+                                              },
+                                              "den": {
+                                                "id": "ld1",
+                                                "kind": "sym",
+                                                "tex": "t^2-\\sqrt{2}t+1"
+                                              }
+                                            },
+                                            {
+                                              "id": "ldt1",
+                                              "kind": "sym",
+                                              "tex": "dt"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "id": "lminus",
+                                        "kind": "sym",
+                                        "tex": "-"
+                                      },
+                                      {
+                                        "id": "log_int_2",
+                                        "kind": "integral",
+                                        "body": {
+                                          "id": "log_int_body_2",
+                                          "kind": "row",
+                                          "children": [
+                                            {
+                                              "id": "lf2",
+                                              "kind": "frac",
+                                              "num": {
+                                                "id": "ln2",
+                                                "kind": "sym",
+                                                "tex": "2t+\\sqrt{2}",
+                                                "role": "focus"
+                                              },
+                                              "den": {
+                                                "id": "ld2",
+                                                "kind": "sym",
+                                                "tex": "t^2+\\sqrt{2}t+1"
+                                              }
+                                            },
+                                            {
+                                              "id": "ldt2",
+                                              "kind": "sym",
+                                              "tex": "dt"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            "b2": {
+                              "id": "log_focus_end",
+                              "kind": "row",
+                              "children": [
+                                {
+                                  "id": "c_log_only",
+                                  "kind": "sym",
+                                  "tex": "\\frac{1}{2\\sqrt{2}}"
+                                },
+                                {
+                                  "id": "log_res_paren",
+                                  "kind": "paren",
+                                  "body": {
+                                    "id": "log_res_row",
+                                    "kind": "row",
+                                    "children": [
+                                      {
+                                        "id": "lr1",
+                                        "kind": "sym",
+                                        "tex": "\\ln\\vert t^2-\\sqrt{2}t+1\\vert",
+                                        "role": "result"
+                                      },
+                                      {
+                                        "id": "lminus",
+                                        "kind": "sym",
+                                        "tex": "-"
+                                      },
+                                      {
+                                        "id": "lr2",
+                                        "kind": "sym",
+                                        "tex": "\\ln\\vert t^2+\\sqrt{2}t+1\\vert",
+                                        "role": "result"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "steps": [
+                            {
+                              "id": "b1_split_log_difference",
+                              "from": "b0",
+                              "to": "b1",
+                              "badge": "Split Difference",
+                              "note": "Split the integral of the difference into two separate integrals while keeping 1/(2\u221a2) factored outside.",
+                              "callout": "\\int (f - g)\\,dt = \\int f\\,dt - \\int g\\,dt",
+                              "lagRatio": 0.35
+                            },
+                            {
+                              "id": "b2_apply_du_over_u",
+                              "from": "b1",
+                              "to": "b2",
+                              "badge": "Logarithmic Rule",
+                              "note": "Each numerator equals the exact derivative of its denominator, so both integrate directly to ln|u|.",
+                              "callout": "\\int \\frac{u'}{u}\\,dt = \\ln\\vert{}u\\vert{},\\quad u_1 = t^2-\\sqrt{2}t+1,\\; u_2 = t^2+\\sqrt{2}t+1",
+                              "lagRatio": 0.35,
+                              "breakdown": {
+                                "id": "u-sub-logarithmic-integrals-bridge",
+                                "title": "U-Substitution for Logarithmic Integrals",
+                                "subtitle": "Substituting u\u2081 and u\u2082 for the quadratic denominators to integrate 1/u",
+                                "buttonLabel": "Breakdown: U-Substitution",
+                                "states": {
+                                  "b0": {
+                                    "id": "log_focus_split",
+                                    "kind": "row",
+                                    "children": [
+                                      {
+                                        "id": "c_log_only",
+                                        "kind": "sym",
+                                        "tex": "\\frac{1}{2\\sqrt{2}}"
+                                      },
+                                      {
+                                        "id": "log_res_paren",
+                                        "kind": "paren",
+                                        "body": {
+                                          "id": "log_res_row",
+                                          "kind": "row",
+                                          "children": [
+                                            {
+                                              "id": "log_int_1",
+                                              "kind": "integral",
+                                              "body": {
+                                                "id": "log_int_body_1",
+                                                "kind": "row",
+                                                "children": [
+                                                  {
+                                                    "id": "lf1",
+                                                    "kind": "frac",
+                                                    "num": {
+                                                      "id": "ln1",
+                                                      "kind": "sym",
+                                                      "tex": "2t-\\sqrt{2}",
+                                                      "role": "focus"
+                                                    },
+                                                    "den": {
+                                                      "id": "ld1",
+                                                      "kind": "sym",
+                                                      "tex": "t^2-\\sqrt{2}t+1"
+                                                    }
+                                                  },
+                                                  {
+                                                    "id": "ldt1",
+                                                    "kind": "sym",
+                                                    "tex": "dt"
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              "id": "lminus",
+                                              "kind": "sym",
+                                              "tex": "-"
+                                            },
+                                            {
+                                              "id": "log_int_2",
+                                              "kind": "integral",
+                                              "body": {
+                                                "id": "log_int_body_2",
+                                                "kind": "row",
+                                                "children": [
+                                                  {
+                                                    "id": "lf2",
+                                                    "kind": "frac",
+                                                    "num": {
+                                                      "id": "ln2",
+                                                      "kind": "sym",
+                                                      "tex": "2t+\\sqrt{2}",
+                                                      "role": "focus"
+                                                    },
+                                                    "den": {
+                                                      "id": "ld2",
+                                                      "kind": "sym",
+                                                      "tex": "t^2+\\sqrt{2}t+1"
+                                                    }
+                                                  },
+                                                  {
+                                                    "id": "ldt2",
+                                                    "kind": "sym",
+                                                    "tex": "dt"
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "b1": {
+                                    "id": "log_focus_usub",
+                                    "kind": "row",
+                                    "children": [
+                                      {
+                                        "id": "c_log_only",
+                                        "kind": "sym",
+                                        "tex": "\\frac{1}{2\\sqrt{2}}"
+                                      },
+                                      {
+                                        "id": "log_res_paren",
+                                        "kind": "paren",
+                                        "body": {
+                                          "id": "log_res_row",
+                                          "kind": "row",
+                                          "children": [
+                                            {
+                                              "id": "log_int_1",
+                                              "kind": "integral",
+                                              "body": {
+                                                "id": "log_int_body_1",
+                                                "kind": "row",
+                                                "children": [
+                                                  {
+                                                    "id": "lf1",
+                                                    "kind": "frac",
+                                                    "num": {
+                                                      "id": "ln1",
+                                                      "kind": "sym",
+                                                      "tex": "1",
+                                                      "role": "focus"
+                                                    },
+                                                    "den": {
+                                                      "id": "ld1",
+                                                      "kind": "sym",
+                                                      "tex": "u_1"
+                                                    }
+                                                  },
+                                                  {
+                                                    "id": "ldt1",
+                                                    "kind": "sym",
+                                                    "tex": "du_1"
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              "id": "lminus",
+                                              "kind": "sym",
+                                              "tex": "-"
+                                            },
+                                            {
+                                              "id": "log_int_2",
+                                              "kind": "integral",
+                                              "body": {
+                                                "id": "log_int_body_2",
+                                                "kind": "row",
+                                                "children": [
+                                                  {
+                                                    "id": "lf2",
+                                                    "kind": "frac",
+                                                    "num": {
+                                                      "id": "ln2",
+                                                      "kind": "sym",
+                                                      "tex": "1",
+                                                      "role": "focus"
+                                                    },
+                                                    "den": {
+                                                      "id": "ld2",
+                                                      "kind": "sym",
+                                                      "tex": "u_2"
+                                                    }
+                                                  },
+                                                  {
+                                                    "id": "ldt2",
+                                                    "kind": "sym",
+                                                    "tex": "du_2"
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "b2": {
+                                    "id": "log_focus_ln_u",
+                                    "kind": "row",
+                                    "children": [
+                                      {
+                                        "id": "c_log_only",
+                                        "kind": "sym",
+                                        "tex": "\\frac{1}{2\\sqrt{2}}"
+                                      },
+                                      {
+                                        "id": "log_res_paren",
+                                        "kind": "paren",
+                                        "body": {
+                                          "id": "log_res_row",
+                                          "kind": "row",
+                                          "children": [
+                                            {
+                                              "id": "lr1",
+                                              "kind": "sym",
+                                              "tex": "\\ln\\vert u_1\\vert",
+                                              "role": "focus"
+                                            },
+                                            {
+                                              "id": "lminus",
+                                              "kind": "sym",
+                                              "tex": "-"
+                                            },
+                                            {
+                                              "id": "lr2",
+                                              "kind": "sym",
+                                              "tex": "\\ln\\vert u_2\\vert",
+                                              "role": "focus"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "b3": {
+                                    "id": "log_focus_end",
+                                    "kind": "row",
+                                    "children": [
+                                      {
+                                        "id": "c_log_only",
+                                        "kind": "sym",
+                                        "tex": "\\frac{1}{2\\sqrt{2}}"
+                                      },
+                                      {
+                                        "id": "log_res_paren",
+                                        "kind": "paren",
+                                        "body": {
+                                          "id": "log_res_row",
+                                          "kind": "row",
+                                          "children": [
+                                            {
+                                              "id": "lr1",
+                                              "kind": "sym",
+                                              "tex": "\\ln\\vert t^2-\\sqrt{2}t+1\\vert",
+                                              "role": "result"
+                                            },
+                                            {
+                                              "id": "lminus",
+                                              "kind": "sym",
+                                              "tex": "-"
+                                            },
+                                            {
+                                              "id": "lr2",
+                                              "kind": "sym",
+                                              "tex": "\\ln\\vert t^2+\\sqrt{2}t+1\\vert",
+                                              "role": "result"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "steps": [
+                                  {
+                                    "id": "b1_substitute_u1_u2",
+                                    "from": "b0",
+                                    "to": "b1",
+                                    "badge": "U-Substitution",
+                                    "note": "Let each denominator be u\u2081 and u\u2082; their derivatives match the numerators times dt.",
+                                    "callout": "u_1 = t^2-\\sqrt{2}t+1,\\; du_1 = (2t-\\sqrt{2})\\,dt \\quad\\vert\\quad u_2 = t^2+\\sqrt{2}t+1,\\; du_2 = (2t+\\sqrt{2})\\,dt",
+                                    "lagRatio": 0.35
+                                  },
+                                  {
+                                    "id": "b2_integrate_one_over_u",
+                                    "from": "b1",
+                                    "to": "b2",
+                                    "badge": "Integrate 1/u",
+                                    "note": "Apply the standard natural logarithm antiderivative to both 1/u integrals.",
+                                    "callout": "\\int \\frac{1}{u}\\,du = \\ln\\vert u\\vert",
+                                    "lagRatio": 0.35
+                                  },
+                                  {
+                                    "id": "b3_back_substitute",
+                                    "from": "b2",
+                                    "to": "b3",
+                                    "badge": "Back-Substitute",
+                                    "note": "Replace u\u2081 and u\u2082 with the original quadratic expressions in t.",
+                                    "callout": "u_1 = t^2-\\sqrt{2}t+1, \\quad u_2 = t^2+\\sqrt{2}t+1",
+                                    "lagRatio": 0.35
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "b3_rewrite_a2",
+                        "from": "b3_arc_only",
+                        "to": "b3_arc_a2",
+                        "badge": "Arctan Integral Only",
+                        "note": "Focus on the arctan integral alone \u2014 rewrite 1/2 as (1/\u221a2)\u00b2 so a is visible.",
+                        "callout": "\\frac{1}{2} = \\left(\\frac{1}{\\sqrt{2}}\\right)^2 \\;\\Rightarrow\\; a = \\frac{1}{\\sqrt{2}}",
+                        "lagRatio": 0.35
+                      },
+                      {
+                        "id": "b4_apply_arctan_rule",
+                        "from": "b3_arc_a2",
+                        "to": "b4_arc_done",
+                        "badge": "Apply Arctan Rule",
+                        "note": "Integrate each term using 1/a = \u221a2 and add +C.",
+                        "callout": "\\int \\frac{1}{u^2+a^2}\\,du = \\frac{1}{a}\\tan^{-1}\\!\\left(\\frac{u}{a}\\right), \\quad u = t \\pm \\frac{1}{\\sqrt{2}}\\;(du=dt), \\quad a = \\frac{1}{\\sqrt{2}}",
+                        "lagRatio": 0.35
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "b4_simplify_result",
+                  "from": "b3",
+                  "to": "b4",
+                  "badge": "Log & Algebra Simplify",
+                  "note": "Combine the difference of logs into a quotient and simplify the arctan coefficients and arguments.",
+                  "lagRatio": 0.35
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "05_back_substitute",
+      "from": "s4",
+      "to": "s5",
+      "badge": "Back Substitution",
+      "note": "Replace every t with \u221atan x to obtain the final antiderivative.",
+      "lagRatio": 0.5
+    }
+  ]
+}

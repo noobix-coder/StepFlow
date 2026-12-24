@@ -1,0 +1,63 @@
+{
+  "id": "trig-integral-v3__partial_fractions_solve",
+  "deckId": "trig-integral-v3",
+  "title": "Partial Fractions: Solving A, B, and C",
+  "subtitle": "How 1 / [(1 \u2212 u)(1 + u)\u00b2] splits into 1/4, 1/4, and 1/2",
+  "quality": "l",
+  "isBreakdown": true,
+  "poster": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/start.png",
+  "totalSteps": 5,
+  "readyCount": 5,
+  "steps": [
+    {
+      "id": "pf_1_clear",
+      "badge": "Clear Denominators",
+      "note": "Multiply both sides by (1 \u2212 u)(1 + u)\u00b2.",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_1_clear.mp4",
+      "reverseClip": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_1_clear_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_1_clear_end.png",
+      "quiz": null
+    },
+    {
+      "id": "pf_2_u1",
+      "badge": "Plug u = 1",
+      "note": "B and C terms vanish! 1 = 4A gives A = 1/4.",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_2_u1.mp4",
+      "reverseClip": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_2_u1_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_2_u1_end.png",
+      "quiz": null
+    },
+    {
+      "id": "pf_3_um1",
+      "badge": "Plug u = \u22121",
+      "note": "A and B terms vanish! 1 = 2C gives C = 1/2.",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_3_um1.mp4",
+      "reverseClip": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_3_um1_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_3_um1_end.png",
+      "quiz": null
+    },
+    {
+      "id": "pf_4_u0",
+      "badge": "Plug u = 0",
+      "note": "Substitute A = 1/4 and C = 1/2: 1 = 1/4 + B + 1/2 \u2192 B = 1/4.",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_4_u0.mp4",
+      "reverseClip": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_4_u0_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_4_u0_end.png",
+      "quiz": null
+    },
+    {
+      "id": "pf_5_result",
+      "badge": "Substitute Back",
+      "note": "We obtain 1/[4(1\u2212u)] + 1/[4(1+u)] + 1/[2(1+u)\u00b2]!",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_5_result.mp4",
+      "reverseClip": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_5_result_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/breakdowns/partial_fractions_solve/pf_5_result_end.png",
+      "quiz": null
+    }
+  ]
+}

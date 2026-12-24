@@ -1,0 +1,157 @@
+{
+  "id": "trig-integral-v3",
+  "deckId": "trig-integral-v3",
+  "title": "Integrating 2 / (2sin x + sin 2x)",
+  "subtitle": "Definite integral from \u03c0/3 to \u03c0/2 \u2014 double angle, u-sub, and partial fractions",
+  "quality": "l",
+  "isBreakdown": false,
+  "poster": "/clips/trig-integral-v3/start.png",
+  "totalSteps": 11,
+  "readyCount": 11,
+  "steps": [
+    {
+      "id": "01_double_angle",
+      "badge": "Double Angle",
+      "note": "Expand sin(2x) = 2sin(x)cos(x) in the denominator.",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/01_double_angle.mp4",
+      "reverseClip": "/clips/trig-integral-v3/01_double_angle_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/01_double_angle_end.png",
+      "quiz": {
+        "question": "Which identity simplifies sin(2x) in the denominator?",
+        "options": [
+          "2 sin(x) cos(x)",
+          "cos\u00b2(x) \u2212 sin\u00b2(x)",
+          "1 \u2212 2 sin\u00b2(x)"
+        ],
+        "correctIndex": 0,
+        "hint": "Look for a common factor with 2 sin(x)."
+      }
+    },
+    {
+      "id": "02_factor_denom",
+      "badge": "Factor 2sin(x)",
+      "note": "Factor 2sin(x) out of the denominator to spot the common 2.",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/02_factor_denom.mp4",
+      "reverseClip": "/clips/trig-integral-v3/02_factor_denom_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/02_factor_denom_end.png",
+      "quiz": null
+    },
+    {
+      "id": "03_cancel_two",
+      "badge": "Cancel 2",
+      "note": "Cancel 2 in the numerator and denominator.",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/03_cancel_two.mp4",
+      "reverseClip": "/clips/trig-integral-v3/03_cancel_two_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/03_cancel_two_end.png",
+      "quiz": null
+    },
+    {
+      "id": "04_multiply_sin",
+      "badge": "Multiply by sin x / sin x",
+      "note": "Engineer sin(x) dx in the numerator and sin\u00b2(x) below.",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/04_multiply_sin.mp4",
+      "reverseClip": "/clips/trig-integral-v3/04_multiply_sin_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/04_multiply_sin_end.png",
+      "quiz": null
+    },
+    {
+      "id": "05_pythagorean",
+      "badge": "Pythagorean Identity",
+      "note": "Rewrite sin\u00b2(x) = 1 \u2212 cos\u00b2(x) so everything is in terms of cos(x).",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/05_pythagorean.mp4",
+      "reverseClip": "/clips/trig-integral-v3/05_pythagorean_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/05_pythagorean_end.png",
+      "quiz": null
+    },
+    {
+      "id": "06_u_substitution",
+      "badge": "u-Substitution",
+      "note": "Let u = cos(x), du = \u2212sin(x)dx. Limits: \u03c0/3 \u2192 1/2, \u03c0/2 \u2192 0.",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/06_u_substitution.mp4",
+      "reverseClip": "/clips/trig-integral-v3/06_u_substitution_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/06_u_substitution_end.png",
+      "quiz": {
+        "question": "With u = cos(x), what are the new bounds for x from \u03c0/3 to \u03c0/2?",
+        "options": [
+          "u: 1/2 \u2192 0",
+          "u: \u221a3/2 \u2192 1",
+          "u: 0 \u2192 1"
+        ],
+        "correctIndex": 0,
+        "hint": "cos(\u03c0/3) = 1/2 and cos(\u03c0/2) = 0."
+      }
+    },
+    {
+      "id": "07_flip_and_factor",
+      "badge": "Flip Bounds & Factor",
+      "note": "Swap limits 1/2 \u2194 0 to absorb the minus sign, and factor 1 \u2212 u\u00b2 = (1\u2212u)(1+u).",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/07_flip_and_factor.mp4",
+      "reverseClip": "/clips/trig-integral-v3/07_flip_and_factor_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/07_flip_and_factor_end.png",
+      "quiz": null
+    },
+    {
+      "id": "08_partial_fractions",
+      "badge": "Partial Fractions",
+      "note": "Decompose into 1/[4(1\u2212u)] + 1/[4(1+u)] + 1/[2(1+u)\u00b2].",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/08_partial_fractions.mp4",
+      "reverseClip": "/clips/trig-integral-v3/08_partial_fractions_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/08_partial_fractions_end.png",
+      "quiz": {
+        "question": "What form do we use for 1 / [(1 \u2212 u)(1 + u)\u00b2]?",
+        "options": [
+          "A/(1\u2212u) + B/(1+u)",
+          "A/(1\u2212u) + B/(1+u) + C/(1+u)\u00b2",
+          "A/(1\u2212u)\u00b2 + B/(1+u)"
+        ],
+        "correctIndex": 1,
+        "hint": "Repeated linear factor (1 + u)\u00b2 needs both power 1 and power 2 terms."
+      },
+      "breakdown": {
+        "id": "partial_fractions_solve",
+        "title": "Partial Fractions: Solving A, B, and C",
+        "buttonLabel": "Breakdown: partial fractions",
+        "stepCount": 5,
+        "cached": false
+      }
+    },
+    {
+      "id": "09_integrate",
+      "badge": "Integrate",
+      "note": "Integrate term by term and combine logs into (1/4)ln|(1+u)/(1\u2212u)| \u2212 1/[2(1+u)].",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/09_integrate.mp4",
+      "reverseClip": "/clips/trig-integral-v3/09_integrate_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/09_integrate_end.png",
+      "quiz": null
+    },
+    {
+      "id": "10_evaluate_bounds",
+      "badge": "Evaluate Bounds",
+      "note": "At u = 1/2: (1/4)ln 3 \u2212 1/3. At u = 0: 0 \u2212 1/2.",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/10_evaluate_bounds.mp4",
+      "reverseClip": "/clips/trig-integral-v3/10_evaluate_bounds_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/10_evaluate_bounds_end.png",
+      "quiz": null
+    },
+    {
+      "id": "11_final_answer",
+      "badge": "Simplify",
+      "note": "\u22121/3 \u2212 (\u22121/2) = +1/6, giving (1/4)ln 3 + 1/6 \u2248 0.4413!",
+      "ready": true,
+      "clip": "/clips/trig-integral-v3/11_final_answer.mp4",
+      "reverseClip": "/clips/trig-integral-v3/11_final_answer_rev.mp4",
+      "endPoster": "/clips/trig-integral-v3/11_final_answer_end.png",
+      "quiz": null
+    }
+  ]
+}

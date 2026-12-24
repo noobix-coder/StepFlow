@@ -1,0 +1,2416 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StepFlow Math</title>
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
+  <script defer src="./vendor/katex/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #161a24;
+      --surface-2: #1d2232;
+      --surface-hover: #242a3d;
+      --border: #262e42;
+      --text: #edf2f7;
+      --muted: #94a3b8;
+      --accent: #58c4dd;
+      --accent-soft: rgba(88, 196, 221, 0.14);
+      --green: #83c167;
+      --green-soft: rgba(131, 193, 103, 0.14);
+      --amber: #f4d03f;
+      --amber-soft: rgba(244, 208, 63, 0.14);
+      --red: #fc6255;
+      --red-soft: rgba(252, 98, 85, 0.12);
+      --stage-bg: #0f1117;
+      --media-filter: none;
+      --ghost-opacity: 1;
+      --ui-scale: 1;
+      --video-zoom: 1.08;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --surface-hover: #e2e8f0;
+      --border: #d8dee9;
+      --text: #18212f;
+      --muted: #5b677a;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --amber: #b45309;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.1);
+      /* L2 Instant Light-Mode Math Video Filter */
+      --stage-bg: #f7f8fa;
+      --media-filter: invert(0.945) hue-rotate(180deg) contrast(1.06);
+      --ghost-opacity: 1;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text);
+      font-size: calc(14px * var(--ui-scale));
+      display: flex; flex-direction: column;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    /* Header */
+    header {
+      height: 56px; padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      position: sticky; top: 0; z-index: 30;
+    }
+    .hdr-left, .hdr-right { display: flex; align-items: center; gap: 8px; }
+    .logo {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, #58c4dd, #83c167);
+      display: grid; place-items: center; color: #0f1117; font-weight: 800; font-size: 13px;
+    }
+    .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      font-size: calc(12.5px * var(--ui-scale));
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    button:hover:not(:disabled) { background: var(--surface-hover); }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
+    button.icon-btn { width: 34px; height: 34px; padding: 0; font-size: 15px; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; filter: brightness(0.9); }
+    html[data-theme="dark"] button.primary { color: #0b1117; }
+    html[data-theme="dark"] button.primary:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #0b1117; filter: brightness(1.1); }
+    button.green { background: var(--green); border-color: var(--green); color: #fff; }
+    button.green:hover:not(:disabled) { background: var(--green); border-color: var(--green); color: #fff; filter: brightness(0.9); }
+    html[data-theme="dark"] button.green { color: #0b1117; }
+    html[data-theme="dark"] button.green:hover:not(:disabled) { background: var(--green); border-color: var(--green); color: #0b1117; filter: brightness(1.1); }
+    button.amber { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+    button.amber:hover:not(:disabled) { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); filter: brightness(1.12); }
+    html[data-theme="light"] button.amber:hover:not(:disabled) { filter: brightness(0.94); }
+    button.info-soft { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    button.info-soft:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); filter: brightness(1.12); }
+    html[data-theme="light"] button.info-soft:hover:not(:disabled) { filter: brightness(0.94); }
+    button.danger { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+    button.danger:hover:not(:disabled) { border-color: var(--red); background: var(--red-soft); color: var(--red); filter: brightness(1.12); }
+    html[data-theme="light"] button.danger:hover:not(:disabled) { filter: brightness(0.94); }
+    button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    button.active:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); filter: brightness(1.12); }
+    html[data-theme="light"] button.active:hover:not(:disabled) { filter: brightness(0.94); }
+    button.primary, button.green, button.amber, button.info-soft, button.danger, button.active {
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease, filter 140ms ease;
+    }
+
+    /* App Layout */
+    .shell { display: flex; flex: 1; min-height: calc(100vh - 56px); position: relative; }
+
+    /* Collapsible Left Question Sidebar */
+    aside.sidebar {
+      width: 268px; flex-shrink: 0;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      display: flex; flex-direction: column;
+      padding: 12px 10px;
+      gap: 6px;
+      overflow-y: auto;
+    }
+    aside.sidebar.hidden { display: none; }
+    .side-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted);
+      padding: 4px 8px 6px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .q-row {
+      display: flex; align-items: center; gap: 4px;
+      border-radius: 10px; padding: 4px 4px 4px 10px;
+      border: 1px solid transparent; cursor: pointer;
+      position: relative;
+    }
+    .q-row:hover { background: var(--surface-2); }
+    .q-row.active { background: var(--accent-soft); border-color: var(--accent); }
+    .q-title {
+      flex: 1; font-size: calc(13px * var(--ui-scale)); font-weight: 500;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      padding: 4px 0;
+    }
+    .q-row.active .q-title { color: var(--accent); font-weight: 600; }
+    .q-act {
+      width: 26px; height: 26px; padding: 0; border-radius: 7px;
+      border: none; background: transparent; color: var(--muted);
+      font-size: 13px; opacity: 0.65;
+    }
+    .q-row:hover .q-act, .q-row.active .q-act { opacity: 1; }
+    button.q-act:hover:not(:disabled) { background: var(--surface-hover); color: var(--text); }
+    button.q-act.del:hover:not(:disabled) { background: var(--red-soft); color: var(--red); }
+
+    /* Info Popover for Question Details */
+    .detail-card {
+      margin: 4px 6px 6px; padding: 10px 11px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 11.5px; color: var(--muted); line-height: 1.5;
+    }
+    .detail-card strong { color: var(--text); display: block; margin-bottom: 3px; }
+
+    /* Main Workspace */
+    main.workspace {
+      flex: 1; min-width: 0;
+      padding: 16px 20px 28px;
+      display: flex; flex-direction: column; gap: 12px;
+      max-width: 1020px; margin: 0 auto; width: 100%;
+    }
+
+    /* Warning Box */
+    .warn-box {
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      border: 1px solid var(--amber); background: var(--amber-soft); color: var(--amber);
+      border-radius: 12px; padding: 10px 14px; font-size: calc(12.5px * var(--ui-scale));
+    }
+    .warn-box.open { display: flex; flex-wrap: wrap; }
+
+    /* Breadcrumbs (shown only inside sub-steps) */
+    .breadcrumbs {
+      display: none; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-size: calc(12px * var(--ui-scale)); color: var(--muted);
+    }
+    .breadcrumbs.open { display: flex; }
+    button.crumb-btn { border: none; background: transparent; color: var(--accent); padding: 2px 4px; font-weight: 600; }
+    button.crumb-btn:hover:not(:disabled) { text-decoration: underline; background: transparent; color: var(--accent); }
+    .crumb-cur { color: var(--amber); font-weight: 600; }
+    .level-pill {
+      margin-left: auto; font-size: 11px; font-weight: 600; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px;
+    }
+
+    /* Simple Stage Header */
+    .stage-hdr {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .stage-hdr h2 {
+      margin: 0; font-size: calc(20px * var(--ui-scale)); font-weight: 700; letter-spacing: -0.02em;
+    }
+    .step-counter { font-family: ui-monospace, Menlo, monospace; font-size: calc(13px * var(--ui-scale)); color: var(--muted); }
+
+    /* Live Progress Banner */
+    .progress-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+      border-radius: 12px; padding: 9px 14px; font-size: calc(12.5px * var(--ui-scale));
+    }
+    .progress-banner.open { display: flex; flex-wrap: wrap; }
+    .pbar { flex: 1; min-width: 140px; height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .pbar > div { height: 100%; background: var(--accent); width: 0%; transition: width 250ms ease; }
+
+    /* Compact read-only LaTeX Big Picture strip (breakdowns only, collapsed by default) */
+    .bp-panel {
+      display: none; flex-direction: column; gap: 5px;
+      padding: 7px 14px 9px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .bp-panel.open { display: flex; }
+    .bp-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .bp-legend {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-size: 10px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted);
+    }
+    .bp-legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .bp-dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; }
+    .bp-dot.done { background: var(--green); }
+    .bp-dot.active { background: var(--accent); }
+    .bp-dot.pending { background: var(--muted); opacity: 0.48; }
+    .bp-eq-row {
+      display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap;
+      padding: 3px 4px; pointer-events: none; overflow-x: auto;
+      color: var(--text); font-size: 12px;
+    }
+    .bp-eq-row .katex { font-size: 0.92em; }
+    .bp-part {
+      display: inline-flex; align-items: center;
+      padding: 3px 6px; border-radius: 7px; border: 1px solid transparent;
+      transition: background 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+    }
+    .bp-part.done {
+      border-color: var(--green); background: var(--green-soft); color: var(--green);
+    }
+    .bp-part.active {
+      border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+    }
+    .bp-part.pending { opacity: 0.42; }
+    .bp-affix { opacity: 0.72; display: inline-flex; align-items: center; }
+
+    /* Stage Card */
+    .stage-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .stage-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 14px; border-bottom: 1px solid var(--border);
+      background: var(--surface); flex-wrap: wrap;
+    }
+    .stage-top-hint { font-size: 11.5px; color: var(--muted); }
+
+    /* Light/Dark Filtered Media Surface (L2) */
+    .media-surface { --stage-h: calc(clamp(230px, 38vh, 360px) * var(--video-zoom)); background: var(--stage-bg); transition: background 180ms ease; }
+    .ghost-bar {
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 8px 14px 10px;
+      pointer-events: none; user-select: none; overflow: hidden;
+    }
+    .ghost-bar.visible { display: flex; }
+    .ghost-lbl {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 4px;
+    }
+    .ghost-crop {
+      width: 100%; height: 96px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .ghost-crop canvas, .ghost-crop img {
+      max-width: 100%; max-height: 100%;
+      width: auto; height: auto; display: block;
+      opacity: var(--ghost-opacity);
+      filter: var(--media-filter);
+      transition: filter 180ms ease;
+    }
+
+    /* Clear visual divider between Previous Step and Current Step */
+    .stage-divider {
+      display: none; align-items: center; gap: 10px;
+      padding: 4px 16px; min-height: 28px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      pointer-events: none; user-select: none;
+    }
+    .ghost-bar.visible + .stage-divider { display: flex; }
+    .stage-divider::before, .stage-divider::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent));
+      opacity: 0.45;
+    }
+    .stage-divider::after {
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+    .stage-divider span {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 999px; padding: 1px 10px; line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .video-wrap {
+      position: relative; width: 100%; height: var(--stage-h);
+      background: var(--stage-bg); cursor: pointer; overflow: hidden;
+      transition: height 150ms ease;
+    }
+    .video-wrap video, .video-wrap img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      display: block; object-fit: contain; object-position: center center;
+      filter: var(--media-filter);
+      transform: none;
+      transition: filter 180ms ease;
+    }
+    .empty-overlay {
+      position: absolute; inset: 0; display: none; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+      background: var(--stage-bg); color: var(--muted); text-align: center; padding: 20px;
+    }
+    .empty-overlay.open { display: flex; }
+
+    /* Caption + Help Buttons */
+    .caption-bar {
+      border-top: 1px solid var(--border); background: var(--surface);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .caption-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; }
+    .step-badge {
+      font-size: calc(12px * var(--ui-scale)); font-weight: 600;
+      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent);
+      border-radius: 999px; padding: 4px 12px; white-space: nowrap;
+    }
+    .step-badge.rev { color: var(--amber); background: var(--amber-soft); border-color: var(--amber); }
+    .step-note { font-size: calc(13.5px * var(--ui-scale)); color: var(--text); margin: 0; line-height: 1.45; }
+
+    /* Quick Explain & Quiz */
+    .explain-card, .quiz-card {
+      display: none; padding: 14px 16px; border-top: 1px solid var(--border); background: var(--surface-2);
+    }
+    .explain-card.open, .quiz-card.open { display: block; }
+    .explain-rule {
+      display: inline-block; margin: 6px 0; padding: 5px 10px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-family: ui-monospace, Menlo, monospace; font-size: calc(12.5px * var(--ui-scale)); color: var(--accent);
+    }
+    .explain-card ul { margin: 6px 0 0; padding-left: 18px; font-size: calc(13px * var(--ui-scale)); line-height: 1.55; }
+    .quiz-opts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-top: 10px; }
+    .quiz-opt.correct { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+    .quiz-opt.wrong { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+
+    /* Progress Dots */
+    .timeline { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+    .step-dot { height: 10px; width: 10px; border-radius: 999px; border: none; padding: 0; background: var(--border); cursor: pointer; transition: all 150ms ease; }
+    .step-dot.pending { background: transparent; border: 1px dashed var(--muted); cursor: not-allowed; }
+    .step-dot.done { background: var(--green); opacity: 0.78; }
+    .step-dot.ready-future { background: var(--muted); opacity: 0.48; }
+    .step-dot.active { width: 28px; background: var(--accent); }
+
+    /* Controls */
+    .controls {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .btn-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .speed-wrap { position: relative; display: inline-flex; }
+    .speed-popover {
+      display: none; position: absolute; bottom: calc(100% + 8px); right: 0; z-index: 40;
+      width: 232px; padding: 12px 14px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+      flex-direction: column; gap: 8px;
+    }
+    .speed-popover.open { display: flex; }
+    .speed-popover-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: calc(12px * var(--ui-scale)); font-weight: 600;
+    }
+    .speed-popover-val { font-family: ui-monospace, Menlo, monospace; color: var(--accent); }
+    .speed-popover-scale {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; color: var(--muted); font-family: ui-monospace, Menlo, monospace;
+    }
+
+    /* Sibling Breakdowns Dropdown (up to 5 per step) */
+    .bd-wrap { position: relative; display: inline-flex; }
+    .bd-menu {
+      display: none; position: absolute; bottom: calc(100% + 6px); right: 0; z-index: 45;
+      min-width: 260px; max-width: 340px; padding: 6px;
+      border-radius: 12px; background: var(--surface);
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+      flex-direction: column; gap: 4px;
+    }
+    .bd-menu.open { display: flex; }
+    .bd-menu-hdr {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); padding: 4px 8px 2px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .bd-menu-item {
+      width: 100%; justify-content: space-between; text-align: left;
+      padding: 7px 10px; border-radius: 8px;
+      font-size: calc(12px * var(--ui-scale)); font-weight: 600;
+      border: 1px solid transparent; background: transparent; color: var(--text);
+    }
+    button.bd-menu-item:hover:not(:disabled) {
+      background: var(--surface-2); border-color: var(--border); color: var(--text);
+    }
+    .bd-menu-item.add {
+      margin-top: 2px; border-top: 1px solid var(--border); border-radius: 0 0 8px 8px;
+      color: var(--amber); padding-top: 8px;
+    }
+    button.bd-menu-item.add:hover:not(:disabled) {
+      background: var(--amber-soft); color: var(--amber); border-color: transparent;
+    }
+    .bd-cached { color: var(--green); font-size: 11px; flex-shrink: 0; }
+
+    /* Right Collapsible 5-Level Step Tree Panel */
+    aside.tree-panel {
+      width: 286px; flex-shrink: 0;
+      border-left: 1px solid var(--border);
+      background: var(--surface);
+      display: flex; flex-direction: column;
+      padding: 12px 10px; gap: 6px;
+      overflow-y: auto;
+    }
+    aside.tree-panel.hidden { display: none; }
+    .tree-item {
+      display: flex; align-items: center; gap: 4px;
+      padding: 5px 6px; border-radius: 8px;
+      font-size: calc(12.5px * var(--ui-scale));
+      cursor: pointer; border: 1px solid transparent;
+    }
+    .tree-item:hover { background: var(--surface-2); }
+    .tree-item.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .tree-item .caret { width: 18px; text-align: center; color: var(--muted); font-size: 11px; flex-shrink: 0; }
+    .tree-item .lbl { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tree-bd-hdr {
+      display: flex; align-items: center; gap: 4px;
+      font-size: calc(11.5px * var(--ui-scale)); color: var(--amber); font-weight: 600;
+      padding: 3px 6px; border-radius: 7px; cursor: pointer;
+    }
+    .tree-bd-hdr:hover { background: var(--amber-soft); }
+    .tree-children { margin-left: 14px; border-left: 1px solid var(--border); padding-left: 6px; display: flex; flex-direction: column; gap: 2px; }
+    .tree-children.collapsed { display: none; }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 60;
+      background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 620px; max-height: 88vh; overflow: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column;
+    }
+    .modal-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+    }
+    .modal-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+    .setting-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 10px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-lbl { font-weight: 600; font-size: calc(13px * var(--ui-scale)); }
+    .setting-desc { font-size: 11.5px; color: var(--muted); }
+    label { font-size: 12px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px; }
+    input[type="text"], input[type="password"], textarea, select {
+      width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 8px; padding: 9px 11px; font-size: 12.5px; font-family: inherit; outline: none;
+    }
+    textarea { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    .err-box { display: none; border: 1px solid var(--red); background: var(--red-soft); color: var(--red); border-radius: 8px; padding: 8px 11px; font-size: 12px; }
+    .err-box.open { display: block; }
+    .storage-box {
+      border: 1px solid var(--border); background: var(--surface-2); border-radius: 10px;
+      padding: 12px; font-size: 12.5px; display: flex; flex-direction: column; gap: 8px;
+    }
+    pre.json-pre {
+      margin: 0; padding: 12px; max-height: 300px; overflow: auto; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 11px; line-height: 1.5; color: var(--text);
+    }
+    .help-sec { border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; background: var(--surface-2); }
+    .help-sec h4 { margin: 0 0 6px; font-size: 13.5px; }
+    .help-sec p, .help-sec li { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+    .help-sec ol { margin: 4px 0 0; padding-left: 18px; }
+    kbd {
+      display: inline-block; padding: 1px 6px; border-radius: 5px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--text);
+    }
+    .grid2 { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 900px) {
+      aside.sidebar, aside.tree-panel {
+        position: fixed; top: 56px; bottom: 0; z-index: 40; box-shadow: var(--shadow);
+      }
+      aside.sidebar { left: 0; }
+      aside.tree-panel { right: 0; }
+    }
+    @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+
+<style id="stepflow-static-style">
+  /* Read-only public showcase: hide backend-only edit/delete/render buttons */
+  #newQuestionBtn,
+  .q-act.del,
+  #deleteBreakdownBtn,
+  #explainAiBtn,
+  #explainCopyBtn,
+  #explainPasteToggleBtn,
+  #explainPasteBox,
+  .bd-menu-item.add,
+  #startRenderBtn {
+    display: none !important;
+  }
+  .demo-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 2px 8px;
+    margin-left: 4px;
+  }
+</style>
+<script>
+  window.STEPFLOW_STATIC = true;
+  (function () {
+    const STATUS_MAP = {"quadratic-formula-v3|":"./data/decks/quadratic-formula-v3/status/main.json","quadratic-formula-v3|bd-02-simplify-simplify-0d9bc1":"./data/decks/quadratic-formula-v3/status/f8592ab48284.json","quadratic-formula-v3|why_b_over_2a_sq":"./data/decks/quadratic-formula-v3/status/2a5dd3497f5b.json","trig-integral-v3|":"./data/decks/trig-integral-v3/status/main.json","trig-integral-v3|partial_fractions_solve":"./data/decks/trig-integral-v3/status/be0f1ce159d3.json","log-trig-integral-v4|":"./data/decks/log-trig-integral-v4/status/main.json","log-trig-integral-v4|bd-01-rewrite-denom-factor-de-8368e8":"./data/decks/log-trig-integral-v4/status/65c24cb3f497.json","log-trig-integral-v4|verify_v_derivative":"./data/decks/log-trig-integral-v4/status/45e4c34424fd.json","log-trig-integral-v4|find_du_chain_rule":"./data/decks/log-trig-integral-v4/status/b8a7409a0d02.json","log-trig-integral-v4|assemble_ibp_parts":"./data/decks/log-trig-integral-v4/status/3d503af33c6a.json","log-trig-integral-v4|assemble_ibp_parts/ibp-u-du-dv-v-derivation":"./data/decks/log-trig-integral-v4/status/0ac463bbdbbd.json","log-trig-integral-v4|why_two_minus_sq":"./data/decks/log-trig-integral-v4/status/ea38480b3a81.json","integral-square-root-tangent|":"./data/decks/integral-square-root-tangent/status/main.json","integral-square-root-tangent|quartic-partial-fractions":"./data/decks/integral-square-root-tangent/status/e662040c16f5.json","integral-square-root-tangent|complete-square-integration-bridge":"./data/decks/integral-square-root-tangent/status/bfb38e4195ca.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge":"./data/decks/integral-square-root-tangent/status/d585a151929b.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/split-and-group-integrand-bridge":"./data/decks/integral-square-root-tangent/status/6fe2fd78156d.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/integrate-log-and-arctan-bridge":"./data/decks/integral-square-root-tangent/status/5a34dd9c3d99.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/integrate-log-and-arctan-bridge/log-integral-u-sub-bridge":"./data/decks/integral-square-root-tangent/status/554840d78d20.json","integral-square-root-tangent|complete-square-integration-bridge/partial-fractions-to-integration-bridge/integrate-log-and-arctan-bridge/log-integral-u-sub-bridge/u-sub-logarithmic-integrals-bridge":"./data/decks/integral-square-root-tangent/status/381756f21eed.json","u-integrate-ln-x-2x-x-2-with-a7722a|":"./data/decks/u-integrate-ln-x-2x-x-2-with-a7722a/status/main.json","u-integrate-ln-x-2x-x-2-with-a7722a|ibp-lnx-over-x2":"./data/decks/u-integrate-ln-x-2x-x-2-with-a7722a/status/62e6216f6389.json","u-integrate-ln-x-2x-x-2-with-a7722a|ibp-lnx-over-x2/rewrite-lnx-over-x2-for-ibp":"./data/decks/u-integrate-ln-x-2x-x-2-with-a7722a/status/c7236059df35.json","int-1-over-1-plus-lnx|":"./data/decks/int-1-over-1-plus-lnx/status/main.json"};
+    const origFetch = window.fetch.bind(window);
+
+    function jsonResp(obj, status = 200) {
+      return new Response(JSON.stringify(obj), {
+        status,
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      });
+    }
+
+    window.fetch = function (input, init) {
+      const rawUrl = typeof input === 'string' ? input : (input && input.url) || '';
+      const method = ((init && init.method) || (typeof input !== 'string' && input && input.method) || 'GET').toUpperCase();
+      let u;
+      try {
+        u = new URL(rawUrl, window.location.origin);
+      } catch {
+        return origFetch(input, init);
+      }
+
+      const p = u.pathname;
+      if (p.startsWith('/clips/')) {
+        return origFetch('.' + p + u.search, init);
+      }
+      if (!p.startsWith('/api/')) {
+        return origFetch(input, init);
+      }
+      if (method !== 'GET') {
+        return Promise.resolve(jsonResp({ error: 'Public showcase is read-only. Run StepFlow locally to add or edit questions.' }, 403));
+      }
+      if (p === '/api/config') return origFetch('./data/config.json', init);
+      if (p === '/api/cache') return origFetch('./data/cache.json', init);
+      if (p === '/api/decks') return origFetch('./data/decks.json', init);
+
+      let m = p.match(/^\/api\/decks\/([^/]+)\/tree$/);
+      if (m) return origFetch(`./data/decks/${m[1]}/tree.json`, init);
+
+      m = p.match(/^\/api\/decks\/([^/]+)\/source$/);
+      if (m) return origFetch(`./data/decks/${m[1]}/source.json`, init);
+
+      m = p.match(/^\/api\/decks\/([^/]+)\/status$/);
+      if (m) {
+        const did = m[1];
+        const pathVal = decodeURIComponent(u.searchParams.get('path') || '');
+        const key = `${did}|${pathVal}`;
+        const target = STATUS_MAP[key];
+        if (target) return origFetch(target, init);
+        return Promise.resolve(jsonResp({ deckId: did, path: pathVal ? pathVal.split('/') : [], job: null, manifest: null }));
+      }
+
+      return Promise.resolve(jsonResp({ error: 'Unavailable in static mode.' }, 404));
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const brand = document.querySelector('.hdr-left');
+      if (brand && !brand.querySelector('.demo-pill')) {
+        const pill = document.createElement('span');
+        pill.className = 'demo-pill';
+        pill.textContent = 'Public Demo';
+        brand.appendChild(pill);
+      }
+      // Hide "+ Show Smaller Steps" button on steps that have no pre-rendered breakdowns
+      const hideEmptyBreakdownBtn = () => {
+        const btn = document.getElementById('breakdownBtn');
+        const wrap = document.getElementById('bdWrap');
+        if (btn && wrap && btn.textContent.trim().startsWith('+ Show Smaller Steps')) {
+          wrap.style.display = 'none';
+        }
+      };
+      const obs = new MutationObserver(hideEmptyBreakdownBtn);
+      obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+      hideEmptyBreakdownBtn();
+    });
+  })();
+</script>
+
+</head>
+<body>
+  <header>
+    <div class="hdr-left">
+      <button id="toggleSidebarBtn" type="button" class="icon-btn" title="Questions menu">☰</button>
+      <div class="logo">S</div>
+      <span class="brand-name">StepFlow</span>
+    </div>
+    <div class="hdr-right">
+      <button id="newQuestionBtn" type="button" class="green">+ New Question</button>
+      <button id="toggleTreeBtn" type="button" title="Show or hide step outline tree">Step Tree</button>
+      <button id="helpBtn" type="button" class="icon-btn" title="Help guide">?</button>
+      <button id="settingsBtn" type="button" class="icon-btn" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- Left Collapsible Question Menu Bar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="side-title">
+        <span>Questions</span>
+        <span id="qCountBadge">0</span>
+      </div>
+      <div id="questionList"></div>
+    </aside>
+
+    <!-- Main Focused Stage -->
+    <main class="workspace">
+      <!-- Resource Safety Warning Box -->
+      <div class="warn-box" id="warnBox">
+        <span id="warnText">Storage limit exceeded. Consider deleting older questions or breakdowns.</span>
+        <div class="btn-row">
+          <button id="warnSettingsBtn" type="button" style="padding:4px 10px;font-size:11.5px;">Settings</button>
+          <button id="warnDismissBtn" type="button" style="padding:4px 8px;font-size:11.5px;">Dismiss</button>
+        </div>
+      </div>
+
+      <!-- Breadcrumb trail (shown only when inside extra sub-steps) -->
+      <div class="breadcrumbs" id="breadcrumbs"></div>
+
+      <!-- Clean Simple Header -->
+      <div class="stage-hdr">
+        <h2 id="deckTitle">Loading…</h2>
+        <span class="step-counter" id="counter">0 / 0</span>
+      </div>
+
+      <!-- Live Render Progress Banner -->
+      <div class="progress-banner" id="progressBanner">
+        <span id="progressText">Preparing…</span>
+        <div class="pbar"><div id="progressFill"></div></div>
+      </div>
+
+      <!-- Stage Card -->
+      <div class="stage-card">
+        <div class="stage-top">
+          <span class="stage-top-hint">Click the equation or press Space for next step</span>
+          <div class="btn-row">
+            <button id="bigPicBtn" type="button" style="display:none;padding:4px 10px;font-size:11.5px;">Big Picture</button>
+            <button id="ghostBtn" type="button" class="active" style="padding:4px 10px;font-size:11.5px;">Previous Step</button>
+            <button id="quizBtn" type="button" class="amber" style="padding:4px 10px;font-size:11.5px;">Quiz</button>
+            <button id="deleteBreakdownBtn" type="button" class="danger" style="display:none;padding:4px 10px;font-size:11.5px;">Delete Breakdown</button>
+          </div>
+        </div>
+
+        <!-- Compact read-only LaTeX Big Picture strip (collapsed by default, breakdowns only) -->
+        <div class="bp-panel" id="bpPanel">
+          <div class="bp-hdr">
+            <span>Big Picture</span>
+            <div class="bp-legend">
+              <span><i class="bp-dot done"></i> Done</span>
+              <span><i class="bp-dot active"></i> In progress</span>
+              <span><i class="bp-dot pending"></i> Up next</span>
+              <button id="bpCloseBtn" type="button" style="padding:1px 6px;font-size:10.5px;margin-left:4px;">✕</button>
+            </div>
+          </div>
+          <div class="bp-eq-row" id="bpParentEq"></div>
+        </div>
+
+        <div class="media-surface">
+          <div class="ghost-bar" id="ghostBar">
+            <span class="ghost-lbl">Previous Step</span>
+            <div class="ghost-crop">
+              <canvas id="ghostCanvas"></canvas>
+              <img id="ghostImg" alt="" style="display:none;" />
+            </div>
+          </div>
+
+          <div class="stage-divider" aria-hidden="true"><span>↓ Current Step</span></div>
+
+          <div class="video-wrap" id="stage" title="Click for next step">
+            <img id="posterImg" alt="Math step" style="visibility:hidden;" />
+            <video id="clipVideo" playsinline preload="auto" style="visibility:hidden;"></video>
+            <div class="empty-overlay" id="emptyOverlay">
+              <div id="emptyMsg">Not rendered yet.</div>
+              <div id="overlayProgWrap" style="display:none;width:min(360px,80%);">
+                <div class="pbar" style="width:100%;height:8px;"><div id="overlayProgFill"></div></div>
+                <div id="overlayProgPct" style="margin-top:6px;font-family:monospace;font-size:11.5px;color:var(--accent);">0%</div>
+              </div>
+              <button id="startRenderBtn" class="primary" type="button">Render Steps</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Card -->
+        <div class="quiz-card" id="quizCard">
+          <div class="btn-row" style="justify-content:space-between;">
+            <span style="font-size:11.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--amber);">Quick Check</span>
+            <div class="btn-row">
+              <button id="quizHintBtn" type="button" style="padding:3px 8px;font-size:11.5px;">Hint</button>
+              <button id="quizSkipBtn" type="button" style="padding:3px 8px;font-size:11.5px;">Skip →</button>
+            </div>
+          </div>
+          <p id="quizQ" style="margin:8px 0 0;"></p>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <p id="quizHintText" style="display:none;margin:8px 0 0;font-size:12px;color:var(--amber);"></p>
+        </div>
+
+        <!-- Caption + Explain + Show Smaller Steps -->
+        <div class="caption-bar">
+          <div class="caption-left">
+            <span class="step-badge" id="stepBadge">Start</span>
+            <p class="step-note" id="stepNote">Click Next Step to begin.</p>
+          </div>
+          <div class="btn-row">
+            <button id="explainBtn" type="button" class="info-soft" style="display:none;">💡 Explain</button>
+            <div class="bd-wrap" id="bdWrap" style="display:none;">
+              <button id="breakdownBtn" type="button" class="amber">+ Show Smaller Steps</button>
+              <div class="bd-menu" id="bdMenu"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Quick Explain Panel -->
+        <div class="explain-card" id="explainCard">
+          <div class="btn-row" style="justify-content:space-between;">
+            <span style="font-size:11.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);">Explanation</span>
+            <div class="btn-row">
+              <button id="explainCopyBtn" type="button" style="padding:3px 8px;font-size:11.5px;">Copy Prompt</button>
+              <button id="explainPasteToggleBtn" type="button" style="padding:3px 8px;font-size:11.5px;">Paste Reply</button>
+              <button id="explainAiBtn" type="button" class="info-soft" style="padding:3px 8px;font-size:11.5px;">Ask AI</button>
+              <button id="explainCloseBtn" type="button" style="padding:3px 8px;font-size:11.5px;">✕</button>
+            </div>
+          </div>
+          <p id="explainSummary" style="margin:8px 0 0;"></p>
+          <div id="explainFormula" class="explain-rule" style="display:none;"></div>
+          <ul id="explainBullets"></ul>
+          <div id="explainPasteBox" style="display:none;margin-top:10px;gap:6px;flex-direction:column;">
+            <textarea id="explainJsonInput" rows="4" placeholder='Paste {"summary":"...","bullets":[...],"ruleFormula":"..."} here'></textarea>
+            <div class="btn-row" style="justify-content:flex-end;">
+              <button id="explainSaveJsonBtn" type="button" class="green" style="padding:4px 10px;font-size:11.5px;">Save Explanation</button>
+            </div>
+          </div>
+          <p id="explainErr" style="display:none;margin:6px 0 0;font-size:11.5px;color:var(--red);"></p>
+        </div>
+      </div>
+
+      <!-- Step Dots -->
+      <div class="timeline" id="timeline"></div>
+
+      <!-- Transport Controls -->
+      <div class="controls">
+        <div class="btn-row">
+          <button id="prevBtn" type="button">← Back</button>
+          <button id="replayBtn" type="button">↻ Replay</button>
+          <button id="autoBtn" type="button">▶ Auto</button>
+          <button id="nextBtn" class="primary" type="button">Next Step →</button>
+        </div>
+        <div class="speed-wrap" id="speedWrap">
+          <button id="speedMenuBtn" type="button">Change Speed · <span id="speedBtnVal" style="font-family:ui-monospace,Menlo,monospace;">1×</span></button>
+          <div class="speed-popover" id="speedPopover">
+            <div class="speed-popover-hdr">
+              <span>Playback Speed</span>
+              <span class="speed-popover-val" id="speedPopVal">1×</span>
+            </div>
+            <input id="speedSlider" type="range" min="0.5" max="2" step="0.05" value="1" />
+            <div class="speed-popover-scale">
+              <span>0.5×</span>
+              <button id="speedResetBtn" type="button" style="padding:2px 8px;font-size:11px;">Default</button>
+              <span>2×</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Collapsible 5-Level Breakdown Step Tree -->
+    <aside class="tree-panel" id="treePanel">
+      <div class="side-title">
+        <span>Step Outline</span>
+        <span id="treeDepthLbl" style="font-weight:500;">Max 5 levels</span>
+      </div>
+      <div id="treeRoot"></div>
+    </aside>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-hdr">
+        <strong style="font-size:15px;">Settings</strong>
+        <button id="closeSettingsBtn" type="button" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div>
+            <div class="setting-lbl">Appearance</div>
+            <div class="setting-desc">Switch both the app and math videos between Dark and Light mode instantly</div>
+          </div>
+          <div class="btn-row">
+            <button id="themeDarkBtn" type="button" class="active">Dark</button>
+            <button id="themeLightBtn" type="button">Light</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div style="flex:1;">
+            <div class="setting-lbl">Text &amp; Equation Size: <span id="sizeReadout">110%</span></div>
+            <div class="setting-desc">Adjusts interface text, captions, and math clip zoom immediately</div>
+          </div>
+          <input id="sizeSlider" type="range" min="90" max="135" step="5" value="110" style="width:170px;" />
+        </div>
+
+        <div class="setting-row">
+          <div style="flex:1;">
+            <div class="setting-lbl">Default Playback Speed: <span id="defaultSpeedReadout">1×</span></div>
+            <div class="setting-desc">Starting animation speed for every step (0.5× to 2×)</div>
+          </div>
+          <input id="defaultSpeedSlider" type="range" min="0.5" max="2" step="0.05" value="1" style="width:170px;" />
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-lbl">Max Sub-step Levels</div>
+            <div class="setting-desc">Limits how deeply steps can be broken down (1 to 5)</div>
+          </div>
+          <select id="maxDepthSel" style="width:110px;">
+            <option value="1">1 level</option>
+            <option value="2">2 levels</option>
+            <option value="3">3 levels</option>
+            <option value="4">4 levels</option>
+            <option value="5" selected>5 levels</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-lbl">Storage Warning Limit</div>
+            <div class="setting-desc">Show a warning box when saved videos exceed this size</div>
+          </div>
+          <select id="warnLimitSel" style="width:110px;">
+            <option value="1">1 MB (test)</option>
+            <option value="10">10 MB</option>
+            <option value="25">25 MB</option>
+            <option value="50" selected>50 MB</option>
+            <option value="100">100 MB</option>
+            <option value="200">200 MB</option>
+          </select>
+        </div>
+
+        <div class="storage-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Storage &amp; Cache</strong>
+            <span id="storagePctLbl" style="font-size:11.5px;color:var(--muted);">—</span>
+          </div>
+          <div id="storageStats" style="color:var(--text);">Loading…</div>
+          <div class="pbar"><div id="storageBarFill"></div></div>
+          <div class="setting-desc">Deleting a question removes its video clips while keeping cached symbols so future questions render faster.</div>
+        </div>
+
+        <div class="setting-row" style="border-bottom:none;">
+          <div>
+            <div class="setting-lbl">Advanced: Question Data (JSON)</div>
+            <div class="setting-desc">Inspect the raw structure behind the current question</div>
+          </div>
+          <button id="viewJsonBtn" type="button">{ } View JSON</button>
+        </div>
+        <pre class="json-pre" id="jsonPre" style="display:none;"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Guide Modal -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal">
+      <div class="modal-hdr">
+        <strong style="font-size:15px;">Quick Help Guide</strong>
+        <button id="closeHelpBtn" type="button" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-sec">
+          <h4>1. Add a New Question</h4>
+          <ol>
+            <li>Click <strong>+ New Question</strong> in the top bar.</li>
+            <li><strong>With an API key:</strong> Type any math problem and click <strong>Create &amp; Animate</strong>.</li>
+            <li><strong>Free (no API key):</strong> Switch to <strong>Paste Reply / Copy Prompt</strong>, click <strong>Copy Prompt</strong>, send it to ChatGPT/Gemini/Claude, paste the JSON reply back in, and click <strong>Create &amp; Animate</strong>.</li>
+          </ol>
+        </div>
+        <div class="help-sec">
+          <h4>2. Get a Quick Explanation</h4>
+          <ol>
+            <li>On any step, click <strong>💡 Explain</strong>.</li>
+            <li>Click <strong>Ask AI</strong> for an instant explanation, or <strong>Copy Prompt</strong> → ask any AI chat → click <strong>Paste Reply</strong> → <strong>Save Explanation</strong>.</li>
+          </ol>
+        </div>
+        <div class="help-sec">
+          <h4>3. Add Smaller Steps (up to 5 levels)</h4>
+          <ol>
+            <li>If a jump feels too big, click <strong>+ Show Smaller Steps</strong> on that step.</li>
+            <li>Use <strong>Ask AI</strong> or <strong>Copy Prompt / Paste Reply</strong> to generate bridging sub-steps.</li>
+            <li>Open the <strong>Step Tree</strong> panel on the right to see and jump to any step or sub-step across all 5 levels.</li>
+          </ol>
+        </div>
+        <div class="help-sec">
+          <h4>4. Deleting &amp; Storage</h4>
+          <p>Click the <strong>🗑</strong> icon next to any question in the left menu (or any breakdown in the Step Tree) to free space. You can view total usage and change the warning limit inside <strong>⚙ Settings</strong>.</p>
+        </div>
+        <div class="help-sec">
+          <h4>5. Keyboard Shortcuts</h4>
+          <p><kbd>Space</kbd> / <kbd>→</kbd> Next step &nbsp;·&nbsp; <kbd>←</kbd> Go back (reverse animation) &nbsp;·&nbsp; <kbd>R</kbd> Replay current step</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-hdr">
+        <strong id="confirmTitle" style="font-size:15px;">Delete Question?</strong>
+        <button id="closeConfirmBtn" type="button" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMsg" style="margin:0;color:var(--muted);line-height:1.5;"></p>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button id="cancelConfirmBtn" type="button">Cancel</button>
+          <button id="doConfirmBtn" type="button" class="danger">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Question / Show Smaller Steps Modal -->
+  <div class="modal-backdrop" id="inputModal">
+    <div class="modal">
+      <div class="modal-hdr">
+        <strong id="inputModalTitle" style="font-size:15px;">New Question</strong>
+        <button id="closeInputBtn" type="button" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="inputModalSub" class="sub" style="display:none;color:var(--accent);"></p>
+        <div>
+          <label for="qInput" id="qInputLbl">Math question</label>
+          <textarea id="qInput" rows="2" placeholder="e.g. Integrate (ln x + 2x)/x^2 from e^-1 to 1"></textarea>
+        </div>
+        <div class="btn-row">
+          <button id="tabAiBtn" type="button" class="active">Ask AI (API)</button>
+          <button id="tabJsonBtn" type="button">Paste Reply / Copy Prompt</button>
+        </div>
+
+        <div id="aiPanel" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="grid2">
+            <div>
+              <label for="providerSel">AI Service</label>
+              <select id="providerSel">
+                <option value="gemini">Gemini (gemini-3.5-flash-lite)</option>
+                <option value="openai">OpenAI-compatible (gpt-4o-mini)</option>
+              </select>
+            </div>
+            <div>
+              <label for="apiKeyInput" id="apiKeyLbl">API Key (never saved to disk)</label>
+              <input id="apiKeyInput" type="password" placeholder="Optional if env var is set" />
+            </div>
+          </div>
+        </div>
+
+        <div id="jsonPanel" style="display:none;flex-direction:column;gap:10px;">
+          <div class="btn-row" style="justify-content:space-between;">
+            <span class="sub">Copy the prompt, send it to any AI, then paste the JSON reply:</span>
+            <button id="copyPromptBtn" type="button">Copy Prompt</button>
+          </div>
+          <div>
+            <label for="jsonInput">JSON Reply</label>
+            <textarea id="jsonInput" rows="9" placeholder='{"id":"...","title":"...","states":{...},"steps":[...]}'></textarea>
+          </div>
+        </div>
+
+        <div class="err-box" id="modalErr"></div>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button id="cancelInputBtn" type="button">Cancel</button>
+          <button id="submitInputBtn" type="button" class="green">Create &amp; Animate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LS_KEY = 'stepflow_v7_prefs';
+    const defaultPrefs = {
+      theme: 'dark',
+      sizePct: 110,
+      defaultSpeed: 1,
+      maxDepth: 5,
+      warnLimitMB: 50,
+      showGhost: true,
+      quizMode: true,
+      sidebarOpen: window.innerWidth > 900,
+      treeOpen: window.innerWidth > 1180,
+    };
+    let prefs = { ...defaultPrefs, ...(JSON.parse(localStorage.getItem(LS_KEY) || '{}')) };
+    const savePrefs = () => localStorage.setItem(LS_KEY, JSON.stringify(prefs));
+
+    const el = (id) => document.getElementById(id);
+    const sidebar = el('sidebar'), treePanel = el('treePanel');
+    const video = el('clipVideo'), posterImg = el('posterImg');
+    const ghostBar = el('ghostBar'), ghostCanvas = el('ghostCanvas'), ghostImg = el('ghostImg');
+    const emptyOverlay = el('emptyOverlay'), emptyMsg = el('emptyMsg');
+    const overlayProgWrap = el('overlayProgWrap'), overlayProgFill = el('overlayProgFill'), overlayProgPct = el('overlayProgPct');
+    const startRenderBtn = el('startRenderBtn');
+    const progressBanner = el('progressBanner'), progressText = el('progressText'), progressFill = el('progressFill');
+    const badgeEl = el('stepBadge'), noteEl = el('stepNote'), counterEl = el('counter');
+    const timelineEl = el('timeline'), prevBtn = el('prevBtn'), nextBtn = el('nextBtn'), replayBtn = el('replayBtn'), autoBtn = el('autoBtn');
+    const ghostBtn = el('ghostBtn'), quizBtn = el('quizBtn'), explainBtn = el('explainBtn'), bdWrap = el('bdWrap'), breakdownBtn = el('breakdownBtn'), bdMenu = el('bdMenu'), deleteBreakdownBtn = el('deleteBreakdownBtn');
+    const bigPicBtn = el('bigPicBtn'), bpPanel = el('bpPanel'), bpParentEq = el('bpParentEq');
+    const breadcrumbsEl = el('breadcrumbs'), warnBox = el('warnBox'), warnText = el('warnText');
+    const explainCard = el('explainCard'), explainSummary = el('explainSummary'), explainFormula = el('explainFormula'), explainBullets = el('explainBullets'), explainErr = el('explainErr');
+    const quizCard = el('quizCard'), quizQ = el('quizQ'), quizOpts = el('quizOpts'), quizHintText = el('quizHintText');
+
+    let decks = [], currentDeckId = null, navStack = [{ path: [], label: 'Solution', savedIndex: 0 }];
+    let expandedInfoId = null, manifest = null, outlineTree = null, stateIndex = 0;
+    let collapsedTreeNodes = new Set(), bigPicOpen = false;
+    let pendingQuizStep = null, autoPlay = false, playbackRate = Number(prefs.defaultSpeed) || 1, playToken = 0, pollTimer = null;
+    let warnDismissed = false, lastCache = null, serverConfig = { hasGeminiEnvKey: false, hasOpenAIEnvKey: false, maxBreakdownDepth: 5, maxSiblingBreakdowns: 5 };
+    let modalMode = 'deck', modalTab = 'ai', modalTargetStepId = null;
+    let confirmAction = null;
+
+    const currentScope = () => navStack[navStack.length - 1];
+    const currentPath = () => currentScope().path;
+    const pathParam = (p) => encodeURIComponent((p || []).join('/'));
+    const cleanTitle = (t) => String(t || '')
+      .replace(' (reactive-manim)', '')
+      .replace(/\\(ln|sin|cos|tan|cot|sec|csc|log|exp)\b/g, '$1')
+      .replace(/\^2/g, '²').replace(/\^3/g, '³').trim();
+
+    const fmtSpeed = (r) => `${Number(Number(r).toFixed(2))}×`;
+
+    function setPlaybackSpeed(r) {
+      const clamped = Math.max(0.5, Math.min(2, Math.round(Number(r) * 20) / 20));
+      playbackRate = clamped;
+      video.playbackRate = clamped;
+      const txt = fmtSpeed(clamped);
+      el('speedBtnVal').textContent = txt;
+      el('speedPopVal').textContent = txt;
+      el('speedSlider').value = String(clamped);
+    }
+
+    function applyPrefs() {
+      document.documentElement.setAttribute('data-theme', prefs.theme);
+      el('themeDarkBtn').classList.toggle('active', prefs.theme === 'dark');
+      el('themeLightBtn').classList.toggle('active', prefs.theme === 'light');
+      const uiScale = 0.9 + ((prefs.sizePct - 90) / 45) * 0.22;
+      const vidZoom = prefs.sizePct / 100;
+      document.documentElement.style.setProperty('--ui-scale', uiScale.toFixed(3));
+      document.documentElement.style.setProperty('--video-zoom', vidZoom.toFixed(3));
+      el('sizeSlider').value = prefs.sizePct;
+      el('sizeReadout').textContent = `${prefs.sizePct}%`;
+      const defSpd = Math.max(0.5, Math.min(2, Number(prefs.defaultSpeed) || 1));
+      prefs.defaultSpeed = defSpd;
+      el('defaultSpeedSlider').value = String(defSpd);
+      el('defaultSpeedReadout').textContent = fmtSpeed(defSpd);
+      el('maxDepthSel').value = String(prefs.maxDepth);
+      el('warnLimitSel').value = String(prefs.warnLimitMB);
+      el('treeDepthLbl').textContent = `Max ${prefs.maxDepth} level${prefs.maxDepth > 1 ? 's' : ''}`;
+      ghostBtn.classList.toggle('active', prefs.showGhost);
+      quizBtn.classList.toggle('amber', prefs.quizMode);
+      sidebar.classList.toggle('hidden', !prefs.sidebarOpen);
+      treePanel.classList.toggle('hidden', !prefs.treeOpen);
+      el('toggleTreeBtn').classList.toggle('active', prefs.treeOpen);
+      checkStorageWarning();
+    }
+
+    function checkStorageWarning() {
+      if (!lastCache) return;
+      const over = lastCache.clipsMB >= prefs.warnLimitMB;
+      if (over && !warnDismissed) {
+        warnText.textContent = `Saved videos are using ${lastCache.clipsMB} MB (limit: ${prefs.warnLimitMB} MB). Consider deleting older questions or breakdowns.`;
+        warnBox.classList.add('open');
+      } else {
+        warnBox.classList.remove('open');
+      }
+      const pct = Math.min(100, Math.round((lastCache.clipsMB / Math.max(1, prefs.warnLimitMB)) * 100));
+      el('storageBarFill').style.width = `${pct}%`;
+      el('storageBarFill').style.background = over ? 'var(--red)' : pct > 75 ? 'var(--amber)' : 'var(--accent)';
+      el('storagePctLbl').textContent = `${pct}% of ${prefs.warnLimitMB} MB limit`;
+    }
+
+    async function refreshCacheInfo() {
+      try {
+        lastCache = await (await fetch('/api/cache')).json();
+        const qW = lastCache.deckCount === 1 ? 'question' : 'questions';
+        const bW = lastCache.breakdownCount === 1 ? 'breakdown' : 'breakdowns';
+        el('storageStats').textContent = `${lastCache.deckCount} ${qW} • ${lastCache.breakdownCount} ${bW} • ${lastCache.clipsMB} MB used • ${lastCache.cachedSvgs} cached symbols`;
+        checkStorageWarning();
+      } catch {}
+    }
+
+    function renderQuestionSidebar() {
+      const box = el('questionList');
+      box.innerHTML = '';
+      el('qCountBadge').textContent = decks.length;
+      if (!decks.length) {
+        box.innerHTML = '<div style="padding:12px;color:var(--muted);font-size:12.5px;">No questions yet. Click <strong>+ New Question</strong> to add one.</div>';
+        return;
+      }
+      decks.forEach((d) => {
+        const row = document.createElement('div');
+        row.className = 'q-row' + (d.id === currentDeckId ? ' active' : '');
+        row.title = d.subtitle ? `${d.title}\n${d.subtitle}\n${d.totalSteps} steps • ${d.sizeMB} MB` : d.title;
+
+        const title = document.createElement('div');
+        title.className = 'q-title';
+        title.textContent = d.title;
+        title.onclick = () => openDeck(d.id);
+
+        const infoBtn = document.createElement('button');
+        infoBtn.type = 'button';
+        infoBtn.className = 'q-act';
+        infoBtn.title = 'Details';
+        infoBtn.textContent = 'ⓘ';
+        infoBtn.onclick = (e) => {
+          e.stopPropagation();
+          expandedInfoId = expandedInfoId === d.id ? null : d.id;
+          renderQuestionSidebar();
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'q-act del';
+        delBtn.title = 'Delete Question';
+        delBtn.textContent = '🗑';
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          askConfirm(
+            'Delete Question?',
+            `Remove "${d.title}" and its ${d.breakdownCount} breakdown(s) (${d.sizeMB} MB)? Cached math symbols are kept for faster future renders.`,
+            async () => {
+              await fetch(`/api/decks/${d.id}`, { method: 'DELETE' });
+              if (expandedInfoId === d.id) expandedInfoId = null;
+              await refreshDeckList();
+              await refreshCacheInfo();
+              if (currentDeckId === d.id) {
+                currentDeckId = null;
+                if (decks.length) await openDeck(decks[0].id);
+                else showNoQuestionsState();
+              }
+            }
+          );
+        };
+
+        row.append(title, infoBtn, delBtn);
+        box.appendChild(row);
+
+        if (expandedInfoId === d.id) {
+          const card = document.createElement('div');
+          card.className = 'detail-card';
+          card.innerHTML = `<strong>${d.title}</strong>${d.subtitle ? `<div>${d.subtitle}</div>` : ''}<div style="margin-top:4px;">${d.totalSteps} steps • ${d.breakdownCount} breakdown(s) • ${d.sizeMB} MB</div>`;
+          box.appendChild(card);
+        }
+      });
+    }
+
+    function showNoQuestionsState() {
+      manifest = null; outlineTree = null;
+      el('deckTitle').textContent = 'No Questions Yet';
+      counterEl.textContent = '0 / 0';
+      video.pause(); video.style.visibility = 'hidden'; posterImg.style.visibility = 'hidden';
+      ghostBar.classList.remove('visible');
+      emptyOverlay.classList.add('open');
+      emptyMsg.textContent = 'Click "+ New Question" in the top bar to create your first animation.';
+      startRenderBtn.style.display = 'none';
+      el('treeRoot').innerHTML = '';
+      timelineEl.innerHTML = '';
+    }
+
+    async function refreshDeckList() {
+      decks = await (await fetch('/api/decks')).json();
+      renderQuestionSidebar();
+    }
+
+    async function refreshOutlineTree() {
+      if (!currentDeckId) return;
+      try {
+        const res = await fetch(`/api/decks/${currentDeckId}/tree`);
+        if (res.ok) {
+          outlineTree = await res.json();
+          renderOutlineTree();
+        }
+      } catch {}
+    }
+
+    function renderOutlineTree() {
+      const root = el('treeRoot');
+      root.innerHTML = '';
+      if (!outlineTree || !outlineTree.steps.length) return;
+      const curPathStr = currentPath().join('/');
+
+      function renderSteps(steps, container) {
+        steps.forEach((st) => {
+          const isCur = st.path.join('/') === curPathStr && stateIndex === st.stepIndex;
+          const item = document.createElement('div');
+          item.className = 'tree-item' + (isCur ? ' active' : '');
+          const bds = Array.isArray(st.breakdowns) && st.breakdowns.length
+            ? st.breakdowns
+            : (st.breakdown ? [st.breakdown] : []);
+          const nodeKey = `${st.path.join('/')}:${st.id}`;
+          const isCollapsed = collapsedTreeNodes.has(nodeKey);
+
+          const caret = document.createElement('span');
+          caret.className = 'caret';
+          caret.textContent = bds.length ? (isCollapsed ? '▸' : '▾') : '•';
+          if (bds.length) {
+            caret.onclick = (e) => {
+              e.stopPropagation();
+              if (collapsedTreeNodes.has(nodeKey)) collapsedTreeNodes.delete(nodeKey);
+              else collapsedTreeNodes.add(nodeKey);
+              renderOutlineTree();
+            };
+          }
+
+          const lbl = document.createElement('span');
+          lbl.className = 'lbl';
+          lbl.textContent = `${st.stepIndex}. ${st.badge}`;
+          lbl.title = st.badge;
+
+          item.append(caret, lbl);
+          item.onclick = () => jumpIntoTreeStep(st.path, st.stepIndex);
+          container.appendChild(item);
+
+          if (bds.length) {
+            const subWrap = document.createElement('div');
+            subWrap.className = 'tree-children' + (isCollapsed ? ' collapsed' : '');
+
+            bds.forEach((bd) => {
+              const hdr = document.createElement('div');
+              hdr.className = 'tree-bd-hdr';
+              const hLbl = document.createElement('span');
+              hLbl.style.flex = '1';
+              hLbl.style.overflow = 'hidden';
+              hLbl.style.textOverflow = 'ellipsis';
+              hLbl.style.whiteSpace = 'nowrap';
+              hLbl.textContent = bd.title;
+              hLbl.title = bd.title;
+              hLbl.onclick = () => jumpIntoTreeStep(bd.path, 0, bd.title);
+
+              const del = document.createElement('button');
+              del.type = 'button';
+              del.className = 'q-act del';
+              del.title = 'Delete Breakdown';
+              del.textContent = '🗑';
+              del.onclick = (e) => {
+                e.stopPropagation();
+                askConfirm(
+                  'Delete Breakdown?',
+                  `Delete "${bd.title}" and its smaller steps? The main question stays untouched.`,
+                  async () => {
+                    await fetch(`/api/decks/${currentDeckId}/breakdown?path=${pathParam(bd.path)}&removeDef=1`, { method: 'DELETE' });
+                    await refreshCacheInfo();
+                    await refreshDeckList();
+                    if (currentPath().join('/').startsWith(bd.path.join('/'))) {
+                      navStack = [{ path: [], label: 'Solution', savedIndex: 0 }];
+                      await loadScope(0);
+                    } else {
+                      await loadScope(stateIndex);
+                    }
+                  }
+                );
+              };
+              hdr.append(hLbl, del);
+              subWrap.appendChild(hdr);
+              renderSteps(bd.steps, subWrap);
+            });
+            container.appendChild(subWrap);
+          }
+        });
+      }
+
+      renderSteps(outlineTree.steps, root);
+    }
+
+    async function jumpIntoTreeStep(targetPath, targetStepIndex, titleHint) {
+      if (targetPath.join('/') === currentPath().join('/')) {
+        jumpToState(targetStepIndex);
+        renderOutlineTree();
+        return;
+      }
+      // Rebuild navStack along targetPath
+      navStack = [{ path: [], label: 'Solution', savedIndex: 1 }];
+      let walk = [];
+      let curSteps = outlineTree?.steps || [];
+      for (const seg of targetPath) {
+        walk = [...walk, seg];
+        let matchedBd = null, parentSt = null;
+        for (const s of curSteps) {
+          const list = Array.isArray(s.breakdowns) && s.breakdowns.length ? s.breakdowns : (s.breakdown ? [s.breakdown] : []);
+          const hit = list.find((b) => b.id === seg);
+          if (hit) { matchedBd = hit; parentSt = s; break; }
+        }
+        if (parentSt && matchedBd) {
+          navStack[navStack.length - 1].savedIndex = parentSt.stepIndex;
+          const t = matchedBd.title || titleHint || seg;
+          navStack.push({ path: [...walk], label: t.length > 22 ? t.slice(0, 20) + '…' : t, savedIndex: 0 });
+          curSteps = matchedBd.steps || [];
+        } else {
+          navStack.push({ path: [...walk], label: titleHint || seg, savedIndex: 0 });
+        }
+      }
+      await loadScope(targetStepIndex);
+    }
+
+    function clearPoll() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+
+    function updateProgressBanner(job, man) {
+      if (!job || (job.phase === 'ready' && (!man || man.readyCount === man.totalSteps))) {
+        progressBanner.classList.remove('open');
+        overlayProgWrap.style.display = 'none';
+        return;
+      }
+      progressBanner.classList.add('open');
+      overlayProgWrap.style.display = 'block';
+      progressFill.style.background = 'var(--accent)';
+      overlayProgFill.style.background = 'var(--accent)';
+      if (job.phase === 'idle') {
+        const msg = 'Queued — starting symbol preparation…';
+        progressText.textContent = msg; emptyMsg.textContent = msg;
+        progressFill.style.width = '5%'; overlayProgFill.style.width = '5%'; overlayProgPct.textContent = 'Starting…';
+      } else if (job.phase === 'precompiling') {
+        const pct = job.texTotal ? Math.round((job.texDone / job.texTotal) * 100) : 5;
+        const msg = `Preparing math symbols: ${job.texDone}/${job.texTotal} (${job.elapsedSec}s)`;
+        progressText.textContent = msg; emptyMsg.textContent = msg;
+        progressFill.style.width = `${pct}%`; overlayProgFill.style.width = `${Math.max(4, pct)}%`;
+        overlayProgPct.textContent = `${pct}% • Step 1 of 2`;
+      } else if (job.phase === 'rendering') {
+        const pct = job.stepsTotal ? Math.round((job.stepsDone / job.stepsTotal) * 100) : 10;
+        const msg = `Creating step videos: ${job.stepsDone}/${job.stepsTotal} ready (${job.elapsedSec}s)`;
+        progressText.textContent = msg; emptyMsg.textContent = msg;
+        progressFill.style.width = `${Math.max(8, pct)}%`; overlayProgFill.style.width = `${Math.max(8, pct)}%`;
+        overlayProgPct.textContent = `${pct}% • Step 2 of 2`;
+      } else if (job.phase === 'error') {
+        progressText.textContent = `Error: ${job.error}`; emptyMsg.textContent = `Error: ${job.error}`;
+        progressFill.style.width = '100%'; overlayProgFill.style.width = '100%';
+        progressFill.style.background = 'var(--red)'; overlayProgFill.style.background = 'var(--red)';
+        overlayProgPct.textContent = 'Failed';
+      }
+    }
+
+    function renderBreadcrumbs() {
+      const depth = currentPath().length;
+      if (depth === 0) {
+        breadcrumbsEl.classList.remove('open');
+        breadcrumbsEl.innerHTML = '';
+        return;
+      }
+      breadcrumbsEl.classList.add('open');
+      breadcrumbsEl.innerHTML = '';
+      navStack.forEach((entry, idx) => {
+        if (idx > 0) {
+          const sep = document.createElement('span'); sep.textContent = '›'; breadcrumbsEl.appendChild(sep);
+        }
+        if (idx === navStack.length - 1) {
+          const s = document.createElement('span'); s.className = 'crumb-cur'; s.textContent = entry.label; breadcrumbsEl.appendChild(s);
+        } else {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'crumb-btn';
+          b.textContent = entry.savedIndex > 0 ? `${entry.label} (step ${entry.savedIndex})` : entry.label;
+          b.onclick = () => popToLevel(idx);
+          breadcrumbsEl.appendChild(b);
+        }
+      });
+      const pill = document.createElement('span');
+      pill.className = 'level-pill';
+      pill.textContent = `Level ${depth} / ${prefs.maxDepth}`;
+      breadcrumbsEl.appendChild(pill);
+    }
+
+    function getGhostSrc() {
+      if (!prefs.showGhost || !manifest || stateIndex <= 0) return null;
+      if (stateIndex === 1) return manifest.poster || null;
+      const prev = manifest.steps[stateIndex - 2];
+      return prev && prev.ready ? prev.endPoster : null;
+    }
+
+    const _ghostCache = new Map();
+    let _ghostReqId = 0;
+
+    function _findEquationCrop(ctx, w, h) {
+      const data = ctx.getImageData(0, 0, w, h).data;
+      const bgR = data[0], bgG = data[1], bgB = data[2];
+      const rowHasInk = new Uint8Array(h);
+      for (let y = 0; y < h; y++) {
+        const off = y * w * 4;
+        for (let x = 0; x < w; x++) {
+          const i = off + x * 4;
+          const diff = Math.abs(data[i] - bgR) + Math.abs(data[i + 1] - bgG) + Math.abs(data[i + 2] - bgB);
+          if (diff > 28) { rowHasInk[y] = 1; break; }
+        }
+      }
+      // If a top callout pill exists (ink in upper 30% followed by a clean blank gap), skip it
+      let scanStart = 0;
+      const upperLimit = Math.floor(h * 0.34);
+      let sawTop = false, gapStart = -1, gapLen = 0;
+      for (let y = 0; y < Math.floor(h * 0.45); y++) {
+        if (rowHasInk[y]) {
+          if (y < upperLimit) sawTop = true;
+          if (sawTop && gapLen >= 14) { scanStart = y; break; }
+          gapStart = -1; gapLen = 0;
+        } else if (sawTop) {
+          if (gapStart < 0) gapStart = y;
+          gapLen++;
+        }
+      }
+      let minY = h, maxY = -1, minX = w, maxX = -1;
+      for (let y = scanStart; y < h; y++) {
+        if (!rowHasInk[y]) continue;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+        const off = y * w * 4;
+        for (let x = 0; x < w; x++) {
+          const i = off + x * 4;
+          const diff = Math.abs(data[i] - bgR) + Math.abs(data[i + 1] - bgG) + Math.abs(data[i + 2] - bgB);
+          if (diff > 28) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+          }
+        }
+      }
+      if (maxY < minY || maxX < minX) return { sx: 0, sy: Math.floor(h * 0.34), sw: w, sh: Math.floor(h * 0.34) };
+      const padX = 16, padY = 12;
+      const sx = Math.max(0, minX - padX);
+      const sy = Math.max(0, minY - padY);
+      const sw = Math.min(w - sx, (maxX - minX + 1) + padX * 2);
+      const sh = Math.min(h - sy, (maxY - minY + 1) + padY * 2);
+      return { sx, sy, sw, sh };
+    }
+
+    function updateGhostPreview(src) {
+      if (!src) { ghostBar.classList.remove('visible'); return; }
+      ghostBar.classList.add('visible');
+      const reqId = ++_ghostReqId;
+      const drawCrop = (img, rect) => {
+        if (reqId !== _ghostReqId) return;
+        ghostCanvas.width = rect.sw;
+        ghostCanvas.height = rect.sh;
+        const ctx = ghostCanvas.getContext('2d');
+        ctx.clearRect(0, 0, rect.sw, rect.sh);
+        ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, 0, 0, rect.sw, rect.sh);
+        // Never distort or blow up small equations; cap max CSS height slightly below stage height
+        const naturalScale = 0.72;
+        ghostCanvas.style.maxHeight = `${Math.min(86, Math.round(rect.sh * naturalScale))}px`;
+        ghostCanvas.style.display = 'block';
+        ghostImg.style.display = 'none';
+      };
+      const img = new Image();
+      img.onload = () => {
+        if (reqId !== _ghostReqId) return;
+        try {
+          let rect = _ghostCache.get(src);
+          if (!rect) {
+            const off = document.createElement('canvas');
+            off.width = img.naturalWidth; off.height = img.naturalHeight;
+            const octx = off.getContext('2d', { willReadFrequently: true });
+            octx.drawImage(img, 0, 0);
+            rect = _findEquationCrop(octx, off.width, off.height);
+            _ghostCache.set(src, rect);
+          }
+          drawCrop(img, rect);
+        } catch {
+          ghostCanvas.style.display = 'none';
+          ghostImg.src = src;
+          ghostImg.style.display = 'block';
+        }
+      };
+      img.onerror = () => {
+        if (reqId !== _ghostReqId) return;
+        ghostCanvas.style.display = 'none';
+        ghostImg.src = src;
+        ghostImg.style.display = 'block';
+      };
+      img.src = src;
+    }
+
+    // Brace-balanced recursive LaTeX -> readable math string (zero leaked \frac or \sqrt!)
+    function _readBraceGroup(s, start) {
+      while (start < s.length && s[start] === ' ') start++;
+      if (s[start] !== '{') return null;
+      let depth = 0;
+      for (let i = start; i < s.length; i++) {
+        if (s[i] === '\\' && i + 1 < s.length) { i++; continue; }
+        if (s[i] === '{') depth++;
+        else if (s[i] === '}') {
+          depth--;
+          if (depth === 0) return { content: s.slice(start + 1, i), end: i + 1 };
+        }
+      }
+      return null;
+    }
+
+    function _wrapIfCompound(t) {
+      const x = t.trim();
+      if (!x) return x;
+      if (/^[a-zA-Z0-9√π⁻¹²³⁴]+$/.test(x)) return x;
+      if (x.startsWith('(') && x.endsWith(')')) return x;
+      return `(${x})`;
+    }
+
+    function _expandLatex(input) {
+      let s = String(input || '').trim();
+      s = s.replace(/\\left\s*/g, '').replace(/\\right\s*/g, '');
+      s = s.replace(/\\vert\{\}/g, '|').replace(/\\vert\b/g, '|');
+      s = s.replace(/\\(?:quad|qquad|,|;|!)/g, ' ');
+      let out = '', i = 0;
+      while (i < s.length) {
+        if (s.startsWith('\\frac', i) && !/[a-zA-Z]/.test(s[i + 5] || '')) {
+          const g1 = _readBraceGroup(s, i + 5);
+          const g2 = g1 ? _readBraceGroup(s, g1.end) : null;
+          if (g1 && g2) {
+            const num = _expandLatex(g1.content);
+            const den = _expandLatex(g2.content);
+            out += `${_wrapIfCompound(num)}/${_wrapIfCompound(den)}`;
+            i = g2.end;
+            continue;
+          }
+        }
+        if (s.startsWith('\\sqrt', i) && !/[a-zA-Z]/.test(s[i + 5] || '')) {
+          const g1 = _readBraceGroup(s, i + 5);
+          if (g1) {
+            const inner = _expandLatex(g1.content);
+            out += `√${_wrapIfCompound(inner)}`;
+            i = g1.end;
+            continue;
+          }
+        }
+        out += s[i++];
+      }
+      return out;
+    }
+
+    function _prettyTex(tex) {
+      return _expandLatex(tex)
+        .replace(/\\int\b/g, '∫')
+        .replace(/\\pm\b/g, '±')
+        .replace(/\\cdot\b/g, '·')
+        .replace(/\\times\b/g, '×')
+        .replace(/\\pi\b/g, 'π')
+        .replace(/\\Rightarrow\b/g, '⇒')
+        .replace(/\\(?:ln|sin|cos|tan|cot|sec|csc|log|exp)\b/g, (m) => m.slice(1))
+        .replace(/\\sqrt\b/g, '√')
+        .replace(/\^\{?-1\}?/g, '⁻¹')
+        .replace(/\^\{?2\}?/g, '²')
+        .replace(/\^\{?3\}?/g, '³')
+        .replace(/\^\{?4\}?/g, '⁴')
+        .replace(/[{}]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function _renderAstHtml(node) {
+      if (!node || typeof node !== 'object') return '';
+      const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      switch (node.kind) {
+        case 'sym': return esc(_prettyTex(node.tex));
+        case 'row': return (node.children || []).map(_renderAstHtml).join(' ');
+        case 'paren': return `(${_renderAstHtml(node.body)})`;
+        case 'frac': {
+          const n = _renderAstHtml(node.num);
+          const d = _renderAstHtml(node.den);
+          return `<span style="white-space:nowrap;">${n} / ${d}</span>`;
+        }
+        case 'term': {
+          const sup = node.sup ? `<sup>${_renderAstHtml(node.sup)}</sup>` : '';
+          const sub = node.sub ? `<sub>${_renderAstHtml(node.sub)}</sub>` : '';
+          return `${_renderAstHtml(node.base)}${sub}${sup}`;
+        }
+        case 'root': {
+          const idx = node.index ? `<sup>${_renderAstHtml(node.index)}</sup>` : '';
+          return `${idx}√(${_renderAstHtml(node.body)})`;
+        }
+        case 'func': return `${esc(_prettyTex(node.name))}(${_renderAstHtml(node.arg)})`;
+        case 'integral': {
+          const lo = node.a ? `<sub>${_renderAstHtml(node.a)}</sub>` : '';
+          const hi = node.b ? `<sup>${_renderAstHtml(node.b)}</sup>` : '';
+          return `<span style="font-size:1.12em;">∫</span>${lo}${hi} ${_renderAstHtml(node.body)}`;
+        }
+        default: return '';
+      }
+    }
+
+    function _normTokens(text) {
+      const clean = _prettyTex(text).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      return new Set(clean.split(/\s+/).filter((t) => t.length >= 2 && t !== 'dt' && t !== 'dx' && t !== 'int'));
+    }
+
+    function _extractParentChunks(node) {
+      if (!node || typeof node !== 'object') return [];
+      if (node.kind === 'row' && Array.isArray(node.children) && node.children.length > 1) {
+        return node.children;
+      }
+      return [node];
+    }
+
+    function _chunkMatchScore(chunkNode, focusSet) {
+      if (!focusSet.size) return 0;
+      const cSet = _normTokens(_renderAstPlain(chunkNode));
+      let hit = 0;
+      cSet.forEach((t) => { if (focusSet.has(t)) hit++; });
+      return hit / Math.max(1, cSet.size);
+    }
+
+    function _renderAstPlain(node) {
+      if (!node || typeof node !== 'object') return '';
+      switch (node.kind) {
+        case 'sym': return _prettyTex(node.tex);
+        case 'row': return (node.children || []).map(_renderAstPlain).join(' ');
+        case 'paren': case 'root': return _renderAstPlain(node.body);
+        case 'frac': return `${_renderAstPlain(node.num)} ${_renderAstPlain(node.den)}`;
+        case 'term': return `${_renderAstPlain(node.base)} ${_renderAstPlain(node.sup)} ${_renderAstPlain(node.sub)}`;
+        case 'func': return `${_prettyTex(node.name)} ${_renderAstPlain(node.arg)}`;
+        case 'integral': return _renderAstPlain(node.body);
+        default: return '';
+      }
+    }
+
+    function _nodeToLatex(node) {
+      if (!node || typeof node !== 'object') return '';
+      switch (node.kind) {
+        case 'sym': return String(node.tex || '').replace(/\\left\s*/g, '').replace(/\\right\s*/g, '');
+        case 'row': return (node.children || []).map(_nodeToLatex).join(' ');
+        case 'paren': return `(${_nodeToLatex(node.body)})`;
+        case 'frac': return `\\frac{${_nodeToLatex(node.num)}}{${_nodeToLatex(node.den)}}`;
+        case 'term': {
+          const b = _nodeToLatex(node.base);
+          const sb = node.sub ? `_{${_nodeToLatex(node.sub)}}` : '';
+          const sp = node.sup ? `^{${_nodeToLatex(node.sup)}}` : '';
+          return `{${b}}${sb}${sp}`;
+        }
+        case 'root': return node.index ? `\\sqrt[${_nodeToLatex(node.index)}]{${_nodeToLatex(node.body)}}` : `\\sqrt{${_nodeToLatex(node.body)}}`;
+        case 'func': return `${node.name}(${_nodeToLatex(node.arg)})`;
+        case 'integral': {
+          const lo = node.a ? `_{${_nodeToLatex(node.a)}}` : '';
+          const hi = node.b ? `^{${_nodeToLatex(node.b)}}` : '';
+          return `\\int${lo}${hi} ${_nodeToLatex(node.body)}`;
+        }
+        default: return '';
+      }
+    }
+
+    function _renderTex(tex, fallbackNode) {
+      const clean = String(tex || '').trim();
+      if (window.katex && clean) {
+        try {
+          return window.katex.renderToString(clean, { displayMode: false, throwOnError: false, strict: 'ignore' });
+        } catch {}
+      }
+      return fallbackNode ? _renderAstHtml(fallbackNode) : _prettyTex(clean);
+    }
+
+    function _isAddSubOp(n) {
+      return n && n.kind === 'sym' && ['+', '-'].includes(String(n.tex || '').trim());
+    }
+
+    // Unwraps outer integral / coeff / paren wrappers down to the additive parts (e.g. log part + arctan part)
+    function _decomposeForMap(node) {
+      let prefixTex = '', suffixTex = '';
+      let cur = node;
+      for (let depth = 0; depth < 6 && cur; depth++) {
+        if (cur.kind === 'integral') {
+          const lo = cur.a ? `_{${_nodeToLatex(cur.a)}}` : '';
+          const hi = cur.b ? `^{${_nodeToLatex(cur.b)}}` : '';
+          prefixTex += `\\int${lo}${hi} `;
+          cur = cur.body;
+          continue;
+        }
+        if (cur.kind === 'paren') {
+          prefixTex += '\\big(';
+          suffixTex = '\\big)' + suffixTex;
+          cur = cur.body;
+          continue;
+        }
+        if (cur.kind === 'row' && Array.isArray(cur.children)) {
+          const kids = cur.children;
+          if (kids.some(_isAddSubOp)) {
+            return { prefixTex, suffixTex, parts: kids };
+          }
+          // Peel trailing dt/dx and leading scalar factor to reach inner paren sum
+          let start = 0, end = kids.length;
+          while (end > start && kids[end - 1].kind === 'sym' && /^(dx|dt|du|dy)$/i.test(String(kids[end - 1].tex || '').trim())) {
+            suffixTex = `\\,${kids[end - 1].tex}` + suffixTex;
+            end--;
+          }
+          while (end - start > 1 && kids[start].kind !== 'paren' && kids[start].kind !== 'row' && kids[start].kind !== 'integral') {
+            prefixTex += `${_nodeToLatex(kids[start])} `;
+            start++;
+          }
+          if (end - start === 1 && (kids[start].kind === 'paren' || kids[start].kind === 'row' || kids[start].kind === 'integral')) {
+            cur = kids[start];
+            continue;
+          }
+          return { prefixTex, suffixTex, parts: kids.slice(start, end) };
+        }
+        break;
+      }
+      return { prefixTex, suffixTex, parts: cur ? [cur] : [] };
+    }
+
+    function _renderBigPicToken(tex, status) {
+      const span = document.createElement('span');
+      if (status) span.className = `bp-part ${status}`;
+      else span.className = 'bp-affix';
+      span.innerHTML = _renderTex(tex, null);
+      return span;
+    }
+
+    function _charGrams(text) {
+      const compact = _prettyTex(text).toLowerCase().replace(/\s+/g, '').replace(/[()]/g, '');
+      const grams = new Set();
+      for (let i = 0; i <= compact.length - 4; i++) grams.add(compact.slice(i, i + 4));
+      return grams;
+    }
+
+    function _partMatchScore(partNode, curText) {
+      const pGrams = _charGrams(_renderAstPlain(partNode));
+      const cGrams = _charGrams(curText);
+      if (!pGrams.size || !cGrams.size) return 0;
+      let hit = 0;
+      pGrams.forEach((g) => { if (cGrams.has(g)) hit++; });
+      return hit / pGrams.size;
+    }
+
+    function renderBigPicture() {
+      const bp = manifest?.bigPicture;
+      const depth = currentPath().length;
+      if (!bp || depth === 0) {
+        bigPicBtn.style.display = 'none';
+        bpPanel.classList.remove('open');
+        bigPicBtn.classList.remove('active');
+        return;
+      }
+      bigPicBtn.style.display = 'inline-flex';
+      bigPicBtn.classList.toggle('active', bigPicOpen);
+      bpPanel.classList.toggle('open', bigPicOpen);
+      if (!bigPicOpen) return;
+
+      bpParentEq.innerHTML = '';
+      const steps = manifest.steps || [];
+      const curStep = stateIndex > 0 ? steps[stateIndex - 1] : null;
+      const curText = curStep ? `${curStep.focusTokens || ''} ${curStep.note || ''} ${curStep.badge || ''}` : '';
+
+      const { prefixTex, suffixTex, parts } = _decomposeForMap(bp.parentFrom);
+      const termIdxs = [];
+      parts.forEach((p, idx) => { if (!_isAddSubOp(p)) termIdxs.push(idx); });
+
+      // Determine status for each real term: done / active / pending
+      const statusMap = new Map();
+      if (stateIndex === 0) {
+        termIdxs.forEach((i) => statusMap.set(i, 'pending'));
+      } else if (stateIndex >= steps.length && steps.length > 0) {
+        termIdxs.forEach((i) => statusMap.set(i, 'done'));
+      } else {
+        const scores = termIdxs.map((i) => ({ i, sc: _partMatchScore(parts[i], curText) }));
+        const sorted = [...scores].sort((a, b) => b.sc - a.sc);
+        const top = sorted[0], second = sorted[1];
+        const allTouched = sorted.length > 1 && sorted.every((x) => x.sc >= 0.45);
+        if (!top || top.sc < 0.15 || allTouched) {
+          termIdxs.forEach((i) => statusMap.set(i, 'active'));
+        } else if (!second || top.sc - second.sc >= 0.08) {
+          termIdxs.forEach((i) => {
+            if (i === top.i) statusMap.set(i, 'active');
+            else if (i < top.i) statusMap.set(i, 'done');
+            else statusMap.set(i, 'pending');
+          });
+        } else {
+          termIdxs.forEach((i) => statusMap.set(i, 'active'));
+        }
+      }
+
+      if (prefixTex.trim()) bpParentEq.appendChild(_renderBigPicToken(prefixTex.trim(), null));
+      parts.forEach((p, idx) => {
+        if (_isAddSubOp(p)) {
+          bpParentEq.appendChild(_renderBigPicToken(String(p.tex || '').trim(), null));
+        } else {
+          bpParentEq.appendChild(_renderBigPicToken(_nodeToLatex(p), statusMap.get(idx) || 'pending'));
+        }
+      });
+      if (suffixTex.trim()) bpParentEq.appendChild(_renderBigPicToken(suffixTex.trim(), null));
+    }
+
+    function renderUI(isReversing = false, revStep = null) {
+      if (!manifest) return;
+      const steps = manifest.steps;
+      const total = steps.length;
+      const depth = currentPath().length;
+
+      renderBreadcrumbs();
+      renderBigPicture();
+
+      updateGhostPreview(getGhostSrc());
+
+      badgeEl.classList.toggle('rev', isReversing);
+      if (isReversing && revStep) {
+        badgeEl.textContent = `Undo: ${revStep.badge}`;
+        noteEl.textContent = revStep.note;
+      } else if (stateIndex === 0) {
+        badgeEl.textContent = 'Start';
+        noteEl.textContent = depth > 0 ? 'Starting step — click Next Step.' : 'Click Next Step (or press Space) to begin.';
+      } else {
+        const s = steps[stateIndex - 1];
+        badgeEl.textContent = s.badge;
+        noteEl.textContent = s.note;
+      }
+
+      const curStep = stateIndex > 0 ? steps[stateIndex - 1] : null;
+      explainBtn.style.display = curStep ? 'inline-flex' : 'none';
+
+      bdMenu.classList.remove('open');
+      if (curStep && depth < prefs.maxDepth) {
+        const bds = Array.isArray(curStep.breakdowns) && curStep.breakdowns.length
+          ? curStep.breakdowns
+          : (curStep.breakdown ? [curStep.breakdown] : []);
+        const maxSib = curStep.maxSiblingBreakdowns || serverConfig.maxSiblingBreakdowns || 5;
+        bdWrap.style.display = 'inline-flex';
+        bdMenu.innerHTML = '';
+
+        if (bds.length === 0) {
+          breakdownBtn.textContent = '+ Show Smaller Steps';
+          breakdownBtn.onclick = (e) => { e.stopPropagation(); openBreakdownModal(curStep); };
+        } else {
+          breakdownBtn.textContent = `Breakdowns (${bds.length}) ▾`;
+          breakdownBtn.onclick = (e) => {
+            e.stopPropagation();
+            bdMenu.classList.toggle('open');
+          };
+          const hdr = document.createElement('div');
+          hdr.className = 'bd-menu-hdr';
+          hdr.innerHTML = `<span>Smaller Steps</span><span>${bds.length} / ${maxSib}</span>`;
+          bdMenu.appendChild(hdr);
+
+          bds.forEach((bd) => {
+            const it = document.createElement('button');
+            it.type = 'button';
+            it.className = 'bd-menu-item';
+            const lbl = document.createElement('span');
+            lbl.style.overflow = 'hidden'; lbl.style.textOverflow = 'ellipsis'; lbl.style.whiteSpace = 'nowrap';
+            lbl.textContent = bd.title;
+            lbl.title = bd.title;
+            const badge = document.createElement('span');
+            badge.className = 'bd-cached';
+            badge.textContent = bd.cached ? '✓' : `${bd.stepCount}s`;
+            it.append(lbl, badge);
+            it.onclick = (e) => {
+              e.stopPropagation();
+              bdMenu.classList.remove('open');
+              enterExistingBreakdown(bd.id, bd.title);
+            };
+            bdMenu.appendChild(it);
+          });
+
+          if (bds.length < maxSib) {
+            const addIt = document.createElement('button');
+            addIt.type = 'button';
+            addIt.className = 'bd-menu-item add';
+            addIt.textContent = '+ Add another breakdown';
+            addIt.onclick = (e) => {
+              e.stopPropagation();
+              bdMenu.classList.remove('open');
+              openBreakdownModal(curStep);
+            };
+            bdMenu.appendChild(addIt);
+          }
+        }
+      } else {
+        bdWrap.style.display = 'none';
+      }
+
+      counterEl.textContent = `${stateIndex} / ${total}`;
+      const parentLabel = navStack[navStack.length - 2]?.label || 'Solution';
+      const atBdStart = depth > 0 && stateIndex === 0;
+      if (atBdStart) {
+        prevBtn.disabled = false;
+        prevBtn.textContent = `← Back to ${parentLabel}`;
+        prevBtn.className = 'amber';
+      } else {
+        prevBtn.textContent = '← Back';
+        prevBtn.className = '';
+        prevBtn.disabled = stateIndex === 0;
+      }
+      const atBdEnd = depth > 0 && stateIndex >= total && total > 0;
+      if (atBdEnd) {
+        nextBtn.disabled = false;
+        nextBtn.textContent = `← Back to ${parentLabel}`;
+        nextBtn.className = 'amber';
+      } else {
+        nextBtn.textContent = 'Next Step →';
+        nextBtn.className = 'primary';
+        nextBtn.disabled = stateIndex >= total || !steps[stateIndex]?.ready;
+      }
+      replayBtn.disabled = stateIndex === 0 || !curStep?.ready;
+      deleteBreakdownBtn.style.display = depth > 0 ? 'inline-flex' : 'none';
+
+      timelineEl.innerHTML = '';
+      for (let i = 0; i <= total; i++) {
+        const d = document.createElement('button');
+        d.type = 'button';
+        const isStepReady = i === 0 ? Boolean(manifest.poster) : steps[i - 1].ready;
+        d.className = 'step-dot' + (i === stateIndex ? ' active' : i < stateIndex ? ' done' : isStepReady ? ' ready-future' : ' pending');
+        d.disabled = !isStepReady && i !== 0;
+        d.title = i === 0 ? 'Start' : `Step ${i}: ${steps[i - 1].badge}`;
+        d.onclick = () => isStepReady && jumpToState(i);
+        timelineEl.appendChild(d);
+      }
+
+      renderOutlineTree();
+    }
+
+    function showExplainCard(step) {
+      explainErr.style.display = 'none';
+      const exp = step.explain;
+      if (exp) {
+        explainSummary.textContent = exp.summary;
+        if (exp.ruleFormula) { explainFormula.textContent = exp.ruleFormula; explainFormula.style.display = 'inline-block'; }
+        else explainFormula.style.display = 'none';
+        explainBullets.innerHTML = '';
+        (exp.bullets || []).forEach((b) => { const li = document.createElement('li'); li.textContent = b; explainBullets.appendChild(li); });
+      } else {
+        explainSummary.textContent = step.note || step.badge;
+        explainFormula.style.display = 'none';
+        explainBullets.innerHTML = '<li>Click <strong>Ask AI</strong> for a quick explanation, or <strong>Copy Prompt</strong> → <strong>Paste Reply</strong> to use any AI chat.</li>';
+      }
+      explainCard.classList.add('open');
+    }
+
+    function showStartState() {
+      playToken += 1; stateIndex = 0; pendingQuizStep = null;
+      quizCard.classList.remove('open'); explainCard.classList.remove('open');
+      video.onended = null; video.onloadeddata = null; video.pause(); video.removeAttribute('src'); video.style.visibility = 'hidden';
+      if (manifest && manifest.poster) {
+        posterImg.src = manifest.poster; posterImg.style.visibility = 'visible'; emptyOverlay.classList.remove('open');
+      } else {
+        posterImg.removeAttribute('src'); posterImg.style.visibility = 'hidden'; emptyOverlay.classList.add('open');
+      }
+      renderUI();
+    }
+
+    function playClip(src, targetState, reversing = false, revStep = null) {
+      const token = ++playToken;
+      stateIndex = targetState;
+      explainCard.classList.remove('open');
+      renderUI(reversing, revStep);
+
+      video.onended = () => {
+        if (token !== playToken) return;
+        if (reversing) renderUI(false);
+        if (autoPlay && !reversing) {
+          if (stateIndex < manifest.steps.length && manifest.steps[stateIndex].ready) {
+            setTimeout(() => { if (autoPlay && token === playToken) stepForward(); }, 420);
+          } else stopAuto();
+        }
+      };
+      video.onloadeddata = () => {
+        if (token !== playToken) return;
+        video.playbackRate = playbackRate;
+        video.currentTime = 0;
+        video.style.visibility = 'visible'; posterImg.style.visibility = 'hidden'; emptyOverlay.classList.remove('open');
+        video.play().catch(() => {});
+      };
+      video.src = src; video.load();
+    }
+
+    function showQuiz(stepIdx) {
+      const st = manifest.steps[stepIdx], q = st.quiz;
+      pendingQuizStep = stepIdx;
+      quizQ.textContent = q.question;
+      quizHintText.textContent = `Hint: ${q.hint}`;
+      quizHintText.style.display = 'none';
+      quizOpts.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'quiz-opt'; b.textContent = opt;
+        b.onclick = () => {
+          [...quizOpts.querySelectorAll('button')].forEach((x) => x.classList.remove('correct', 'wrong'));
+          if (i === q.correctIndex) {
+            b.classList.add('correct');
+            setTimeout(() => { quizCard.classList.remove('open'); pendingQuizStep = null; playClip(st.clip, stepIdx + 1, false); }, 420);
+          } else b.classList.add('wrong');
+        };
+        quizOpts.appendChild(b);
+      });
+      quizCard.classList.add('open');
+    }
+
+    function stepForward() {
+      if (!manifest) return;
+      if (stateIndex >= manifest.steps.length) {
+        if (navStack.length > 1) popToLevel(navStack.length - 2);
+        return;
+      }
+      const nextStep = manifest.steps[stateIndex];
+      if (!nextStep.ready) return;
+      if (prefs.quizMode && nextStep.quiz && pendingQuizStep !== stateIndex && !autoPlay && currentPath().length === 0) {
+        showQuiz(stateIndex); return;
+      }
+      quizCard.classList.remove('open'); pendingQuizStep = null;
+      playClip(nextStep.clip, stateIndex + 1, false);
+    }
+
+    function stepBackward() {
+      if (!manifest) return;
+      if (stateIndex <= 0) {
+        if (navStack.length > 1) popToLevel(navStack.length - 2);
+        return;
+      }
+      stopAuto(); quizCard.classList.remove('open'); pendingQuizStep = null;
+      const prevStep = manifest.steps[stateIndex - 1];
+      if (prevStep.reverseClip) playClip(prevStep.reverseClip, stateIndex - 1, true, prevStep);
+      else jumpToState(stateIndex - 1);
+    }
+
+    function replayCurrent() {
+      if (!manifest || stateIndex <= 0) return;
+      const s = manifest.steps[stateIndex - 1];
+      if (s.ready) playClip(s.clip, stateIndex, false);
+    }
+
+    function jumpToState(target) {
+      if (!manifest) return;
+      const c = Math.max(0, Math.min(manifest.steps.length, target));
+      quizCard.classList.remove('open'); pendingQuizStep = null; explainCard.classList.remove('open');
+      if (c === stateIndex) return;
+      if (c === stateIndex + 1) { stepForward(); return; }
+      if (c === stateIndex - 1) { stepBackward(); return; }
+      stopAuto();
+      if (c === 0) { showStartState(); return; }
+      const st = manifest.steps[c - 1];
+      if (!st.ready) return;
+      playToken += 1; stateIndex = c;
+      video.onended = null; video.onloadeddata = null; video.pause(); video.removeAttribute('src'); video.style.visibility = 'hidden';
+      if (st.endPoster) { posterImg.src = st.endPoster; posterImg.style.visibility = 'visible'; }
+      else { posterImg.removeAttribute('src'); posterImg.style.visibility = 'hidden'; }
+      emptyOverlay.classList.remove('open');
+      renderUI();
+    }
+
+    function stopAuto() { autoPlay = false; autoBtn.classList.remove('active'); autoBtn.textContent = '▶ Auto'; }
+
+    async function pollCurrentScope() {
+      clearPoll();
+      const scope = [...currentPath()];
+      const url = `/api/decks/${currentDeckId}/status?path=${pathParam(scope)}`;
+      const tick = async () => {
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const data = await res.json();
+        updateProgressBanner(data.job, data.manifest);
+        if (data.manifest) {
+          const hadPoster = Boolean(manifest?.poster);
+          const overlayWasOpen = emptyOverlay.classList.contains('open');
+          manifest = data.manifest;
+          el('deckTitle').textContent = cleanTitle(manifest.title);
+          if ((!hadPoster || overlayWasOpen) && manifest.poster) showStartState();
+          else renderUI();
+        }
+        if (data.job && (data.job.phase === 'ready' || data.job.phase === 'error')) {
+          clearPoll();
+          if (data.job.phase === 'ready' && manifest?.poster && emptyOverlay.classList.contains('open')) showStartState();
+          await refreshDeckList();
+          await refreshCacheInfo();
+          await refreshOutlineTree();
+        }
+      };
+      await tick();
+      pollTimer = setInterval(tick, 1200);
+    }
+
+    async function loadScope(restoreIndex = 0, forcePoll = false) {
+      stopAuto(); clearPoll(); explainCard.classList.remove('open');
+      bigPicOpen = false;
+      const scope = currentPath();
+      const res = await fetch(`/api/decks/${currentDeckId}/status?path=${pathParam(scope)}`);
+      const data = await res.json();
+      manifest = data.manifest;
+      el('deckTitle').textContent = cleanTitle(manifest?.title || currentDeckId);
+
+      const activeJob = forcePoll || (data.job && ['idle', 'precompiling', 'rendering'].includes(data.job.phase));
+      if (manifest && manifest.poster) {
+        if (restoreIndex > 0) { stateIndex = -1; jumpToState(restoreIndex); }
+        else showStartState();
+      } else {
+        stateIndex = 0;
+        video.pause(); video.style.visibility = 'hidden'; posterImg.style.visibility = 'hidden';
+        ghostBar.classList.remove('visible');
+        emptyOverlay.classList.add('open');
+        emptyMsg.textContent = activeJob ? 'Preparing steps…' : 'Steps not rendered yet.';
+        startRenderBtn.style.display = activeJob ? 'none' : 'inline-flex';
+        startRenderBtn.onclick = async () => {
+          startRenderBtn.style.display = 'none';
+          await fetch(`/api/decks/${currentDeckId}/render`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ path: scope }),
+          });
+          pollCurrentScope();
+        };
+        renderUI();
+      }
+
+      if (activeJob) pollCurrentScope();
+      else updateProgressBanner(data.job, manifest);
+      await refreshOutlineTree();
+    }
+
+    async function openDeck(deckId) {
+      currentDeckId = deckId;
+      navStack = [{ path: [], label: 'Solution', savedIndex: 0 }];
+      renderQuestionSidebar();
+      await loadScope(0);
+    }
+
+    async function enterExistingBreakdown(bdId, title) {
+      currentScope().savedIndex = stateIndex;
+      const newPath = [...currentPath(), bdId];
+      navStack.push({ path: newPath, label: title.length > 22 ? title.slice(0, 20) + '…' : title, savedIndex: 0 });
+      const res = await fetch(`/api/decks/${currentDeckId}/status?path=${pathParam(newPath)}`);
+      const data = await res.json();
+      const needsRender = !data.manifest || data.manifest.readyCount < data.manifest.totalSteps;
+      if (needsRender) {
+        await fetch(`/api/decks/${currentDeckId}/render`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ path: newPath }),
+        });
+      }
+      await loadScope(0, needsRender);
+    }
+
+    async function popToLevel(targetLevelIdx) {
+      navStack = navStack.slice(0, targetLevelIdx + 1);
+      await loadScope(currentScope().savedIndex || 0);
+    }
+
+    function askConfirm(title, msg, onYes) {
+      el('confirmTitle').textContent = title;
+      el('confirmMsg').textContent = msg;
+      confirmAction = onYes;
+      el('confirmModal').classList.add('open');
+    }
+
+    // Change Speed dropdown slider
+    const speedMenuBtn = el('speedMenuBtn'), speedPopover = el('speedPopover');
+    speedMenuBtn.onclick = (e) => {
+      e.stopPropagation();
+      const open = speedPopover.classList.toggle('open');
+      speedMenuBtn.classList.toggle('active', open);
+    };
+    el('speedSlider').oninput = (e) => setPlaybackSpeed(e.target.value);
+    el('speedResetBtn').onclick = () => setPlaybackSpeed(prefs.defaultSpeed);
+    speedPopover.onclick = (e) => e.stopPropagation();
+    document.addEventListener('click', () => {
+      speedPopover.classList.remove('open');
+      speedMenuBtn.classList.remove('active');
+      bdMenu.classList.remove('open');
+    });
+
+    // Event bindings
+    el('toggleSidebarBtn').onclick = () => { prefs.sidebarOpen = !prefs.sidebarOpen; savePrefs(); applyPrefs(); };
+    el('toggleTreeBtn').onclick = () => { prefs.treeOpen = !prefs.treeOpen; savePrefs(); applyPrefs(); };
+    bigPicBtn.onclick = () => { bigPicOpen = !bigPicOpen; renderBigPicture(); };
+    el('bpCloseBtn').onclick = () => { bigPicOpen = false; renderBigPicture(); };
+    el('ghostBtn').onclick = () => { prefs.showGhost = !prefs.showGhost; savePrefs(); applyPrefs(); renderUI(); };
+    el('quizBtn').onclick = () => { prefs.quizMode = !prefs.quizMode; savePrefs(); applyPrefs(); if (!prefs.quizMode) { quizCard.classList.remove('open'); pendingQuizStep = null; } };
+    el('stage').onclick = () => { if (manifest && stateIndex < manifest.steps.length && manifest.steps[stateIndex].ready) stepForward(); };
+    prevBtn.onclick = stepBackward;
+    nextBtn.onclick = stepForward;
+    replayBtn.onclick = replayCurrent;
+    autoBtn.onclick = () => {
+      if (!manifest) return;
+      autoPlay = !autoPlay;
+      autoBtn.classList.toggle('active', autoPlay);
+      autoBtn.textContent = autoPlay ? '⏸ Pause' : '▶ Auto';
+      if (autoPlay) { if (stateIndex >= manifest.steps.length) showStartState(); stepForward(); }
+    };
+    deleteBreakdownBtn.onclick = () => {
+      const p = currentPath();
+      if (!p.length) return;
+      askConfirm('Delete Breakdown?', 'Delete this sub-step breakdown and return to the previous level?', async () => {
+        await fetch(`/api/decks/${currentDeckId}/breakdown?path=${pathParam(p)}&removeDef=1`, { method: 'DELETE' });
+        await refreshCacheInfo(); await refreshDeckList(); await popToLevel(navStack.length - 2);
+      });
+    };
+
+    // Quick Explain
+    explainBtn.onclick = () => {
+      if (!manifest || stateIndex <= 0) return;
+      if (explainCard.classList.contains('open')) explainCard.classList.remove('open');
+      else showExplainCard(manifest.steps[stateIndex - 1]);
+    };
+    el('explainCloseBtn').onclick = () => explainCard.classList.remove('open');
+    el('explainPasteToggleBtn').onclick = () => {
+      const box = el('explainPasteBox');
+      box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+      explainErr.style.display = 'none';
+    };
+    el('explainCopyBtn').onclick = async () => {
+      if (!manifest || stateIndex <= 0) return;
+      const st = manifest.steps[stateIndex - 1];
+      const d = await (await fetch(`/api/decks/${currentDeckId}/explain/prompt`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: currentPath(), stepId: st.id }),
+      })).json();
+      if (d.prompt) { await navigator.clipboard.writeText(d.prompt); el('explainCopyBtn').textContent = 'Copied ✓'; setTimeout(() => { el('explainCopyBtn').textContent = 'Copy Prompt'; }, 1200); }
+    };
+    el('explainSaveJsonBtn').onclick = async () => {
+      if (!manifest || stateIndex <= 0) return;
+      const st = manifest.steps[stateIndex - 1];
+      const res = await fetch(`/api/decks/${currentDeckId}/explain`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: currentPath(), stepId: st.id, jsonText: el('explainJsonInput').value }),
+      });
+      const d = await res.json();
+      if (!res.ok) { explainErr.textContent = d.error || 'Failed.'; explainErr.style.display = 'block'; return; }
+      st.explain = d.explain; el('explainPasteBox').style.display = 'none'; el('explainJsonInput').value = ''; showExplainCard(st);
+    };
+    el('explainAiBtn').onclick = async () => {
+      if (!manifest || stateIndex <= 0) return;
+      const st = manifest.steps[stateIndex - 1], btn = el('explainAiBtn');
+      btn.disabled = true; btn.textContent = 'Thinking…'; explainErr.style.display = 'none';
+      try {
+        const res = await fetch(`/api/decks/${currentDeckId}/explain`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ path: currentPath(), stepId: st.id, provider: el('providerSel').value, apiKey: el('apiKeyInput').value.trim() || undefined }),
+        });
+        const d = await res.json();
+        if (!res.ok) { explainErr.textContent = d.error || 'Failed.'; explainErr.style.display = 'block'; return; }
+        st.explain = d.explain; showExplainCard(st);
+      } finally { btn.disabled = false; btn.textContent = 'Ask AI'; }
+    };
+
+    // Quiz
+    el('quizHintBtn').onclick = () => { quizHintText.style.display = 'block'; };
+    el('quizSkipBtn').onclick = () => {
+      if (pendingQuizStep !== null) {
+        const idx = pendingQuizStep; pendingQuizStep = null;
+        quizCard.classList.remove('open'); playClip(manifest.steps[idx].clip, idx + 1, false);
+      }
+    };
+
+    // Warning Box
+    el('warnDismissBtn').onclick = () => { warnDismissed = true; warnBox.classList.remove('open'); };
+    el('warnSettingsBtn').onclick = () => { el('settingsModal').classList.add('open'); refreshCacheInfo(); };
+
+    // Settings Modal
+    el('settingsBtn').onclick = () => { el('settingsModal').classList.add('open'); refreshCacheInfo(); };
+    el('closeSettingsBtn').onclick = () => el('settingsModal').classList.remove('open');
+    el('themeDarkBtn').onclick = () => { prefs.theme = 'dark'; savePrefs(); applyPrefs(); };
+    el('themeLightBtn').onclick = () => { prefs.theme = 'light'; savePrefs(); applyPrefs(); };
+    el('sizeSlider').oninput = (e) => { prefs.sizePct = Number(e.target.value); savePrefs(); applyPrefs(); };
+    el('defaultSpeedSlider').oninput = (e) => {
+      prefs.defaultSpeed = Number(e.target.value);
+      savePrefs();
+      applyPrefs();
+      setPlaybackSpeed(prefs.defaultSpeed);
+    };
+    el('maxDepthSel').onchange = (e) => { prefs.maxDepth = Number(e.target.value); savePrefs(); applyPrefs(); renderUI(); };
+    el('warnLimitSel').onchange = (e) => { prefs.warnLimitMB = Number(e.target.value); warnDismissed = false; savePrefs(); applyPrefs(); };
+    el('viewJsonBtn').onclick = async () => {
+      const pre = el('jsonPre');
+      if (pre.style.display === 'block') { pre.style.display = 'none'; return; }
+      if (!currentDeckId) return;
+      const d = await (await fetch(`/api/decks/${currentDeckId}/source`)).json();
+      pre.textContent = JSON.stringify(d, null, 2);
+      pre.style.display = 'block';
+    };
+
+    // Help Modal
+    el('helpBtn').onclick = () => el('helpModal').classList.add('open');
+    el('closeHelpBtn').onclick = () => el('helpModal').classList.remove('open');
+
+    // Confirm Modal
+    el('closeConfirmBtn').onclick = () => el('confirmModal').classList.remove('open');
+    el('cancelConfirmBtn').onclick = () => el('confirmModal').classList.remove('open');
+    el('doConfirmBtn').onclick = async () => {
+      el('confirmModal').classList.remove('open');
+      if (confirmAction) { const fn = confirmAction; confirmAction = null; await fn(); }
+    };
+
+    // Input Modal (New Question / Show Smaller Steps)
+    const inputModal = el('inputModal'), modalErr = el('modalErr');
+    function openNewQuestionModal() {
+      modalMode = 'deck'; modalTargetStepId = null;
+      el('inputModalTitle').textContent = 'New Question';
+      el('inputModalSub').style.display = 'none';
+      el('qInputLbl').textContent = 'Math question';
+      el('qInput').placeholder = 'e.g. Solve x^2 - 5x + 6 = 0';
+      el('qInput').value = ''; el('jsonInput').value = '';
+      modalErr.classList.remove('open'); inputModal.classList.add('open');
+    }
+    function openBreakdownModal(step) {
+      modalMode = 'breakdown'; modalTargetStepId = step.id;
+      const nextLv = currentPath().length + 1;
+      el('inputModalTitle').textContent = `Show Smaller Steps: "${step.badge}"`;
+      el('inputModalSub').style.display = 'block';
+      el('inputModalSub').textContent = `Level ${nextLv} of ${prefs.maxDepth} — creates 2–6 focused bridging steps.`;
+      el('qInputLbl').textContent = 'What part feels confusing or should we focus on?';
+      el('qInput').placeholder = 'e.g. Show how to differentiate u = ln(cos x + sin x), or how to assemble [uv] − ∫ v du';
+      el('qInput').value = ''; el('jsonInput').value = '';
+      modalErr.classList.remove('open'); inputModal.classList.add('open');
+    }
+    el('newQuestionBtn').onclick = openNewQuestionModal;
+    el('closeInputBtn').onclick = () => inputModal.classList.remove('open');
+    el('cancelInputBtn').onclick = () => inputModal.classList.remove('open');
+    el('tabAiBtn').onclick = () => { modalTab = 'ai'; el('tabAiBtn').classList.add('active'); el('tabJsonBtn').classList.remove('active'); el('aiPanel').style.display = 'flex'; el('jsonPanel').style.display = 'none'; };
+    el('tabJsonBtn').onclick = () => { modalTab = 'json'; el('tabJsonBtn').classList.add('active'); el('tabAiBtn').classList.remove('active'); el('aiPanel').style.display = 'none'; el('jsonPanel').style.display = 'flex'; };
+    el('copyPromptBtn').onclick = async () => {
+      const btn = el('copyPromptBtn');
+      const res = modalMode === 'breakdown'
+        ? await fetch(`/api/decks/${currentDeckId}/breakdown/prompt`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: currentPath(), stepId: modalTargetStepId, userHint: el('qInput').value }) })
+        : await fetch('/api/prompt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: el('qInput').value.trim() || 'Solve x^2 - 5x + 6 = 0' }) });
+      const d = await res.json();
+      if (d.prompt) { await navigator.clipboard.writeText(d.prompt); btn.textContent = 'Copied ✓'; setTimeout(() => { btn.textContent = 'Copy Prompt'; }, 1200); }
+    };
+    el('submitInputBtn').onclick = async () => {
+      modalErr.classList.remove('open');
+      const btn = el('submitInputBtn'); btn.disabled = true; btn.textContent = modalTab === 'ai' ? 'Creating…' : 'Validating…';
+      try {
+        if (modalMode === 'breakdown') {
+          const payload = modalTab === 'json'
+            ? { path: currentPath(), stepId: modalTargetStepId, jsonText: el('jsonInput').value }
+            : { path: currentPath(), stepId: modalTargetStepId, userHint: el('qInput').value, provider: el('providerSel').value, apiKey: el('apiKeyInput').value.trim() || undefined };
+          const res = await fetch(`/api/decks/${currentDeckId}/breakdown`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          const d = await res.json();
+          if (!res.ok) { modalErr.textContent = d.error || 'Failed.'; modalErr.classList.add('open'); return; }
+          inputModal.classList.remove('open');
+          currentScope().savedIndex = stateIndex;
+          navStack.push({ path: d.path, label: d.title.length > 22 ? d.title.slice(0, 20) + '…' : d.title, savedIndex: 0 });
+          await loadScope(0, true);
+          return;
+        }
+        const payload = modalTab === 'json'
+          ? { jsonText: el('jsonInput').value }
+          : { question: el('qInput').value, provider: el('providerSel').value, apiKey: el('apiKeyInput').value.trim() || undefined };
+        const res = await fetch('/api/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const d = await res.json();
+        if (!res.ok) { modalErr.textContent = d.error || 'Failed.'; modalErr.classList.add('open'); return; }
+        inputModal.classList.remove('open');
+        await refreshDeckList();
+        currentDeckId = d.deckId; navStack = [{ path: [], label: 'Solution', savedIndex: 0 }];
+        renderQuestionSidebar();
+        await loadScope(0, true);
+      } catch (e) { modalErr.textContent = e.message; modalErr.classList.add('open'); }
+      finally { btn.disabled = false; btn.textContent = 'Create & Animate'; }
+    };
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { speedPopover.classList.remove('open'); speedMenuBtn.classList.remove('active'); return; }
+      if (document.querySelector('.modal-backdrop.open')) return;
+      if (!manifest) return;
+      if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); stepForward(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepBackward(); }
+      else if (e.key.toLowerCase() === 'r') replayCurrent();
+    });
+
+    (async () => {
+      applyPrefs();
+      setPlaybackSpeed(prefs.defaultSpeed);
+      try { serverConfig = await (await fetch('/api/config')).json(); } catch {}
+      await refreshDeckList();
+      await refreshCacheInfo();
+      if (decks.length > 0) await openDeck(decks[decks.length - 1].id);
+      else showNoQuestionsState();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+{
+  "id": "quadratic-formula-v3",
+  "deckId": "quadratic-formula-v3",
+  "title": "Deriving the Quadratic Formula",
+  "subtitle": "Structured JSON \u2192 deterministic reactive-manim compiler \u2192 per-click MP4 clips",
+  "quality": "l",
+  "isBreakdown": false,
+  "poster": "/clips/quadratic-formula-v3/start.png",
+  "totalSteps": 12,
+  "readyCount": 12,
+  "steps": [
+    {
+      "id": "01_divide_by_a",
+      "badge": "Divide by a",
+      "note": "Divide every term by a (assuming a \u2260 0).",
+      "ready": true,
+      "clip": "/clips/quadratic-formula-v3/01_divide_by_a.mp4",
+      "reverseClip": "/clips/quadratic-formula-v3/01_divide_by_a_rev.mp4",
+      "endPoster": "/clips/quadratic-formula-v3/01_divide_by_a_end.png",
+      "quiz": null
+    },
+    {
+      "id": "02_simplify",
+      "badge": "Simplify",
+      "note": "Cancel a/a = 1 on the left and 0/a = 0 on the right.",
+      "ready": true,
+      "clip": "/clips/quadratic-formula-v3/02_simplify.mp4",
+      "reverseClip": "/clips/quadratic-formula-v3/02_simplify_rev.mp4",
+      "endPoster": "/clips/quadratic-formula-v3/02_simplify_end.png",
+      "quiz": null
+    },
+    {
+      "id": "03_isolate_x",
+      "badge": "Isolate x Terms",
+      "note": "Move +c/a across the equals sign to get \u2212c/a.",
+      "ready": true,
+      "clip": "/clips/quadratic-formula-v3/03_isolate_x.mp4",
+      "reverseClip": "/clips/quadratic-formula-v3/03_isolate_x_rev.mp4",
+      "endPoster": "/clips/quadratic-formula-v3/03_isolate_x_end.png",
+      "quiz": null
+    },
+    {
+      "id": "04_complete_square",
+      "badge": "Complete the Square",
+      "note": "Add (b / 2a)\u00b2 to both sides to keep the equation balanced.",
+      "ready": true,
+      "clip": "/clips/quadratic-formula-v3/04_complete_square.mp4",
+      "reverseClip": "/clips/quadratic-formula-v3/04_complete_square_rev.mp4",
+      "endPoster": "/clips/quadratic-formula-v3/04_complete_square_end.png",
+      "quiz": {
+        "question": "Which term completes the square for x\u00b2 + (b/a)x?",
+        "options": [
+          "(b / a)\u00b2",
+          "(b / 2a)\u00b2",
+          "b\u00b2 / a"
+        ],
+        "correctIndex": 1,
+        "hint": "Take half of the x-coefficient (b/a), then square it."
+      },
+      "breakdown": {
+        "id": "why_b_over_2a_sq",
+        "title": "Why Add (b / 2a)\u00b2?",
+        "buttonLabel": "Breakdown: why (b/2a)\u00b2?",
+        "stepCount": 3,
+        "cached": false
+      }
+    },
+    {
+      "id": "05_factor_lhs",
+      "badge": "Factor LHS",
+      "note": "Factor the left-hand side cleanly into (x + b/2a)\u00b2.",
+      "ready": true,
+      "clip": "/clips/quadratic-formula-v3/05_factor_lhs.mp4",
+      "reverseClip": "/clips/quadratic-formula-v3/05_factor_lhs_rev.mp4",
+      "endPoster": "/clips/quadratic-formula-v3/05_factor_lhs_end.png",
+      "quiz": null
+    },
+    {
+      "id": "06_expand_rhs_square",
+      "badge": "Power of a Quotient",
+      "note": "Distribute the square: (b / 2a)\u00b2 = b\u00b2 / 4a\u00b2.",
+      "ready": true,
+      "clip": "/clips/quadratic-formula-v3/06_expand_rhs_square.mp4",
+      "reverseClip": "/clips/quadratic-formula-v3/06_expand_rhs_square_rev.mp4",
+      "endPoster": "/clips/quadratic-formula-v3/06_expand_rhs_square_end.png",
+      "quiz": null
+    },
+    {
+      "id": "07_common_denom",
+      "badge": "Common Denominator",
+      "note": "Scale \u2212c/a by 4a/4a so both fractions share denominator 4a\u00b2.",
+      "ready": true,
+      "clip": "/clips/quadratic-formula-v3/07_common_denom.mp4",
+      "reverseClip": "/clips/quadratic-formula-v3/07_common_denom_rev.mp4",
+      "endPoster": "/clips/quadratic-formula-v3/07_common_denom_end.png",
+      "quiz": null
+    },
+    {
+      "id": "08_combine_rhs",
+      "badge": "Combine Fractions",
+      "note": "Merge over 4a\u00b2 and place b\u00b2 before \u22124ac.",
+      "ready": true,
+      "clip": "/clips/quadratic-formula-v3/08_combine_rhs.mp4",
+      "reverseClip": "/clips/quadratic-formula-v3/08_combine_rhs_rev.mp4",
+      "endPoster": "/clips/quadratic-formula-v3/08_combine_rhs_end.png",
+      "quiz": null
+    },
+    {
+      "id": "09_square_root",
+      "badge": "Square Root",
+      "note": "Take \u00b1\u221a of both sides to undo the square on the left.",
+      "ready": true,
+      "clip": "/clips/quadratic-formula-v3/09_square_root.mp4",
+      "reverseClip": "/clips/quadratic-formula-v3/09_square_root_rev.mp4",
+      "endPoster": "/clips/quadratic-formula-v3/09_square_root_end.png",
+      "quiz": {
+        "question": "When taking the square root of both sides of u\u00b2 = k, what must we include?",
+        "options": [
+          "Only +\u221ak",
+          "Only \u2212\u221ak",
+          "\u00b1\u221ak (both signs)"
+        ],
+        "correctIndex": 2,
+        "hint": "Both (+\u221ak)\u00b2 and (\u2212\u221ak)\u00b2 equal k."
+      }
+    },
+    {
+      "id": "10_simplify_radical",
+      "badge": "Simplify Radical",
+      "note": "Evaluate \u221a(4a\u00b2) = 2a in the denominator.",
+      "ready": true,
+      "clip": "/clips/quadratic-formula-v3/10_simplify_radical.mp4",
+      "reverseClip": "/clips/quadratic-formula-v3/10_simplify_radical_rev.mp4",
+      "endPoster": "/clips/quadratic-formula-v3/10_simplify_radical_end.png",
+      "quiz": null
+    },
+    {
+      "id": "11_isolate_x_final",
+      "badge": "Isolate x",
+      "note": "Move +b/2a across the equals sign to get \u2212b/2a.",
+      "ready": true,
+      "clip": "/clips/quadratic-formula-v3/11_isolate_x_final.mp4",
+      "reverseClip": "/clips/quadratic-formula-v3/11_isolate_x_final_rev.mp4",
+      "endPoster": "/clips/quadratic-formula-v3/11_isolate_x_final_end.png",
+      "quiz": null
+    },
+    {
+      "id": "12_final_formula",
+      "badge": "Final Formula",
+      "note": "Merge both fractions over 2a to reveal the quadratic formula!",
+      "ready": true,
+      "clip": "/clips/quadratic-formula-v3/12_final_formula.mp4",
+      "reverseClip": "/clips/quadratic-formula-v3/12_final_formula_rev.mp4",
+      "endPoster": "/clips/quadratic-formula-v3/12_final_formula_end.png",
+      "quiz": null
+    }
+  ]
+}

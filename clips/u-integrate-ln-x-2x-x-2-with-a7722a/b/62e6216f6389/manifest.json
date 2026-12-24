@@ -1,0 +1,190 @@
+{
+  "id": "u-integrate-ln-x-2x-x-2-with-a7722a__ibp-lnx-over-x2",
+  "deckId": "u-integrate-ln-x-2x-x-2-with-a7722a",
+  "path": [
+    "ibp-lnx-over-x2"
+  ],
+  "depth": 1,
+  "maxDepth": 5,
+  "title": "Integration by Parts for ln(x)/x\u00b2",
+  "subtitle": "Finding the antiderivative of the first integral",
+  "quality": "l",
+  "isBreakdown": true,
+  "poster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/62e6216f6389/start.png",
+  "totalSteps": 4,
+  "readyCount": 4,
+  "steps": [
+    {
+      "id": "b1_choose_uv",
+      "badge": "Identify u and dv",
+      "note": "Rewrite 1/x\u00b2 as x\u207b\u00b2 to set up integration by parts.",
+      "ready": true,
+      "clip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/62e6216f6389/b1_choose_uv.mp4",
+      "reverseClip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/62e6216f6389/b1_choose_uv_rev.mp4",
+      "endPoster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/62e6216f6389/b1_choose_uv_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true,
+      "focusTokens": "int (\\ln  x)/(x^2) \\,dx int \\ln  x \\cdot  x^{-2}\\,dx"
+    },
+    {
+      "id": "b2_apply_ibp",
+      "badge": "Integration by Parts",
+      "note": "Apply \u222b u dv = uv \u2212 \u222b v du with du = (1/x) dx and v = \u22121/x.",
+      "ready": true,
+      "clip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/62e6216f6389/b2_apply_ibp.mp4",
+      "reverseClip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/62e6216f6389/b2_apply_ibp_rev.mp4",
+      "endPoster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/62e6216f6389/b2_apply_ibp_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true,
+      "focusTokens": "int \\ln  x \\cdot  x^{-2}\\,dx (\\ln x)\\Big(-\\frac{1}{x}\\Big) - int \\Big(-\\frac{1}{x}\\Big) \\frac{1}{x}\\,dx"
+    },
+    {
+      "id": "b3_simplify_integrand",
+      "badge": "Algebra",
+      "note": "Cancel the double negative and combine (\u22121/x)(1/x) into x\u207b\u00b2.",
+      "ready": true,
+      "clip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/62e6216f6389/b3_simplify_integrand.mp4",
+      "reverseClip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/62e6216f6389/b3_simplify_integrand_rev.mp4",
+      "endPoster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/62e6216f6389/b3_simplify_integrand_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true,
+      "focusTokens": "(\\ln x)\\Big(-\\frac{1}{x}\\Big) - int \\Big(-\\frac{1}{x}\\Big) \\frac{1}{x}\\,dx -\\frac{\\ln x}{x} + int x^{-2}\\,dx"
+    },
+    {
+      "id": "b4_power_rule",
+      "badge": "Power Rule",
+      "note": "Integrate x\u207b\u00b2 to get \u22121/x, completing the first antiderivative.",
+      "ready": true,
+      "clip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/62e6216f6389/b4_power_rule.mp4",
+      "reverseClip": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/62e6216f6389/b4_power_rule_rev.mp4",
+      "endPoster": "/clips/u-integrate-ln-x-2x-x-2-with-a7722a/b/62e6216f6389/b4_power_rule_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true,
+      "focusTokens": "-\\frac{\\ln x}{x} + int x^{-2}\\,dx -\\frac{\\ln x}{x} - \\frac{1}{x}"
+    }
+  ],
+  "bigPicture": {
+    "parentTitle": "Definite Integral of (\\ln x + 2x)/x^2",
+    "parentStepBadge": "Integration",
+    "parentStepNote": "Evaluate the first integral using integration by parts and the second directly.",
+    "parentFrom": {
+      "id": "root_2",
+      "kind": "row",
+      "children": [
+        {
+          "id": "int_1",
+          "kind": "integral",
+          "a": {
+            "id": "sub_e1",
+            "kind": "sym",
+            "tex": "e^{-1}"
+          },
+          "b": {
+            "id": "sup_1",
+            "kind": "sym",
+            "tex": "1"
+          },
+          "body": {
+            "id": "frac_1",
+            "kind": "frac",
+            "num": {
+              "id": "ln_term",
+              "kind": "func",
+              "name": "\\ln",
+              "arg": {
+                "id": "x_1",
+                "kind": "sym",
+                "tex": "x"
+              }
+            },
+            "den": {
+              "id": "den_0",
+              "kind": "sym",
+              "tex": "x^2"
+            }
+          }
+        },
+        {
+          "id": "plus_op",
+          "kind": "sym",
+          "tex": "+"
+        },
+        {
+          "id": "int_2",
+          "kind": "integral",
+          "a": {
+            "id": "sub_e1",
+            "kind": "sym",
+            "tex": "e^{-1}"
+          },
+          "b": {
+            "id": "sup_1",
+            "kind": "sym",
+            "tex": "1"
+          },
+          "body": {
+            "id": "frac_simp",
+            "kind": "frac",
+            "num": {
+              "id": "two_sym",
+              "kind": "sym",
+              "tex": "2"
+            },
+            "den": {
+              "id": "x_sym",
+              "kind": "sym",
+              "tex": "x"
+            }
+          }
+        }
+      ]
+    },
+    "parentTo": {
+      "id": "root_3",
+      "kind": "row",
+      "children": [
+        {
+          "id": "eval_parts_box",
+          "kind": "paren",
+          "body": {
+            "id": "row_parts_res",
+            "kind": "row",
+            "children": [
+              {
+                "id": "neg_frac",
+                "kind": "sym",
+                "tex": "-\\frac{\\ln x}{x}"
+              },
+              {
+                "id": "minus_op",
+                "kind": "sym",
+                "tex": "-"
+              },
+              {
+                "id": "inv_x",
+                "kind": "sym",
+                "tex": "\\frac{1}{x}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "plus_op",
+          "kind": "sym",
+          "tex": "+"
+        },
+        {
+          "id": "int_2_res",
+          "kind": "sym",
+          "tex": "2\\ln|x|"
+        }
+      ]
+    },
+    "depth": 1,
+    "maxDepth": 5
+  }
+}

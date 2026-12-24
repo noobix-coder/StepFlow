@@ -1,0 +1,389 @@
+{
+  "deckId": "u-integrate-ln-x-2x-x-2-with-a7722a",
+  "title": "Definite Integral of (\\ln x + 2x)/x^2",
+  "maxDepth": 5,
+  "steps": [
+    {
+      "stepIndex": 1,
+      "id": "step_split",
+      "badge": "Fraction Splitting",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 2,
+      "id": "step_linearity",
+      "badge": "Linearity",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 3,
+      "id": "step_integration",
+      "badge": "Integration",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": {
+        "id": "ibp-lnx-over-x2",
+        "title": "Integration by Parts for ln(x)/x\u00b2",
+        "path": [
+          "ibp-lnx-over-x2"
+        ],
+        "depth": 1,
+        "cached": true,
+        "steps": [
+          {
+            "stepIndex": 1,
+            "id": "b1_choose_uv",
+            "badge": "Identify u and dv",
+            "ready": true,
+            "path": [
+              "ibp-lnx-over-x2"
+            ],
+            "depth": 1,
+            "breakdown": {
+              "id": "rewrite-lnx-over-x2-for-ibp",
+              "title": "Rewriting ln(x)/x\u00b2 as a Product",
+              "path": [
+                "ibp-lnx-over-x2",
+                "rewrite-lnx-over-x2-for-ibp"
+              ],
+              "depth": 2,
+              "cached": true,
+              "steps": [
+                {
+                  "stepIndex": 1,
+                  "id": "b1_split_fraction",
+                  "badge": "Factor Numerator",
+                  "ready": true,
+                  "path": [
+                    "ibp-lnx-over-x2",
+                    "rewrite-lnx-over-x2-for-ibp"
+                  ],
+                  "depth": 2,
+                  "breakdown": null,
+                  "breakdowns": []
+                },
+                {
+                  "stepIndex": 2,
+                  "id": "b2_negative_exponent",
+                  "badge": "Exponent Rule",
+                  "ready": true,
+                  "path": [
+                    "ibp-lnx-over-x2",
+                    "rewrite-lnx-over-x2-for-ibp"
+                  ],
+                  "depth": 2,
+                  "breakdown": null,
+                  "breakdowns": []
+                },
+                {
+                  "stepIndex": 3,
+                  "id": "b3_group_dv",
+                  "badge": "LIATE Choice",
+                  "ready": true,
+                  "path": [
+                    "ibp-lnx-over-x2",
+                    "rewrite-lnx-over-x2-for-ibp"
+                  ],
+                  "depth": 2,
+                  "breakdown": null,
+                  "breakdowns": []
+                }
+              ]
+            },
+            "breakdowns": [
+              {
+                "id": "rewrite-lnx-over-x2-for-ibp",
+                "title": "Rewriting ln(x)/x\u00b2 as a Product",
+                "path": [
+                  "ibp-lnx-over-x2",
+                  "rewrite-lnx-over-x2-for-ibp"
+                ],
+                "depth": 2,
+                "cached": true,
+                "steps": [
+                  {
+                    "stepIndex": 1,
+                    "id": "b1_split_fraction",
+                    "badge": "Factor Numerator",
+                    "ready": true,
+                    "path": [
+                      "ibp-lnx-over-x2",
+                      "rewrite-lnx-over-x2-for-ibp"
+                    ],
+                    "depth": 2,
+                    "breakdown": null,
+                    "breakdowns": []
+                  },
+                  {
+                    "stepIndex": 2,
+                    "id": "b2_negative_exponent",
+                    "badge": "Exponent Rule",
+                    "ready": true,
+                    "path": [
+                      "ibp-lnx-over-x2",
+                      "rewrite-lnx-over-x2-for-ibp"
+                    ],
+                    "depth": 2,
+                    "breakdown": null,
+                    "breakdowns": []
+                  },
+                  {
+                    "stepIndex": 3,
+                    "id": "b3_group_dv",
+                    "badge": "LIATE Choice",
+                    "ready": true,
+                    "path": [
+                      "ibp-lnx-over-x2",
+                      "rewrite-lnx-over-x2-for-ibp"
+                    ],
+                    "depth": 2,
+                    "breakdown": null,
+                    "breakdowns": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stepIndex": 2,
+            "id": "b2_apply_ibp",
+            "badge": "Integration by Parts",
+            "ready": true,
+            "path": [
+              "ibp-lnx-over-x2"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          },
+          {
+            "stepIndex": 3,
+            "id": "b3_simplify_integrand",
+            "badge": "Algebra",
+            "ready": true,
+            "path": [
+              "ibp-lnx-over-x2"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          },
+          {
+            "stepIndex": 4,
+            "id": "b4_power_rule",
+            "badge": "Power Rule",
+            "ready": true,
+            "path": [
+              "ibp-lnx-over-x2"
+            ],
+            "depth": 1,
+            "breakdown": null,
+            "breakdowns": []
+          }
+        ]
+      },
+      "breakdowns": [
+        {
+          "id": "ibp-lnx-over-x2",
+          "title": "Integration by Parts for ln(x)/x\u00b2",
+          "path": [
+            "ibp-lnx-over-x2"
+          ],
+          "depth": 1,
+          "cached": true,
+          "steps": [
+            {
+              "stepIndex": 1,
+              "id": "b1_choose_uv",
+              "badge": "Identify u and dv",
+              "ready": true,
+              "path": [
+                "ibp-lnx-over-x2"
+              ],
+              "depth": 1,
+              "breakdown": {
+                "id": "rewrite-lnx-over-x2-for-ibp",
+                "title": "Rewriting ln(x)/x\u00b2 as a Product",
+                "path": [
+                  "ibp-lnx-over-x2",
+                  "rewrite-lnx-over-x2-for-ibp"
+                ],
+                "depth": 2,
+                "cached": true,
+                "steps": [
+                  {
+                    "stepIndex": 1,
+                    "id": "b1_split_fraction",
+                    "badge": "Factor Numerator",
+                    "ready": true,
+                    "path": [
+                      "ibp-lnx-over-x2",
+                      "rewrite-lnx-over-x2-for-ibp"
+                    ],
+                    "depth": 2,
+                    "breakdown": null,
+                    "breakdowns": []
+                  },
+                  {
+                    "stepIndex": 2,
+                    "id": "b2_negative_exponent",
+                    "badge": "Exponent Rule",
+                    "ready": true,
+                    "path": [
+                      "ibp-lnx-over-x2",
+                      "rewrite-lnx-over-x2-for-ibp"
+                    ],
+                    "depth": 2,
+                    "breakdown": null,
+                    "breakdowns": []
+                  },
+                  {
+                    "stepIndex": 3,
+                    "id": "b3_group_dv",
+                    "badge": "LIATE Choice",
+                    "ready": true,
+                    "path": [
+                      "ibp-lnx-over-x2",
+                      "rewrite-lnx-over-x2-for-ibp"
+                    ],
+                    "depth": 2,
+                    "breakdown": null,
+                    "breakdowns": []
+                  }
+                ]
+              },
+              "breakdowns": [
+                {
+                  "id": "rewrite-lnx-over-x2-for-ibp",
+                  "title": "Rewriting ln(x)/x\u00b2 as a Product",
+                  "path": [
+                    "ibp-lnx-over-x2",
+                    "rewrite-lnx-over-x2-for-ibp"
+                  ],
+                  "depth": 2,
+                  "cached": true,
+                  "steps": [
+                    {
+                      "stepIndex": 1,
+                      "id": "b1_split_fraction",
+                      "badge": "Factor Numerator",
+                      "ready": true,
+                      "path": [
+                        "ibp-lnx-over-x2",
+                        "rewrite-lnx-over-x2-for-ibp"
+                      ],
+                      "depth": 2,
+                      "breakdown": null,
+                      "breakdowns": []
+                    },
+                    {
+                      "stepIndex": 2,
+                      "id": "b2_negative_exponent",
+                      "badge": "Exponent Rule",
+                      "ready": true,
+                      "path": [
+                        "ibp-lnx-over-x2",
+                        "rewrite-lnx-over-x2-for-ibp"
+                      ],
+                      "depth": 2,
+                      "breakdown": null,
+                      "breakdowns": []
+                    },
+                    {
+                      "stepIndex": 3,
+                      "id": "b3_group_dv",
+                      "badge": "LIATE Choice",
+                      "ready": true,
+                      "path": [
+                        "ibp-lnx-over-x2",
+                        "rewrite-lnx-over-x2-for-ibp"
+                      ],
+                      "depth": 2,
+                      "breakdown": null,
+                      "breakdowns": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "stepIndex": 2,
+              "id": "b2_apply_ibp",
+              "badge": "Integration by Parts",
+              "ready": true,
+              "path": [
+                "ibp-lnx-over-x2"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            },
+            {
+              "stepIndex": 3,
+              "id": "b3_simplify_integrand",
+              "badge": "Algebra",
+              "ready": true,
+              "path": [
+                "ibp-lnx-over-x2"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            },
+            {
+              "stepIndex": 4,
+              "id": "b4_power_rule",
+              "badge": "Power Rule",
+              "ready": true,
+              "path": [
+                "ibp-lnx-over-x2"
+              ],
+              "depth": 1,
+              "breakdown": null,
+              "breakdowns": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stepIndex": 4,
+      "id": "step_simplify_antideriv",
+      "badge": "Combine Terms",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 5,
+      "id": "step_bounds",
+      "badge": "Fundamental Theorem",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    },
+    {
+      "stepIndex": 6,
+      "id": "step_final",
+      "badge": "Arithmetic Simplification",
+      "ready": true,
+      "path": [],
+      "depth": 0,
+      "breakdown": null,
+      "breakdowns": []
+    }
+  ]
+}

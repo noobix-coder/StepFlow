@@ -1,0 +1,68 @@
+{
+  "id": "integral-square-root-tangent__complete-square-integration-bridge__partial-fractions-to-integration-bridge__integrate-log-and-arctan-bridge",
+  "deckId": "integral-square-root-tangent",
+  "path": [
+    "complete-square-integration-bridge",
+    "partial-fractions-to-integration-bridge",
+    "integrate-log-and-arctan-bridge"
+  ],
+  "depth": 3,
+  "maxDepth": 5,
+  "title": "Distributing & Applying Integral Formulas",
+  "subtitle": "Focuses on each integral separately with animated rule callouts",
+  "quality": "l",
+  "isBreakdown": true,
+  "poster": "/clips/integral-square-root-tangent/b/5a34dd9c3d99/start.png",
+  "totalSteps": 4,
+  "readyCount": 4,
+  "steps": [
+    {
+      "id": "b1_split_integrals",
+      "badge": "Split Integrals",
+      "note": "Distribute 1/\u221a2 into both groups and separate into two integrals.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/b/5a34dd9c3d99/b1_split_integrals.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/b/5a34dd9c3d99/b1_split_integrals_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/b/5a34dd9c3d99/b1_split_integrals_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true
+    },
+    {
+      "id": "b2_log_part_only",
+      "badge": "Log Integral Only",
+      "note": "Focus on the log integral alone \u2014 each numerator is the derivative of its denominator.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/b/5a34dd9c3d99/b2_log_part_only.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/b/5a34dd9c3d99/b2_log_part_only_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/b/5a34dd9c3d99/b2_log_part_only_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true
+    },
+    {
+      "id": "b3_rewrite_a2",
+      "badge": "Arctan Integral Only",
+      "note": "Focus on the arctan integral alone \u2014 rewrite 1/2 as (1/\u221a2)\u00b2 so a is visible.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/b/5a34dd9c3d99/b3_rewrite_a2.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/b/5a34dd9c3d99/b3_rewrite_a2_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/b/5a34dd9c3d99/b3_rewrite_a2_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true
+    },
+    {
+      "id": "b4_apply_arctan_rule",
+      "badge": "Apply Arctan Rule",
+      "note": "Integrate each term using 1/a = \u221a2 and add +C.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/b/5a34dd9c3d99/b4_apply_arctan_rule.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/b/5a34dd9c3d99/b4_apply_arctan_rule_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/b/5a34dd9c3d99/b4_apply_arctan_rule_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": "log-trig-integral-v4",
+  "deckId": "log-trig-integral-v4",
+  "title": "Integrating ln(cos x + sin x) / (1 + sin 2x)",
+  "subtitle": "Definite integral from 0 to \u03c0/2 = 1 \u2212 \u03c0/4 (IBP + Symmetry + Breakdowns)",
+  "quality": "l",
+  "isBreakdown": false,
+  "poster": "/clips/log-trig-integral-v4/start.png",
+  "totalSteps": 9,
+  "readyCount": 9,
+  "steps": [
+    {
+      "id": "01_rewrite_denom",
+      "badge": "Factor Denominator",
+      "note": "Use 1 + sin(2x) = cos\u00b2x + sin\u00b2x + 2sin x cos x = (cos x + sin x)\u00b2.",
+      "ready": true,
+      "clip": "/clips/log-trig-integral-v4/01_rewrite_denom.mp4",
+      "reverseClip": "/clips/log-trig-integral-v4/01_rewrite_denom_rev.mp4",
+      "endPoster": "/clips/log-trig-integral-v4/01_rewrite_denom_end.png",
+      "quiz": {
+        "question": "How can we rewrite 1 + sin(2x) to match the numerator?",
+        "options": [
+          "(cos x + sin x)\u00b2",
+          "(cos x \u2212 sin x)\u00b2",
+          "2 cos\u00b2(x)"
+        ],
+        "correctIndex": 0,
+        "hint": "Recall 1 = cos\u00b2x + sin\u00b2x and sin(2x) = 2sin x cos x."
+      }
+    },
+    {
+      "id": "02_ibp",
+      "badge": "Integration by Parts",
+      "note": "Set u = ln(cos x + sin x) and v = sin x / (cos x + sin x), since v' = 1/(cos x + sin x)\u00b2.",
+      "ready": true,
+      "clip": "/clips/log-trig-integral-v4/02_ibp.mp4",
+      "reverseClip": "/clips/log-trig-integral-v4/02_ibp_rev.mp4",
+      "endPoster": "/clips/log-trig-integral-v4/02_ibp_end.png",
+      "quiz": null,
+      "breakdown": {
+        "id": "verify_v_derivative",
+        "title": "Verify Antiderivative v = sin x / (cos x + sin x)",
+        "buttonLabel": "Breakdown: why v = sin/(cos+sin)?",
+        "stepCount": 2,
+        "cached": false
+      }
+    },
+    {
+      "id": "03_boundary_zero",
+      "badge": "Boundary Term = 0",
+      "note": "At both x = \u03c0/2 and x = 0, ln(cos x + sin x) = ln(1) = 0, so the bracket vanishes!",
+      "ready": true,
+      "clip": "/clips/log-trig-integral-v4/03_boundary_zero.mp4",
+      "reverseClip": "/clips/log-trig-integral-v4/03_boundary_zero_rev.mp4",
+      "endPoster": "/clips/log-trig-integral-v4/03_boundary_zero_end.png",
+      "quiz": null
+    },
+    {
+      "id": "04_symmetry",
+      "badge": "King's Property",
+      "note": "Substitute x \u2192 \u03c0/2 \u2212 x: sin x \u2194 cos x, turning \u2212sin(cos\u2212sin) into +cos(cos\u2212sin).",
+      "ready": true,
+      "clip": "/clips/log-trig-integral-v4/04_symmetry.mp4",
+      "reverseClip": "/clips/log-trig-integral-v4/04_symmetry_rev.mp4",
+      "endPoster": "/clips/log-trig-integral-v4/04_symmetry_end.png",
+      "quiz": {
+        "question": "Under x \u2192 \u03c0/2 \u2212 x, what happens to (cos x \u2212 sin x)?",
+        "options": [
+          "Stays identical",
+          "Flips sign to (sin x \u2212 cos x)",
+          "Becomes (cos x + sin x)"
+        ],
+        "correctIndex": 1,
+        "hint": "cos(\u03c0/2 \u2212 x) = sin x and sin(\u03c0/2 \u2212 x) = cos x."
+      }
+    },
+    {
+      "id": "05_add_both",
+      "badge": "Add Both Forms of I",
+      "note": "Adding the step-3 and step-4 integrals gives 2I with numerator (cos x \u2212 sin x)\u00b2!",
+      "ready": true,
+      "clip": "/clips/log-trig-integral-v4/05_add_both.mp4",
+      "reverseClip": "/clips/log-trig-integral-v4/05_add_both_rev.mp4",
+      "endPoster": "/clips/log-trig-integral-v4/05_add_both_end.png",
+      "quiz": null
+    },
+    {
+      "id": "06_num_identity",
+      "badge": "Rewrite Numerator",
+      "note": "Use (cos x \u2212 sin x)\u00b2 = 2 \u2212 (cos x + sin x)\u00b2 so the fraction splits cleanly.",
+      "ready": true,
+      "clip": "/clips/log-trig-integral-v4/06_num_identity.mp4",
+      "reverseClip": "/clips/log-trig-integral-v4/06_num_identity_rev.mp4",
+      "endPoster": "/clips/log-trig-integral-v4/06_num_identity_end.png",
+      "quiz": null,
+      "breakdown": {
+        "id": "why_two_minus_sq",
+        "title": "Why (cos x \u2212 sin x)\u00b2 = 2 \u2212 (cos x + sin x)\u00b2",
+        "buttonLabel": "Breakdown: numerator identity",
+        "stepCount": 2,
+        "cached": false
+      }
+    },
+    {
+      "id": "07_split_divide2",
+      "badge": "Split & Divide by 2",
+      "note": "Split the fraction into two terms and divide the whole equation by 2.",
+      "ready": true,
+      "clip": "/clips/log-trig-integral-v4/07_split_divide2.mp4",
+      "reverseClip": "/clips/log-trig-integral-v4/07_split_divide2_rev.mp4",
+      "endPoster": "/clips/log-trig-integral-v4/07_split_divide2_end.png",
+      "quiz": null
+    },
+    {
+      "id": "08_antiderivative",
+      "badge": "Evaluate Both Integrals",
+      "note": "Use v = sin x / (cos x + sin x) for the first integral and (1/2)(\u03c0/2) = \u03c0/4 for the second.",
+      "ready": true,
+      "clip": "/clips/log-trig-integral-v4/08_antiderivative.mp4",
+      "reverseClip": "/clips/log-trig-integral-v4/08_antiderivative_rev.mp4",
+      "endPoster": "/clips/log-trig-integral-v4/08_antiderivative_end.png",
+      "quiz": null
+    },
+    {
+      "id": "09_final_answer",
+      "badge": "Simplify",
+      "note": "At \u03c0/2: 1/1 = 1. At 0: 0/1 = 0. Final exact answer: I = 1 \u2212 \u03c0/4 \u2248 0.2146!",
+      "ready": true,
+      "clip": "/clips/log-trig-integral-v4/09_final_answer.mp4",
+      "reverseClip": "/clips/log-trig-integral-v4/09_final_answer_rev.mp4",
+      "endPoster": "/clips/log-trig-integral-v4/09_final_answer_end.png",
+      "quiz": null
+    }
+  ]
+}

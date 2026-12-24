@@ -1,0 +1,57 @@
+{
+  "id": "integral-square-root-tangent__complete-square-integration-bridge__partial-fractions-to-integration-bridge__integrate-log-and-arctan-bridge__arctan-rule-application-bridge",
+  "deckId": "integral-square-root-tangent",
+  "path": [
+    "complete-square-integration-bridge",
+    "partial-fractions-to-integration-bridge",
+    "integrate-log-and-arctan-bridge",
+    "arctan-rule-application-bridge"
+  ],
+  "depth": 4,
+  "maxDepth": 5,
+  "title": "Applying the Arctan Integral Formula",
+  "subtitle": "Splitting the sum integral and evaluating each term with u = t \u00b1 1/\u221a2 and a = 1/\u221a2",
+  "quality": "l",
+  "isBreakdown": true,
+  "poster": "/clips/integral-square-root-tangent/b/31d2bdb40e2b/start.png",
+  "totalSteps": 3,
+  "readyCount": 3,
+  "steps": [
+    {
+      "id": "b1_split_sum_integral",
+      "badge": "Split Sum Integral",
+      "note": "Split the integral of the sum into two separate integrals while keeping 1/2 factored outside.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/b/31d2bdb40e2b/b1_split_sum_integral.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/b/31d2bdb40e2b/b1_split_sum_integral_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/b/31d2bdb40e2b/b1_split_sum_integral_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true
+    },
+    {
+      "id": "b2_apply_arctan_formula",
+      "badge": "Standard Arctan Form",
+      "note": "Use \u222b1/(u\u00b2 + a\u00b2)du = (1/a)tan\u207b\u00b9(u/a) with u = t \u00b1 1/\u221a2 (du = dt) and a = 1/\u221a2, then add +C.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/b/31d2bdb40e2b/b2_apply_arctan_formula.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/b/31d2bdb40e2b/b2_apply_arctan_formula_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/b/31d2bdb40e2b/b2_apply_arctan_formula_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true
+    },
+    {
+      "id": "b3_invert_coefficient",
+      "badge": "Simplify Reciprocal",
+      "note": "Simplify the leading reciprocal 1/(1/\u221a2) into \u221a2 in both arctan terms.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/b/31d2bdb40e2b/b3_invert_coefficient.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/b/31d2bdb40e2b/b3_invert_coefficient_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/b/31d2bdb40e2b/b3_invert_coefficient_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "hasGeminiEnvKey": false,
+  "hasOpenAIEnvKey": false,
+  "maxBreakdownDepth": 5,
+  "maxSiblingBreakdowns": 5,
+  "staticMode": true
+}

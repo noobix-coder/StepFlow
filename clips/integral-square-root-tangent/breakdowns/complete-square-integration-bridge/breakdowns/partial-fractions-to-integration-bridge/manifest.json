@@ -1,0 +1,67 @@
+{
+  "id": "integral-square-root-tangent__complete-square-integration-bridge__partial-fractions-to-integration-bridge",
+  "deckId": "integral-square-root-tangent",
+  "path": [
+    "complete-square-integration-bridge",
+    "partial-fractions-to-integration-bridge"
+  ],
+  "depth": 2,
+  "maxDepth": 2,
+  "title": "Numerator Splitting & Integration",
+  "subtitle": "Separating derivative terms for ln|u| and constants for arctan",
+  "quality": "l",
+  "isBreakdown": true,
+  "poster": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/breakdowns/partial-fractions-to-integration-bridge/start.png",
+  "totalSteps": 4,
+  "readyCount": 4,
+  "steps": [
+    {
+      "id": "b1_rewrite_numerators",
+      "badge": "Match Derivatives",
+      "note": "Rewrite each t as half the denominator's derivative (2t \u00b1 \u221a2) plus a balancing constant.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/breakdowns/partial-fractions-to-integration-bridge/b1_rewrite_numerators.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/breakdowns/partial-fractions-to-integration-bridge/b1_rewrite_numerators_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/breakdowns/partial-fractions-to-integration-bridge/b1_rewrite_numerators_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": false
+    },
+    {
+      "id": "b2_split_fractions",
+      "badge": "Group Terms",
+      "note": "Split each fraction into u'/u terms for logarithms and 1/((t \u00b1 a)^2 + a^2) terms for arctan.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/breakdowns/partial-fractions-to-integration-bridge/b2_split_fractions.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/breakdowns/partial-fractions-to-integration-bridge/b2_split_fractions_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/breakdowns/partial-fractions-to-integration-bridge/b2_split_fractions_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": false
+    },
+    {
+      "id": "b3_apply_formulas",
+      "badge": "Integrate",
+      "note": "Apply \u222b(u'/u)dt = ln|u| and \u222b1/(u^2+a^2)du = (1/a)arctan(u/a) with a = 1/\u221a2.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/breakdowns/partial-fractions-to-integration-bridge/b3_apply_formulas.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/breakdowns/partial-fractions-to-integration-bridge/b3_apply_formulas_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/breakdowns/partial-fractions-to-integration-bridge/b3_apply_formulas_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": false
+    },
+    {
+      "id": "b4_simplify_result",
+      "badge": "Log & Algebra Simplify",
+      "note": "Combine the difference of logs into a quotient and simplify the arctan coefficients and arguments.",
+      "ready": true,
+      "clip": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/breakdowns/partial-fractions-to-integration-bridge/b4_simplify_result.mp4",
+      "reverseClip": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/breakdowns/partial-fractions-to-integration-bridge/b4_simplify_result_rev.mp4",
+      "endPoster": "/clips/integral-square-root-tangent/breakdowns/complete-square-integration-bridge/breakdowns/partial-fractions-to-integration-bridge/b4_simplify_result_end.png",
+      "quiz": null,
+      "explain": null,
+      "canBreakdown": false
+    }
+  ]
+}

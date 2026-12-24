@@ -1,0 +1,33 @@
+{
+  "id": "log-trig-integral-v4__why_two_minus_sq",
+  "deckId": "log-trig-integral-v4",
+  "title": "Why (cos x \u2212 sin x)\u00b2 = 2 \u2212 (cos x + sin x)\u00b2",
+  "subtitle": "Adding the two squares gives 2",
+  "quality": "l",
+  "isBreakdown": true,
+  "poster": "/clips/log-trig-integral-v4/breakdowns/why_two_minus_sq/start.png",
+  "totalSteps": 2,
+  "readyCount": 2,
+  "steps": [
+    {
+      "id": "id_1_exp",
+      "badge": "Expand Squares",
+      "note": "cos\u00b2x + sin\u00b2x = 1 in both brackets; \u00b12sin x cos x = \u00b1sin 2x.",
+      "ready": true,
+      "clip": "/clips/log-trig-integral-v4/breakdowns/why_two_minus_sq/id_1_exp.mp4",
+      "reverseClip": "/clips/log-trig-integral-v4/breakdowns/why_two_minus_sq/id_1_exp_rev.mp4",
+      "endPoster": "/clips/log-trig-integral-v4/breakdowns/why_two_minus_sq/id_1_exp_end.png",
+      "quiz": null
+    },
+    {
+      "id": "id_2_add",
+      "badge": "Cancel \u00b1sin 2x",
+      "note": "\u2212sin 2x and +sin 2x cancel, leaving 1 + 1 = 2!",
+      "ready": true,
+      "clip": "/clips/log-trig-integral-v4/breakdowns/why_two_minus_sq/id_2_add.mp4",
+      "reverseClip": "/clips/log-trig-integral-v4/breakdowns/why_two_minus_sq/id_2_add_rev.mp4",
+      "endPoster": "/clips/log-trig-integral-v4/breakdowns/why_two_minus_sq/id_2_add_end.png",
+      "quiz": null
+    }
+  ]
+}

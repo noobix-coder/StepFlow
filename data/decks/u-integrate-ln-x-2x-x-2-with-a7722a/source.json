@@ -1,0 +1,846 @@
+{
+  "schemaVersion": "6.0-layered-breakdowns",
+  "id": "u-integrate-ln-x-2x-x-2-with-a7722a",
+  "title": "Definite Integral of (\\ln x + 2x)/x^2",
+  "subtitle": "Evaluate the integral from e^{-1} to 1, yielding 2 - e",
+  "backgroundColor": "#0F1117",
+  "states": {
+    "s0": {
+      "id": "root_0",
+      "kind": "integral",
+      "a": {
+        "id": "sub_e1",
+        "kind": "sym",
+        "tex": "e^{-1}"
+      },
+      "b": {
+        "id": "sup_1",
+        "kind": "sym",
+        "tex": "1"
+      },
+      "body": {
+        "id": "frac_body0",
+        "kind": "frac",
+        "num": {
+          "id": "num_0",
+          "kind": "paren",
+          "body": {
+            "id": "row_num0",
+            "kind": "row",
+            "children": [
+              {
+                "id": "ln_term",
+                "kind": "func",
+                "name": "\\ln",
+                "arg": {
+                  "id": "x_1",
+                  "kind": "sym",
+                  "tex": "x"
+                }
+              },
+              {
+                "id": "plus_op",
+                "kind": "sym",
+                "tex": "+"
+              },
+              {
+                "id": "two_x",
+                "kind": "sym",
+                "tex": "2x"
+              }
+            ]
+          }
+        },
+        "den": {
+          "id": "den_0",
+          "kind": "sym",
+          "tex": "x^2"
+        }
+      }
+    },
+    "s1": {
+      "id": "root_1",
+      "kind": "integral",
+      "a": {
+        "id": "sub_e1",
+        "kind": "sym",
+        "tex": "e^{-1}"
+      },
+      "b": {
+        "id": "sup_1",
+        "kind": "sym",
+        "tex": "1"
+      },
+      "body": {
+        "id": "row_split0",
+        "kind": "row",
+        "children": [
+          {
+            "id": "frac_1",
+            "kind": "frac",
+            "num": {
+              "id": "ln_term",
+              "kind": "func",
+              "name": "\\ln",
+              "arg": {
+                "id": "x_1",
+                "kind": "sym",
+                "tex": "x"
+              }
+            },
+            "den": {
+              "id": "den_0",
+              "kind": "sym",
+              "tex": "x^2"
+            }
+          },
+          {
+            "id": "plus_op",
+            "kind": "sym",
+            "tex": "+"
+          },
+          {
+            "id": "frac_2",
+            "kind": "frac",
+            "num": {
+              "id": "two_x_num",
+              "kind": "sym",
+              "tex": "2x"
+            },
+            "den": {
+              "id": "den_0",
+              "kind": "sym",
+              "tex": "x^2"
+            }
+          }
+        ]
+      }
+    },
+    "s2": {
+      "id": "root_2",
+      "kind": "row",
+      "children": [
+        {
+          "id": "int_1",
+          "kind": "integral",
+          "a": {
+            "id": "sub_e1",
+            "kind": "sym",
+            "tex": "e^{-1}"
+          },
+          "b": {
+            "id": "sup_1",
+            "kind": "sym",
+            "tex": "1"
+          },
+          "body": {
+            "id": "frac_1",
+            "kind": "frac",
+            "num": {
+              "id": "ln_term",
+              "kind": "func",
+              "name": "\\ln",
+              "arg": {
+                "id": "x_1",
+                "kind": "sym",
+                "tex": "x"
+              }
+            },
+            "den": {
+              "id": "den_0",
+              "kind": "sym",
+              "tex": "x^2"
+            }
+          }
+        },
+        {
+          "id": "plus_op",
+          "kind": "sym",
+          "tex": "+"
+        },
+        {
+          "id": "int_2",
+          "kind": "integral",
+          "a": {
+            "id": "sub_e1",
+            "kind": "sym",
+            "tex": "e^{-1}"
+          },
+          "b": {
+            "id": "sup_1",
+            "kind": "sym",
+            "tex": "1"
+          },
+          "body": {
+            "id": "frac_simp",
+            "kind": "frac",
+            "num": {
+              "id": "two_sym",
+              "kind": "sym",
+              "tex": "2"
+            },
+            "den": {
+              "id": "x_sym",
+              "kind": "sym",
+              "tex": "x"
+            }
+          }
+        }
+      ]
+    },
+    "s3": {
+      "id": "root_3",
+      "kind": "row",
+      "children": [
+        {
+          "id": "eval_parts_box",
+          "kind": "paren",
+          "body": {
+            "id": "row_parts_res",
+            "kind": "row",
+            "children": [
+              {
+                "id": "neg_frac",
+                "kind": "sym",
+                "tex": "-\\frac{\\ln x}{x}"
+              },
+              {
+                "id": "minus_op",
+                "kind": "sym",
+                "tex": "-"
+              },
+              {
+                "id": "inv_x",
+                "kind": "sym",
+                "tex": "\\frac{1}{x}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "plus_op",
+          "kind": "sym",
+          "tex": "+"
+        },
+        {
+          "id": "int_2_res",
+          "kind": "sym",
+          "tex": "2\\ln|x|"
+        }
+      ]
+    },
+    "s4": {
+      "id": "root_4",
+      "kind": "row",
+      "children": [
+        {
+          "id": "combined_ antideriv",
+          "kind": "sym",
+          "tex": "-\\frac{\\ln x + 1}{x} + 2\\ln x"
+        },
+        {
+          "id": "eval_bar",
+          "kind": "sym",
+          "tex": "\\Big|_{e^{-1}}^{1}"
+        }
+      ]
+    },
+    "s5": {
+      "id": "root_5",
+      "kind": "row",
+      "children": [
+        {
+          "id": "upper_eval",
+          "kind": "sym",
+          "tex": "(0 - 1) + 0"
+        },
+        {
+          "id": "minus_eval",
+          "kind": "sym",
+          "tex": "-"
+        },
+        {
+          "id": "lower_eval_paren",
+          "kind": "paren",
+          "body": {
+            "id": "lower_eval_body",
+            "kind": "sym",
+            "tex": "-\\frac{-1 + 1}{e^{-1}} + 2(-1)"
+          }
+        }
+      ]
+    },
+    "s6": {
+      "id": "root_6",
+      "kind": "sym",
+      "tex": "2 - e",
+      "role": "result"
+    }
+  },
+  "steps": [
+    {
+      "id": "step_split",
+      "from": "s0",
+      "to": "s1",
+      "badge": "Fraction Splitting",
+      "note": "Break the fraction into two separate integrals.",
+      "lagRatio": 0.3,
+      "quiz": {
+        "question": "How do we split the numerator?",
+        "options": [
+          "Divide each term by x^2",
+          "Use integration by parts directly",
+          "Multiply by x^{-2}"
+        ],
+        "correctIndex": 0,
+        "hint": "Split (A + B)/C into A/C + B/C."
+      }
+    },
+    {
+      "id": "step_linearity",
+      "from": "s1",
+      "to": "s2",
+      "badge": "Linearity",
+      "note": "Express as the sum of two separate integrals.",
+      "lagRatio": 0.3,
+      "quiz": {
+        "question": "What rule allows splitting across the sum?",
+        "options": [
+          "Linearity of integration",
+          "Chain rule",
+          "Product rule"
+        ],
+        "correctIndex": 0,
+        "hint": "Integral of a sum is the sum of integrals."
+      }
+    },
+    {
+      "id": "step_integration",
+      "from": "s2",
+      "to": "s3",
+      "badge": "Integration",
+      "note": "Evaluate the first integral using integration by parts and the second directly.",
+      "lagRatio": 0.35,
+      "quiz": {
+        "question": "What is the antiderivative of 2/x?",
+        "options": [
+          "2\\ln|x|",
+          "-2/x^2",
+          "\\ln(x^2)"
+        ],
+        "correctIndex": 0,
+        "hint": "Recall \\int \\frac{1}{x} dx = \\ln|x|."
+      },
+      "breakdown": {
+        "id": "ibp-lnx-over-x2",
+        "title": "Integration by Parts for ln(x)/x\u00b2",
+        "subtitle": "Finding the antiderivative of the first integral",
+        "buttonLabel": "Breakdown: Integration by Parts",
+        "states": {
+          "b0": {
+            "id": "int_1",
+            "kind": "integral",
+            "a": {
+              "id": "sub_e1",
+              "kind": "sym",
+              "tex": "e^{-1}"
+            },
+            "b": {
+              "id": "sup_1",
+              "kind": "sym",
+              "tex": "1"
+            },
+            "body": {
+              "id": "int_1_body_row",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "frac_1",
+                  "kind": "frac",
+                  "num": {
+                    "id": "ln_term",
+                    "kind": "func",
+                    "name": "\\ln ",
+                    "arg": {
+                      "id": "x_1",
+                      "kind": "sym",
+                      "tex": "x"
+                    }
+                  },
+                  "den": {
+                    "id": "den_0",
+                    "kind": "sym",
+                    "tex": "x^2"
+                  }
+                },
+                {
+                  "id": "dx_1",
+                  "kind": "sym",
+                  "tex": "\\,dx"
+                }
+              ]
+            }
+          },
+          "b1": {
+            "id": "int_1",
+            "kind": "integral",
+            "a": {
+              "id": "sub_e1",
+              "kind": "sym",
+              "tex": "e^{-1}"
+            },
+            "b": {
+              "id": "sup_1",
+              "kind": "sym",
+              "tex": "1"
+            },
+            "body": {
+              "id": "ibp_setup_row",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "ln_term",
+                  "kind": "func",
+                  "name": "\\ln ",
+                  "arg": {
+                    "id": "x_1",
+                    "kind": "sym",
+                    "tex": "x"
+                  },
+                  "role": "focus"
+                },
+                {
+                  "id": "cdot_ibp",
+                  "kind": "sym",
+                  "tex": "\\cdot "
+                },
+                {
+                  "id": "dv_term",
+                  "kind": "sym",
+                  "tex": "x^{-2}\\,dx",
+                  "role": "focus"
+                }
+              ]
+            }
+          },
+          "b2": {
+            "id": "ibp_applied_row",
+            "kind": "row",
+            "children": [
+              {
+                "id": "uv_term",
+                "kind": "sym",
+                "tex": "(\\ln x)\\Big(-\\frac{1}{x}\\Big)",
+                "role": "focus"
+              },
+              {
+                "id": "minus_int",
+                "kind": "sym",
+                "tex": "-"
+              },
+              {
+                "id": "vdu_int",
+                "kind": "integral",
+                "body": {
+                  "id": "vdu_body",
+                  "kind": "row",
+                  "children": [
+                    {
+                      "id": "v_sub",
+                      "kind": "sym",
+                      "tex": "\\Big(-\\frac{1}{x}\\Big)",
+                      "role": "focus"
+                    },
+                    {
+                      "id": "du_sub",
+                      "kind": "sym",
+                      "tex": "\\frac{1}{x}\\,dx",
+                      "role": "focus"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "b3": {
+            "id": "ibp_simp_row",
+            "kind": "row",
+            "children": [
+              {
+                "id": "neg_frac",
+                "kind": "sym",
+                "tex": "-\\frac{\\ln x}{x}"
+              },
+              {
+                "id": "plus_int",
+                "kind": "sym",
+                "tex": "+",
+                "role": "focus"
+              },
+              {
+                "id": "vdu_int",
+                "kind": "integral",
+                "body": {
+                  "id": "vdu_body_simp",
+                  "kind": "row",
+                  "children": [
+                    {
+                      "id": "x_neg2_dx",
+                      "kind": "sym",
+                      "tex": "x^{-2}\\,dx",
+                      "role": "focus"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "b4": {
+            "id": "eval_parts_box",
+            "kind": "paren",
+            "body": {
+              "id": "row_parts_res",
+              "kind": "row",
+              "children": [
+                {
+                  "id": "neg_frac",
+                  "kind": "sym",
+                  "tex": "-\\frac{\\ln x}{x}"
+                },
+                {
+                  "id": "minus_op",
+                  "kind": "sym",
+                  "tex": "-",
+                  "role": "result"
+                },
+                {
+                  "id": "inv_x",
+                  "kind": "sym",
+                  "tex": "\\frac{1}{x}",
+                  "role": "result"
+                }
+              ]
+            }
+          }
+        },
+        "steps": [
+          {
+            "id": "b1_choose_uv",
+            "from": "b0",
+            "to": "b1",
+            "badge": "Identify u and dv",
+            "note": "Rewrite 1/x\u00b2 as x\u207b\u00b2 to set up integration by parts.",
+            "callout": "u = \\ln x, \\quad dv = x^{-2}\\,dx",
+            "lagRatio": 0.35,
+            "breakdown": {
+              "id": "rewrite-lnx-over-x2-for-ibp",
+              "title": "Rewriting ln(x)/x\u00b2 as a Product",
+              "subtitle": "Separating the fraction and applying negative exponents to pick u and dv",
+              "buttonLabel": "Breakdown: Rewrite as Product",
+              "states": {
+                "b0": {
+                  "id": "int_1",
+                  "kind": "integral",
+                  "a": {
+                    "id": "sub_e1",
+                    "kind": "sym",
+                    "tex": "e^{-1}"
+                  },
+                  "b": {
+                    "id": "sup_1",
+                    "kind": "sym",
+                    "tex": "1"
+                  },
+                  "body": {
+                    "id": "int_1_body_row",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "frac_1",
+                        "kind": "frac",
+                        "num": {
+                          "id": "ln_term",
+                          "kind": "func",
+                          "name": "\\ln  ",
+                          "arg": {
+                            "id": "x_1",
+                            "kind": "sym",
+                            "tex": "x"
+                          }
+                        },
+                        "den": {
+                          "id": "den_0",
+                          "kind": "sym",
+                          "tex": "x^2"
+                        }
+                      },
+                      {
+                        "id": "dx_1",
+                        "kind": "sym",
+                        "tex": "\\,dx"
+                      }
+                    ]
+                  }
+                },
+                "b1": {
+                  "id": "int_1",
+                  "kind": "integral",
+                  "a": {
+                    "id": "sub_e1",
+                    "kind": "sym",
+                    "tex": "e^{-1}"
+                  },
+                  "b": {
+                    "id": "sup_1",
+                    "kind": "sym",
+                    "tex": "1"
+                  },
+                  "body": {
+                    "id": "split_prod_row",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "ln_term",
+                        "kind": "func",
+                        "name": "\\ln  ",
+                        "arg": {
+                          "id": "x_1",
+                          "kind": "sym",
+                          "tex": "x"
+                        }
+                      },
+                      {
+                        "id": "cdot_ibp",
+                        "kind": "sym",
+                        "tex": "\\cdot  "
+                      },
+                      {
+                        "id": "inv_x2_frac",
+                        "kind": "frac",
+                        "num": {
+                          "id": "one_num",
+                          "kind": "sym",
+                          "tex": "1",
+                          "role": "focus"
+                        },
+                        "den": {
+                          "id": "den_0",
+                          "kind": "sym",
+                          "tex": "x^2",
+                          "role": "focus"
+                        }
+                      },
+                      {
+                        "id": "dx_1",
+                        "kind": "sym",
+                        "tex": "\\,dx"
+                      }
+                    ]
+                  }
+                },
+                "b2": {
+                  "id": "int_1",
+                  "kind": "integral",
+                  "a": {
+                    "id": "sub_e1",
+                    "kind": "sym",
+                    "tex": "e^{-1}"
+                  },
+                  "b": {
+                    "id": "sup_1",
+                    "kind": "sym",
+                    "tex": "1"
+                  },
+                  "body": {
+                    "id": "neg_exp_row",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "ln_term",
+                        "kind": "func",
+                        "name": "\\ln  ",
+                        "arg": {
+                          "id": "x_1",
+                          "kind": "sym",
+                          "tex": "x"
+                        }
+                      },
+                      {
+                        "id": "cdot_ibp",
+                        "kind": "sym",
+                        "tex": "\\cdot  "
+                      },
+                      {
+                        "id": "x_neg2_sym",
+                        "kind": "sym",
+                        "tex": "x^{-2}",
+                        "role": "focus"
+                      },
+                      {
+                        "id": "dx_1",
+                        "kind": "sym",
+                        "tex": "\\,dx"
+                      }
+                    ]
+                  }
+                },
+                "b3": {
+                  "id": "int_1",
+                  "kind": "integral",
+                  "a": {
+                    "id": "sub_e1",
+                    "kind": "sym",
+                    "tex": "e^{-1}"
+                  },
+                  "b": {
+                    "id": "sup_1",
+                    "kind": "sym",
+                    "tex": "1"
+                  },
+                  "body": {
+                    "id": "ibp_setup_row",
+                    "kind": "row",
+                    "children": [
+                      {
+                        "id": "ln_term",
+                        "kind": "func",
+                        "name": "\\ln  ",
+                        "arg": {
+                          "id": "x_1",
+                          "kind": "sym",
+                          "tex": "x"
+                        },
+                        "role": "focus"
+                      },
+                      {
+                        "id": "cdot_ibp",
+                        "kind": "sym",
+                        "tex": "\\cdot  "
+                      },
+                      {
+                        "id": "dv_term",
+                        "kind": "sym",
+                        "tex": "x^{-2}\\,dx",
+                        "role": "focus"
+                      }
+                    ]
+                  }
+                }
+              },
+              "steps": [
+                {
+                  "id": "b1_split_fraction",
+                  "from": "b0",
+                  "to": "b1",
+                  "badge": "Factor Numerator",
+                  "note": "Pull ln(x) out of the numerator to write the integrand as a product.",
+                  "callout": "\\frac{A}{B} = A \\cdot \\frac{1}{B}",
+                  "lagRatio": 0.35
+                },
+                {
+                  "id": "b2_negative_exponent",
+                  "from": "b1",
+                  "to": "b2",
+                  "badge": "Exponent Rule",
+                  "note": "Rewrite 1/x\u00b2 as x\u207b\u00b2 using the negative exponent rule.",
+                  "callout": "\\frac{1}{x^n} = x^{-n} \\implies \\frac{1}{x^2} = x^{-2}",
+                  "lagRatio": 0.35
+                },
+                {
+                  "id": "b3_group_dv",
+                  "from": "b2",
+                  "to": "b3",
+                  "badge": "LIATE Choice",
+                  "note": "Group x\u207b\u00b2 dx together as dv and keep ln(x) as u.",
+                  "callout": "u = \\ln x, \\quad dv = x^{-2}\\,dx",
+                  "lagRatio": 0.35
+                }
+              ]
+            }
+          },
+          {
+            "id": "b2_apply_ibp",
+            "from": "b1",
+            "to": "b2",
+            "badge": "Integration by Parts",
+            "note": "Apply \u222b u dv = uv \u2212 \u222b v du with du = (1/x) dx and v = \u22121/x.",
+            "callout": "\\int u\\,dv = uv - \\int v\\,du, \\quad du = \\frac{1}{x}\\,dx, \\; v = -\\frac{1}{x}",
+            "lagRatio": 0.35
+          },
+          {
+            "id": "b3_simplify_integrand",
+            "from": "b2",
+            "to": "b3",
+            "badge": "Algebra",
+            "note": "Cancel the double negative and combine (\u22121/x)(1/x) into x\u207b\u00b2.",
+            "callout": "-\\int \\Big(-\\frac{1}{x}\\Big)\\frac{1}{x}\\,dx = +\\int x^{-2}\\,dx",
+            "lagRatio": 0.35
+          },
+          {
+            "id": "b4_power_rule",
+            "from": "b3",
+            "to": "b4",
+            "badge": "Power Rule",
+            "note": "Integrate x\u207b\u00b2 to get \u22121/x, completing the first antiderivative.",
+            "callout": "\\int x^{-2}\\,dx = \\frac{x^{-1}}{-1} = -\\frac{1}{x}",
+            "lagRatio": 0.35
+          }
+        ]
+      }
+    },
+    {
+      "id": "step_simplify_antideriv",
+      "from": "s3",
+      "to": "s4",
+      "badge": "Combine Terms",
+      "note": "Combine the algebraic terms into a single expression.",
+      "lagRatio": 0.3,
+      "quiz": {
+        "question": "What is the combined expression?",
+        "options": [
+          "-\\frac{\\ln x + 1}{x} + 2\\ln x",
+          "\\frac{\\ln x}{x^2}",
+          "-\\frac{1}{x} + 2x"
+        ],
+        "correctIndex": 0,
+        "hint": "Factor out common terms in the numerator."
+      }
+    },
+    {
+      "id": "step_bounds",
+      "from": "s4",
+      "to": "s5",
+      "badge": "Fundamental Theorem",
+      "note": "Substitute the upper bound 1 and lower bound e^{-1}.",
+      "lagRatio": 0.35,
+      "quiz": {
+        "question": "What is \\ln(1)?",
+        "options": [
+          "0",
+          "1",
+          "e"
+        ],
+        "correctIndex": 0,
+        "hint": "Logarithm of 1 is always zero."
+      }
+    },
+    {
+      "id": "step_final",
+      "from": "s5",
+      "to": "s6",
+      "badge": "Arithmetic Simplification",
+      "note": "Simplify the evaluated expression to the final exact value.",
+      "lagRatio": 0.3,
+      "quiz": {
+        "question": "What is the final evaluated result?",
+        "options": [
+          "2 - e",
+          "e - 1",
+          "1 + e"
+        ],
+        "correctIndex": 0,
+        "hint": "Simplify -1 - (-2 - e)."
+      }
+    }
+  ]
+}
