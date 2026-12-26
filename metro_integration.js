@@ -748,7 +748,7 @@
 
     // Clear active approach flag whenever user explicitly opens a question in the left sidebar
     document.addEventListener('click', (e) => {
-      if (e.target && e.target.closest && e.target.closest('.q-item')) {
+      if (e.target && e.target.closest && e.target.closest('.q-row')) {
         window.__stepflowActiveApproachId = null;
         activeApproachIdx = 0;
       }

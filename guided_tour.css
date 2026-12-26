@@ -1,0 +1,94 @@
+/* StepFlow V10 — Interactive 6-Step Spotlight Tour (First-time onboarding on Quadratic Formula) */
+.tour-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: auto;
+}
+.tour-overlay.open { display: block; }
+
+.tour-spot {
+  position: fixed;
+  border-radius: 12px;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 9999px rgba(5, 8, 16, 0.72), 0 0 24px rgba(56, 189, 248, 0.45);
+  pointer-events: none;
+  transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="light"] .tour-spot {
+  box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.56), 0 0 20px rgba(2, 132, 199, 0.45);
+}
+
+.tour-card {
+  position: fixed;
+  width: min(350px, 92vw);
+  z-index: 205;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--accent);
+  border-radius: 14px;
+  padding: 15px 16px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: top 220ms ease, left 220ms ease;
+}
+.tour-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.tour-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+.tour-body {
+  font-size: 12.8px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+.tour-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+.tour-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+.tour-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  display: inline-block;
+}
+.tour-dots i.active {
+  width: 16px;
+  background: var(--accent);
+}
+.tour-skip {
+  font-size: 11px;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  text-decoration: underline;
+}
+button.tour-skip:hover:not(:disabled) {
+  color: var(--text);
+  background: transparent;
+}

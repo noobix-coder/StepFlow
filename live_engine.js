@@ -655,8 +655,8 @@ When verifying math, always check signs, constants, differentials (dx/dt/du), an
     buildDeckPrompt: (q) => `${DECK_PROMPT}\n\nMath question to solve and animate:\n${String(q || '').trim()}\n`,
     buildBreakdownPrompt: (title, st, fs, ts, hint = '') =>
       `${BREAKDOWN_PROMPT}\n\nProblem context: ${title}\nStep badge: ${st.badge || ''}\nStep note: ${st.note || ''}${hint.trim() ? `\nUser question / confusion / specific focus to address: ${hint.trim()}` : ''}\n\nfromState JSON:\n${JSON.stringify(fs)}\n\ntoState JSON:\n${JSON.stringify(ts)}\n`,
-    buildExplainPrompt: (title, st, fs, ts) =>
-      `${EXPLAIN_PROMPT}\n\nProblem: ${title}\nStep: ${st.badge || ''} — ${st.note || ''}\nfromState: ${JSON.stringify(fs)}\ntoState: ${JSON.stringify(ts)}\n`,
+    buildExplainPrompt: (title, st, fs, ts, hint = '') =>
+      `${EXPLAIN_PROMPT}\n\nProblem: ${title}\nStep: ${st.badge || ''} — ${st.note || ''}${hint && hint.trim() ? `\nStudent's specific confusion to address clearly: ${hint.trim()}` : ''}\nfromState: ${JSON.stringify(fs)}\ntoState: ${JSON.stringify(ts)}\n`,
     buildCheckApproachPrompt: (title, branchFromIdx, branchFromNode, targetNode, ideaText) =>
       `${CHECK_APPROACH_PROMPT}\n\nProblem: ${title}\nBranching from step: ${branchFromIdx}\nCurrent equation AST:\n${JSON.stringify(branchFromNode || {})}\nTarget / final equation AST:\n${JSON.stringify(targetNode || {})}\n\nStudent's proposed approach:\n${String(ideaText || '').trim()}\n`,
     buildApproachStepsPrompt: (title, branchFromIdx, branchFromNode, targetNode, ideaText, feedback = '') =>

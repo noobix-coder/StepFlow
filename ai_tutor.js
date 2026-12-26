@@ -456,6 +456,107 @@
           btn.onclick = () => applyPatch(m, btn, tEl('tutorErr'));
           row.append(tag, btn);
           div.appendChild(row);
+        } else if (m.role === 'ai' && m.text) {
+          // Let user explicitly decide whether to save any AI Tutor reply into the active step's Explanation card!
+          const curMan = window.__getManifest ? window.__getManifest() : null;
+          const curIdx = window.__getStateIndex ? window.__getStateIndex() : 0;
+          const curStep = curMan && curIdx > 0 ? curMan.steps?.[curIdx - 1] : null;
+          if (curStep) {
+            const row = document.createElement('div');
+            row.className = 'tutor-patch-row';
+            const tag = document.createElement('span');
+            tag.className = 'tutor-patch-tag';
+            tag.style.color = 'var(--muted)';
+            tag.textContent = `Step ${curIdx}`;
+            const actions = document.createElement('div');
+            actions.className = 'btn-row';
+            actions.style.gap = '4px';
+
+            const saveMode = async (mode, triggerBtn) => {
+              const errEl = tEl('tutorErr');
+              errEl.classList.remove('open');
+              const existing = curStep.explain || null;
+              let payload;
+              if (mode === 'append' && existing) {
+                const extraBullets = [...(existing.bullets || []), m.text].slice(0, 6);
+                payload = {
+                  summary: existing.summary || m.text,
+                  bullets: extraBullets,
+                  ruleFormula: existing.ruleFormula || '',
+                };
+              } else {
+                payload = {
+                  summary: m.text,
+                  bullets: [],
+                  ruleFormula: '',
+                };
+              }
+              triggerBtn.disabled = true;
+              triggerBtn.textContent = 'Saving…';
+              try {
+                const res = await fetch(`/api/decks/${curMan.deckId}/explain`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ path: curMan.path || [], stepId: curStep.id, jsonText: JSON.stringify(payload) }),
+                });
+                const d = await res.json();
+                if (!res.ok) throw new Error(d.error || 'Could not save explanation.');
+                curStep.explain = d.explain;
+                m.savedAsExplain = true;
+                // Refresh Explanation card cleanly if open
+                const explainCard = document.getElementById('explainCard');
+                if (explainCard) {
+                  document.getElementById('explainSummary').textContent = d.explain.summary;
+                  const f = document.getElementById('explainFormula');
+                  if (d.explain.ruleFormula) { f.textContent = d.explain.ruleFormula; f.style.display = 'inline-block'; }
+                  else f.style.display = 'none';
+                  const ul = document.getElementById('explainBullets');
+                  ul.innerHTML = '';
+                  (d.explain.bullets || []).forEach((b) => { const li = document.createElement('li'); li.textContent = b; ul.appendChild(li); });
+                  explainCard.classList.add('open');
+                }
+                renderMessages();
+              } catch (e) {
+                triggerBtn.disabled = false;
+                triggerBtn.textContent = mode === 'append' ? 'Append' : '+ Add Explanation';
+                errEl.textContent = e.message || String(e);
+                errEl.classList.add('open');
+              }
+            };
+
+            if (m.savedAsExplain) {
+              const done = document.createElement('button');
+              done.type = 'button';
+              done.className = 'green tutor-apply-btn';
+              done.textContent = 'Added ✓';
+              done.disabled = true;
+              actions.appendChild(done);
+            } else if (curStep.explain && curStep.explain.summary) {
+              const repBtn = document.createElement('button');
+              repBtn.type = 'button';
+              repBtn.className = 'tutor-apply-btn';
+              repBtn.textContent = 'Replace';
+              repBtn.title = 'Replace current step explanation with this reply';
+              repBtn.onclick = () => saveMode('replace', repBtn);
+              const appBtn = document.createElement('button');
+              appBtn.type = 'button';
+              appBtn.className = 'green tutor-apply-btn';
+              appBtn.textContent = '+ Add Explanation';
+              appBtn.title = 'Append this reply to the current step explanation';
+              appBtn.onclick = () => saveMode('append', appBtn);
+              actions.append(repBtn, appBtn);
+            } else {
+              const addBtn = document.createElement('button');
+              addBtn.type = 'button';
+              addBtn.className = 'green tutor-apply-btn';
+              addBtn.textContent = '+ Add Explanation';
+              addBtn.title = 'Save this reply as the current step explanation';
+              addBtn.onclick = () => saveMode('replace', addBtn);
+              actions.appendChild(addBtn);
+            }
+            row.append(tag, actions);
+            div.appendChild(row);
+          }
         }
         box.appendChild(div);
       });

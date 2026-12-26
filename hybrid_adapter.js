@@ -487,7 +487,7 @@
       const st = (node?.steps || []).find((s) => s.id === b.stepId);
       if (!st) return jsonResp({ error: 'Step not found.' }, 404);
       return jsonResp({
-        prompt: E.buildExplainPrompt(node.title || scope.root.title, st, node.states[st.from], node.states[st.to]),
+        prompt: E.buildExplainPrompt(node.title || scope.root.title, st, node.states[st.from], node.states[st.to], b.userHint || ''),
       });
     }
 
@@ -615,7 +615,8 @@
             ruleFormula: String(parsed.ruleFormula || '').trim(),
           };
         } else {
-          const userP = `Problem: ${node.title || scope.root.title}\nStep: ${st.badge} — ${st.note || ''}\nfromState: ${JSON.stringify(node.states[st.from])}\ntoState: ${JSON.stringify(node.states[st.to])}`;
+          const hintTxt = String(b.userHint || '').trim();
+          const userP = `Problem: ${node.title || scope.root.title}\nStep: ${st.badge} — ${st.note || ''}${hintTxt ? `\nStudent's specific confusion to address clearly: ${hintTxt}` : ''}\nfromState: ${JSON.stringify(node.states[st.from])}\ntoState: ${JSON.stringify(node.states[st.to])}`;
           const aiText = await E.callBrowserAI(E.explainPromptSystem, userP, b.provider || 'gemini', b.apiKey);
           const parsed = JSON.parse(E.sanitizePastedJson(aiText));
           exp = {
