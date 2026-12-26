@@ -21,7 +21,7 @@
       body: 'Click <☰> to open or hide your list of math questions. You can switch questions, check details, or delete ones you no longer need.',
     },
     {
-      target: '.controls',
+      target: '.controls .btn-row',
       title: 'Moving Between Steps',
       body: 'Try clicking <Next Step> once now (or press Space) to move forward! You can also use <← Back> to undo smoothly, <↻ Replay> to watch a step again, and <▶ Auto> to play automatically.',
     },
