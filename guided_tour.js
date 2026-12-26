@@ -90,7 +90,7 @@
     const selectors = Array.isArray(targetSpec) ? targetSpec : [targetSpec];
     const els = selectors.map((sel) => document.querySelector(sel)).filter(Boolean);
     if (!els.length) return null;
-    els[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    els[0].scrollIntoView({ behavior: 'auto', block: 'center' });
     return { els, readUnion: () => {
       let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
       els.forEach((el) => {
@@ -194,6 +194,14 @@
       }
     }
 
+    function formatTourBody(text) {
+      const escaped = String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      return escaped.replace(/&lt;([^&]+?)&gt;/g, '<span class="tour-btn-chip">$1</span>');
+    }
+
     function renderStep() {
       const s = STEPS[stepIdx];
       // Ensure step >= 1 when arriving at "Previous Steps" or "Get Help When Stuck" so buttons are visible!
@@ -202,7 +210,7 @@
       }
       document.getElementById('tourStepLbl').textContent = `Guide · ${stepIdx + 1} / ${STEPS.length}`;
       document.getElementById('tourTitle').textContent = s.title;
-      document.getElementById('tourBody').textContent = s.body;
+      document.getElementById('tourBody').innerHTML = formatTourBody(s.body);
       document.getElementById('tourBackBtn').style.display = stepIdx === 0 ? 'none' : 'inline-flex';
       document.getElementById('tourNextBtn').textContent = stepIdx === 0
         ? 'Start Tour →'
@@ -218,7 +226,7 @@
 
       const info = getTargetRect(s.target);
       if (info) {
-        setTimeout(() => positionCard(info.readUnion()), 220);
+        requestAnimationFrame(() => positionCard(info.readUnion()));
       } else {
         positionCard(null);
       }
@@ -250,6 +258,22 @@
     window.addEventListener('resize', () => {
       if (overlay.classList.contains('open')) renderStep();
     });
+    window.addEventListener('scroll', () => {
+      if (!overlay.classList.contains('open')) return;
+      const s = STEPS[stepIdx];
+      if (!s || !s.target) return;
+      const selectors = Array.isArray(s.target) ? s.target : [s.target];
+      const els = selectors.map((sel) => document.querySelector(sel)).filter(Boolean);
+      if (!els.length) return;
+      let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+      els.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return;
+        left = Math.min(left, r.left); top = Math.min(top, r.top);
+        right = Math.max(right, r.right); bottom = Math.max(bottom, r.bottom);
+      });
+      if (isFinite(left)) positionCard({ left, top, right, bottom, width: right - left, height: bottom - top });
+    }, { passive: true });
 
     let done = false;
     try { done = localStorage.getItem(LS_TOUR_KEY) === '1'; } catch {}
