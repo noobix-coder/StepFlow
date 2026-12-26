@@ -1,0 +1,179 @@
+/* StepFlow V10 — Per-Question Previous Steps Popover & Full-Solution-Style Stacked View */
+.ps-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.ps-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  width: 268px;
+  max-width: 88vw;
+  z-index: 95;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 12px 13px;
+  flex-direction: column;
+  gap: 10px;
+}
+.ps-popover.open { display: flex; }
+
+.ps-pop-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+.ps-pop-val {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.ps-slider {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.ps-quick-row {
+  display: flex;
+  gap: 6px;
+}
+.ps-quick-row button {
+  flex: 1;
+  padding: 4px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 7px;
+}
+
+.ps-chk-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+.ps-chk-row input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.ps-hint {
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* Stacked Previous Steps container inside #ghostBar */
+.ps-stack {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 10px 6px;
+}
+.ps-stack.active { display: flex; }
+.ps-stack.scrollable {
+  max-height: 225px;
+  overflow-y: auto;
+}
+
+.ps-card {
+  width: 100%;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 7px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ps-card.compact {
+  background: transparent;
+  border: none;
+  padding: 2px 6px;
+  align-items: center;
+}
+
+.ps-card-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ps-card:not(.compact) .ps-card-hdr {
+  justify-content: flex-start;
+}
+.ps-step-pill {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  font-size: 9.5px;
+}
+
+.ps-eq {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+  color: var(--text);
+  font-size: 13.5px;
+}
+.ps-eq .katex-display { margin: 2px 0; }
+.ps-eq .katex { font-size: 1.05em; }
+
+.ps-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.4;
+  margin: 0;
+}
+.ps-explain {
+  font-size: 11.5px;
+  color: var(--text);
+  line-height: 1.4;
+  padding: 5px 8px;
+  border-left: 2.5px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 6px;
+}
+.ps-explain ul {
+  margin: 3px 0 0;
+  padding-left: 16px;
+}
+
+/* Re-enable pointer events & auto-height so scrolling & text copy work smoothly inside Previous Steps! */
+#ghostBar.ps-mode {
+  pointer-events: auto;
+  user-select: text;
+  overflow: visible;
+}
+#ghostBar.ps-mode .ghost-lbl { display: none; }
+#ghostBar.ps-mode .ghost-crop { width: 100%; height: auto; display: block; padding: 0; overflow: visible; max-height: none; }
+#ghostBar.ps-mode #ghostCanvas,
+#ghostBar.ps-mode #ghostImg,
+#ghostBar.ps-mode #liveGhostHost { display: none !important; }

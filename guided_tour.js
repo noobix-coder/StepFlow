@@ -1,42 +1,69 @@
 /**
- * StepFlow V10 — Interactive 6-Step Spotlight Tour on "Deriving the Quadratic Formula"
- *  - Shows automatically on a brand-new visitor's FIRST visit (`localStorage` key `stepflow_v10_tour_done`)
- *  - `Skip` on every card + `▶ Replay Interactive Tour` inside `?` Help modal
- *  - Automatically selects "Deriving the Quadratic Formula" so visitors see HD Manim + Multiply by 4a + Breakdowns!
+ * StepFlow V10 — General, Jargon-Free 11-Card Spotlight Tour with Pointing Arrow
+ *  - Auto-navigates to "Deriving the Quadratic Formula" so every feature works cleanly
+ *  - Card 3 guides the user to press <Next Step> (auto-advances to Step 1 on Card 4/5 if still at Question
+ *    so <💡 Explain> and <+ Show Smaller Steps> are actually visible on Card 5!)
+ *  - Card 11 spotlights BOTH <?> and <⚙> together inside one bounding box
+ *  - Wraps every button name in `<Button Name>` format and avoids technical jargon
  */
 (function () {
-  const LS_TOUR_KEY = 'stepflow_v10_tour_done';
+  const LS_TOUR_KEY = 'stepflow_v10_tour_v2_done';
 
   const STEPS = [
     {
       target: null,
-      title: 'Welcome to StepFlow Math! 👋',
-      body: 'Take a quick 45-second tour using "Deriving the Quadratic Formula" to see how smooth step-by-step math learning works here.',
+      title: 'Welcome to StepFlow Math',
+      body: 'Take a quick tour of every main button so you can explore math solutions step by step with ease.',
     },
     {
-      target: '#nextBtn',
-      title: 'Step Through Animations',
-      body: 'Click Next Step (or click the equation / press Space) to move forward smoothly. Press ← Back anytime to reverse the animation — your notes stay visible.',
+      target: '#toggleSidebarBtn',
+      title: 'Questions Menu',
+      body: 'Click <☰> to open or hide your list of math questions. You can switch questions, check details, or delete ones you no longer need.',
+    },
+    {
+      target: '.controls',
+      title: 'Moving Between Steps',
+      body: 'Try clicking <Next Step> once now (or press Space) to move forward! You can also use <← Back> to undo smoothly, <↻ Replay> to watch a step again, and <▶ Auto> to play automatically.',
+    },
+    {
+      target: '.stage-top .btn-row',
+      title: 'Previous Steps & Quiz',
+      body: 'Click <Previous Steps> to slide how many earlier steps stay visible above the current one (and tick Show explanations if you want notes). Turn on <Quiz> to guess the next step before seeing it.',
     },
     {
       target: '.caption-bar',
-      title: 'Explain & 5-Level Breakdowns',
-      body: 'Stuck on a jump? Click 💡 Explain and type your specific confusion, or click + Show Smaller Steps to drill down up to 5 levels deep.',
+      title: 'Get Help When Stuck',
+      body: 'After moving past the question, click <💡 Explain> and type what confuses you for a clear answer on that step. Click <+ Show Smaller Steps> whenever a jump feels too big.',
     },
     {
       target: '#metroMapHost',
-      title: 'SVG Solution Map & Your Own Ideas',
-      body: 'Compare multiple methods side-by-side (try "Multiply by 4a"!), hover dots for equation previews, or click 💡 Check My Approach to test your own plan.',
+      title: 'Solution Map & Your Ideas',
+      body: 'The Solution Map shows different ways to solve a problem side by side. Hover any dot for an equation → step preview, or click <💡 Check My Approach> to test your own idea.',
     },
     {
-      target: '#aiTutorFab',
-      title: 'AI Tutor (API Optional)',
-      body: 'Ask follow-ups, fix mistakes, compare questions, or pin replies with + Add Explanation. No API key? Use Copy Prompt / Paste Reply 100% free!',
+      target: '#fullSolutionBtn',
+      title: 'Full Solution Sheet',
+      body: 'Click <Full Solution> to read every step, note, and extra breakdown in one clean page. You can also print it or save it as a PDF.',
+    },
+    {
+      target: '#toggleTreeBtn',
+      title: 'Step Outline Tree',
+      body: 'Click <Step Tree> to see every main step and smaller breakdown in a neat list and jump straight to any part.',
     },
     {
       target: '#newQuestionBtn',
-      title: 'Try Your Own Question!',
-      body: 'Click + New Question to enter problems using visual MathLive fraction & integral slots — or check Full Solution in the top bar for a printable study sheet.',
+      title: 'Add Your Own Question',
+      body: 'Click <+ New Question> to type your own math problem using ready-made fraction, root, power, and integral buttons.',
+    },
+    {
+      target: '#aiTutorFab',
+      title: 'AI Tutor Chat',
+      body: 'Click <💬 AI Tutor> to ask follow-up questions, fix mistakes, compare two questions, or save a helpful reply using <+ Add Explanation>. Works free with Copy Prompt & Paste Reply too!',
+    },
+    {
+      target: ['#helpBtn', '#settingsBtn'],
+      title: 'Help & Settings',
+      body: 'Click <?> anytime to read the quick guide or replay this tour. Click <⚙> next to it to switch Dark or Light theme, change text size, or set your default speed.',
     },
   ];
 
@@ -46,6 +73,37 @@
       const hit = titles.find((el) => /quadratic/i.test(el.textContent || ''));
       if (hit) hit.click();
     } catch {}
+  }
+
+  function ensureAtLeastStep1() {
+    try {
+      const idx = window.__getStateIndex ? window.__getStateIndex() : 0;
+      if (idx === 0) {
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn && !nextBtn.disabled) nextBtn.click();
+      }
+    } catch {}
+  }
+
+  function getTargetRect(targetSpec) {
+    if (!targetSpec) return null;
+    const selectors = Array.isArray(targetSpec) ? targetSpec : [targetSpec];
+    const els = selectors.map((sel) => document.querySelector(sel)).filter(Boolean);
+    if (!els.length) return null;
+    els[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return { els, readUnion: () => {
+      let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+      els.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return;
+        left = Math.min(left, r.left);
+        top = Math.min(top, r.top);
+        right = Math.max(right, r.right);
+        bottom = Math.max(bottom, r.bottom);
+      });
+      if (!isFinite(left)) return null;
+      return { left, top, right, bottom, width: right - left, height: bottom - top };
+    } };
   }
 
   window.addEventListener('DOMContentLoaded', () => {
@@ -59,8 +117,9 @@
     const card = document.createElement('div');
     card.className = 'tour-card';
     card.innerHTML = `
+      <div class="tour-arrow" id="tourArrow"></div>
       <div class="tour-kicker">
-        <span id="tourStepLbl">Step 1 of 6</span>
+        <span id="tourStepLbl">Guide · 1 / ${STEPS.length}</span>
         <button id="tourSkipBtn" type="button" class="tour-skip">Skip tour</button>
       </div>
       <h4 class="tour-title" id="tourTitle"></h4>
@@ -81,18 +140,22 @@
     function positionCard(rect) {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const cw = Math.min(350, vw - 24);
-      const ch = card.offsetHeight || 175;
-      if (!rect) {
+      const cw = Math.min(360, vw - 24);
+      const ch = card.offsetHeight || 170;
+      const arrow = document.getElementById('tourArrow');
+
+      if (!rect || rect.width === 0 || rect.height === 0) {
         spot.style.top = '50%';
         spot.style.left = '50%';
         spot.style.width = '0px';
         spot.style.height = '0px';
         spot.style.opacity = '0';
+        arrow.className = 'tour-arrow';
         card.style.left = `${Math.max(12, Math.round((vw - cw) / 2))}px`;
         card.style.top = `${Math.max(12, Math.round((vh - ch) / 2))}px`;
         return;
       }
+
       spot.style.opacity = '1';
       const pad = 6;
       spot.style.top = `${Math.max(4, rect.top - pad)}px`;
@@ -100,25 +163,49 @@
       spot.style.width = `${Math.min(vw - 8, rect.width + pad * 2)}px`;
       spot.style.height = `${Math.min(vh - 8, rect.height + pad * 2)}px`;
 
-      // Smart card placement: prefer below, else above, ALWAYS clamped inside viewport!
-      let top = rect.bottom + 14;
-      if (top + ch > vh - 12) top = rect.top - ch - 14;
-      if (top < 12) top = Math.max(12, Math.round((vh - ch) / 2));
-      top = Math.max(12, Math.min(vh - ch - 12, top));
-      let left = Math.round(rect.left + rect.width / 2 - cw / 2);
+      const targetCenterX = rect.left + rect.width / 2;
+      const gap = 16;
+      let top = rect.bottom + gap;
+      let placement = 'below';
+      if (top + ch > vh - 12) {
+        top = rect.top - ch - gap;
+        placement = 'above';
+      }
+      if (top < 12) {
+        top = Math.max(12, Math.min(vh - ch - 12, Math.round((vh - ch) / 2)));
+        placement = 'side';
+      }
+      let left = Math.round(targetCenterX - cw / 2);
       left = Math.max(12, Math.min(vw - cw - 12, left));
+      top = Math.max(12, Math.min(vh - ch - 12, top));
       card.style.left = `${left}px`;
       card.style.top = `${top}px`;
+
+      if (placement === 'below') {
+        arrow.className = 'tour-arrow show pos-top';
+        const ax = Math.max(20, Math.min(cw - 32, Math.round(targetCenterX - left - 7)));
+        arrow.style.left = `${ax}px`;
+      } else if (placement === 'above') {
+        arrow.className = 'tour-arrow show pos-bottom';
+        const ax = Math.max(20, Math.min(cw - 32, Math.round(targetCenterX - left - 7)));
+        arrow.style.left = `${ax}px`;
+      } else {
+        arrow.className = 'tour-arrow';
+      }
     }
 
     function renderStep() {
       const s = STEPS[stepIdx];
+      // Ensure step >= 1 when arriving at "Previous Steps" or "Get Help When Stuck" so buttons are visible!
+      if (stepIdx === 3 || stepIdx === 4) {
+        ensureAtLeastStep1();
+      }
       document.getElementById('tourStepLbl').textContent = `Guide · ${stepIdx + 1} / ${STEPS.length}`;
       document.getElementById('tourTitle').textContent = s.title;
       document.getElementById('tourBody').textContent = s.body;
       document.getElementById('tourBackBtn').style.display = stepIdx === 0 ? 'none' : 'inline-flex';
       document.getElementById('tourNextBtn').textContent = stepIdx === 0
-        ? 'Start 45s Tour →'
+        ? 'Start Tour →'
         : (stepIdx === STEPS.length - 1 ? 'Done ✓' : 'Next →');
 
       const dots = document.getElementById('tourDots');
@@ -129,10 +216,9 @@
         dots.appendChild(d);
       });
 
-      const targetEl = s.target ? document.querySelector(s.target) : null;
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(() => positionCard(targetEl.getBoundingClientRect()), 220);
+      const info = getTargetRect(s.target);
+      if (info) {
+        setTimeout(() => positionCard(info.readUnion()), 220);
       } else {
         positionCard(null);
       }
@@ -165,7 +251,6 @@
       if (overlay.classList.contains('open')) renderStep();
     });
 
-    // Auto-start ONCE on a brand-new visitor's first visit
     let done = false;
     try { done = localStorage.getItem(LS_TOUR_KEY) === '1'; } catch {}
     if (!done) {

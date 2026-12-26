@@ -425,10 +425,10 @@
           if (!isReady) core.setAttribute('stroke-dasharray', '2 2');
           ng.appendChild(core);
 
-          // Short label ONLY for Start / Answer (keeps map airy & uncluttered!)
+          // Short label ONLY for Question/Start & Answer (keeps map airy & uncluttered!)
           if (i === 0 && (isActiveTrack || singleMode)) {
             const lb = svgEl('text', { class: 'nlabel', x: pt.x, y: pt.y + 19 });
-            lb.textContent = 'Start';
+            lb.textContent = isBd ? 'Start' : 'Question';
             ng.appendChild(lb);
           } else if (i === nSteps && (isActiveTrack || !singleMode)) {
             const lb = svgEl('text', { class: 'nlabel', x: pt.x, y: pt.y + 19 });
@@ -436,7 +436,7 @@
             ng.appendChild(lb);
           }
 
-          const stepTitle = i === 0 ? 'Start' : `Step ${i}: ${tr.steps[i - 1]?.badge || ''}`;
+          const stepTitle = i === 0 ? (isBd ? 'Start' : 'Question') : `Step ${i}: ${tr.steps[i - 1]?.badge || ''}`;
           const stepSub = i === 0 ? tr.label : (tr.steps[i - 1]?.note || '');
           const nodeAst = i === 0 ? tr.steps[0]?.fromAst : tr.steps[i - 1]?.toAst;
 

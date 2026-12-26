@@ -1,4 +1,4 @@
-/* StepFlow V10 — Interactive 6-Step Spotlight Tour (First-time onboarding on Quadratic Formula) */
+/* StepFlow V10 — General 11-Card Spotlight Tour with Pointing Arrow (Dark & Light safe) */
 .tour-overlay {
   display: none;
   position: fixed;
@@ -14,7 +14,7 @@
   border: 2px solid var(--accent);
   box-shadow: 0 0 0 9999px rgba(5, 8, 16, 0.72), 0 0 24px rgba(56, 189, 248, 0.45);
   pointer-events: none;
-  transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 html[data-theme="light"] .tour-spot {
   box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.56), 0 0 20px rgba(2, 132, 199, 0.45);
@@ -22,7 +22,7 @@ html[data-theme="light"] .tour-spot {
 
 .tour-card {
   position: fixed;
-  width: min(350px, 92vw);
+  width: min(360px, 92vw);
   z-index: 205;
   background: var(--surface);
   color: var(--text);
@@ -33,8 +33,31 @@ html[data-theme="light"] .tour-spot {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  transition: top 220ms ease, left 220ms ease;
+  transition: top 200ms ease, left 200ms ease;
 }
+
+/* Crisp directional pointer arrow anchored to the edge facing the target */
+.tour-arrow {
+  display: none;
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--surface);
+  border-left: 1.5px solid var(--accent);
+  border-top: 1.5px solid var(--accent);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.tour-arrow.show { display: block; }
+.tour-arrow.pos-top {
+  top: -8px;
+  transform: rotate(45deg);
+}
+.tour-arrow.pos-bottom {
+  bottom: -8px;
+  transform: rotate(225deg);
+}
+
 .tour-kicker {
   display: flex;
   align-items: center;
@@ -54,7 +77,7 @@ html[data-theme="light"] .tour-spot {
 .tour-body {
   font-size: 12.8px;
   color: var(--muted);
-  line-height: 1.5;
+  line-height: 1.52;
   margin: 0;
 }
 .tour-foot {
@@ -66,17 +89,17 @@ html[data-theme="light"] .tour-spot {
 }
 .tour-dots {
   display: inline-flex;
-  gap: 5px;
+  gap: 4px;
 }
 .tour-dots i {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 999px;
   background: var(--border);
   display: inline-block;
 }
 .tour-dots i.active {
-  width: 16px;
+  width: 14px;
   background: var(--accent);
 }
 .tour-skip {
